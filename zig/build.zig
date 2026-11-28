@@ -2,7 +2,7 @@
 //!
 //!   zig build                                  zig-out/bin/prosa.exe
 //!   zig build -Doptimize=ReleaseSmall          the small build
-//!   zig build wasm -Doptimize=ReleaseSmall     zig-out/bin/prosa.wasm, the same core behind prosa_check (src/wasm.zig)
+//!   zig build wasm -Doptimize=ReleaseSmall     zig-out/bin/prosa.wasm, the same core behind prosa_check and prosa_check_files (src/wasm.zig)
 
 const std = @import("std");
 

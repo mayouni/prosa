@@ -1,6 +1,6 @@
 # The Prosa roadmap
 
-The roadmap of Prosa is the list of its nine milestones, each with its state on 2026-11-27 and the work that remains. Every
+The roadmap of Prosa is the list of its nine milestones, each with its state on 2026-11-28 and the work that remains. Every
 figure on this page comes from a command anyone can run again.
 
 ## The state of each milestone
@@ -11,7 +11,7 @@ figure on this page comes from a command anyone can run again.
 | M2. The AYOUNI house as the first style | Built | Lint parity on 123 pages; voice gate parity on 151 of 153 files |
 | M3. The agent loop: hook, MCP server, brief | Built | The hook and the three MCP tools ran on test input |
 | M4. A book chapter under the court | Open for the author | First verdicts recorded: 14 findings, 3 true |
-| M5. The Haro twin and the Zig binary | Built | Zig: 206 of 206 cases identical. Twin: 63 of 73 fixtures, 10 named seams |
+| M5. The Haro twin and the Zig binary | Built | Zig: 206 of 206 cases identical. Wasm: 73 of 73 fixtures. Twin: 63 of 73 fixtures, 10 named seams |
 | M6. The drift measure | Built | 36.5 colons per thousand words in the 2026 drafts, 15.1 in the Ring book |
 | M7. A second house | Example only | `styles/plain_manual` passes on 4 files |
 | M8. The website | Built | 12 pages in the Docket theme, set in IBM Plex, 0 findings across 15 files; Zayn's UI audit passes K01 to K37 at six widths, by Day and by Night |
@@ -47,7 +47,9 @@ court does.
 
 - It carries `check`, `measure`, `conformance` and `version`. The commands `brief`, `drift`, `readings` and `pack` stay with
   the JavaScript court, as does the readings block of level 5.
-- The WebAssembly build (193 KB) gives the expected codes on 70 of 73 fixtures. The three others need a file system.
+- The WebAssembly build (193 KB) gives the same findings as the reference court on 73 of 73 fixtures. `prosa_check`
+  judges one declaration on one text, and `prosa_check_files` judges it on a map of named texts in place of a folder:
+  a `FILE` or `FILES` of a `PIECE` and the `FILE` of an `ALLOW` resolve in the map.
 
 **For the Haro twin.**
 
@@ -77,6 +79,7 @@ node tools/prosa/cli.js check site/site.proz
 node tools/prosa/cli.js check book/book.proz
 node tools/prosa/cli.js pack --check
 node tools/prosa/parity.js
+node tools/prosa/wasm-parity.js
 node haro/judge-prosa-court.js
 node tools/parity/lint-parity.js <folder>
 ```

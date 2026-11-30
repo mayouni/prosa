@@ -1,7 +1,7 @@
 // samples.js : written by build.js. The contract of diagnostics, the constitution and the examples of the live court.
 window.PROSA_SITE = {
  "contract": {
-  "contract": "0.1",
+  "contract": "0.2",
   "language": "prosa",
   "note": "Every diagnostic the court can raise by itself. A code is never reused. The codes of TERM, WORDLIST, PATTERN and PROFILE rules belong to the style that declares them.",
   "violations": {
@@ -21,7 +21,7 @@ window.PROSA_SITE = {
     "severity": "error",
     "level": 1,
     "summary": "{kind} is not a kind of declaration.",
-    "invariant": "The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING."
+    "invariant": "The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING, MAP."
    },
    "UNKNOWN_FIELD": {
     "severity": "error",
@@ -178,6 +178,126 @@ window.PROSA_SITE = {
     "level": 3,
     "summary": "The piece names {path}, and no such file stands.",
     "invariant": "A piece names a text that exists."
+   },
+   "RECORD_WITHOUT_UNITS": {
+    "severity": "error",
+    "level": 5,
+    "summary": "The record holds no unit.",
+    "invariant": "A reading under a map is a list of units."
+   },
+   "UNIT_FIELD_MISSING": {
+    "severity": "error",
+    "level": 5,
+    "summary": "The unit {unit} has no \"{field}\".",
+    "invariant": "A unit gives its two anchors, its marks, its pull and its reason, and its action when the map lists actions."
+   },
+   "PULL_OFF_SCALE": {
+    "severity": "error",
+    "level": 5,
+    "summary": "The pull {pull} of unit {unit} is outside the scale {min} to {max}.",
+    "invariant": "A pull is a number on the scale of the map."
+   },
+   "UNKNOWN_MARK": {
+    "severity": "error",
+    "level": 5,
+    "summary": "\"{mark}\" is not a mark of the map {map}: {marks}.",
+    "invariant": "The marks of a map are a closed list; a unit with no mark writes none."
+   },
+   "UNKNOWN_ACTION": {
+    "severity": "error",
+    "level": 5,
+    "summary": "\"{action}\" is not an action of the map {map}: {actions}.",
+    "invariant": "The actions of a map are a closed list."
+   },
+   "UNKNOWN_TENSION": {
+    "severity": "error",
+    "level": 5,
+    "summary": "The unit {unit} moves \"{tension}\", which the record does not declare.",
+    "invariant": "A unit moves the tensions the record declares."
+   },
+   "ANCHOR_NOT_FOUND": {
+    "severity": "error",
+    "level": 5,
+    "summary": "The text does not hold the words the unit {unit} {end} on: \"{words}\".",
+    "invariant": "A reading lives as long as the text it quotes."
+   },
+   "UNIT_OUT_OF_ORDER": {
+    "severity": "error",
+    "level": 5,
+    "summary": "The unit {unit} starts before the end of the unit before it.",
+    "invariant": "The units of a record follow the text in order."
+   },
+   "TEXT_NOT_COVERED": {
+    "severity": "error",
+    "level": 5,
+    "summary": "{words} words of the text stand outside every unit; the map {map} allows {most}.",
+    "invariant": "The units of a record cover the text."
+   },
+   "COLD_OPENING": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The first unit pulls at {pull}; the map {map} asks {bound} or more of an opening.",
+    "invariant": "A text opens on a unit that pulls."
+   },
+   "WEAK_CLOSE": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The last unit pulls at {pull}; the map {map} asks {bound} or more of a close.",
+    "invariant": "A text closes on a unit that pulls."
+   },
+   "LOW_RUN": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "{count} units in a row pull at {low} or under, from unit {first} to unit {last}; the map {map} allows {bound}.",
+    "invariant": "Low units in a row stay within the bound of the map."
+   },
+   "LOW_UNIT_KEPT": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The unit {unit} pulls at {pull} and its action is \"{action}\": a low unit asks for a repair.",
+    "invariant": "A low unit carries a repair."
+   },
+   "UNIT_WITHOUT_MARK": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "Nothing pulls the reader through the unit {unit}: its mark is none.",
+    "invariant": "Each unit carries a mark."
+   },
+   "PAID_BEFORE_OPENED": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The unit {unit} pays \"{tension}\" before a unit opens it: the answer stands before its question.",
+    "invariant": "The debt law: a text opens before it pays."
+   },
+   "NEVER_PAID": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The unit {unit} opens \"{tension}\", and no unit pays it or leaves it to the reader.",
+    "invariant": "The debt law: a text pays what it opened."
+   },
+   "UNIT_MOVES_NOTHING": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The unit {unit} opens, raises, pays and leaves nothing.",
+    "invariant": "The motion law: each unit moves the ledger."
+   },
+   "LEDGER_EMPTY": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "At the end of the unit {unit} no tension is open: the reader can stop there.",
+    "invariant": "The continuity law: before the last unit, one tension at least is open."
+   },
+   "CENTRAL_LATE": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "The central tension is {where}; it opens in the first unit.",
+    "invariant": "The continuity law: the central tension opens in the first unit."
+   },
+   "CENTRAL_SILENT": {
+    "severity": "warning",
+    "level": 5,
+    "summary": "{count} units in a row leave the central tension untouched while it is open; the map {map} allows {bound}.",
+    "invariant": "The continuity law: each stretch of the text touches the central tension."
    },
    "TERM_SYNONYM": {
     "severity": "error",

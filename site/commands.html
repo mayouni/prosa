@@ -76,7 +76,7 @@
   <div class="narrow">
     <h2 id="the-syntax-of-the-eight-verbs">The syntax of the eight verbs</h2>
     <p>The program prints its own syntax when it runs with no argument. The reference court runs under Node as <code>node tools/prosa/cli.js</code>, and this page writes it <code>prosa</code>.</p>
-    <pre class="term"><span class="ln"><span class="dim">$ prosa</span></span><span class="ln">prosa 0.1.1 (language 0.1)</span><span class="ln"></span><span class="ln" style="--ind:2">  prosa check &lt;path&gt;... [--level N] [--style S --form F --subject T --lang L] [--proz F]... [--json] [--quiet]</span><span class="ln" style="--ind:2">  prosa measure &lt;path&gt;... [--as NAME] [--json]</span><span class="ln" style="--ind:2">  prosa brief &lt;file.proz&gt; [--piece P | --style S [--form F] [--lang L]]</span><span class="ln" style="--ind:2">  prosa drift &lt;drafts&gt;... --against &lt;corpus&gt; [--lang L] [--json]</span><span class="ln" style="--ind:2">  prosa readings &lt;path&gt;...</span><span class="ln" style="--ind:2">  prosa conformance [dir]</span><span class="ln" style="--ind:2">  prosa pack &lt;file.proz&gt; [-o out.json]      prosa pack --check</span><span class="ln" style="--ind:2">  prosa version</span><span class="ln"></span><span class="ln">Exit codes: 0 no error (warnings allowed), 1 an error, 2 a usage or read error.</span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa</span></span><span class="ln">prosa 0.2.0 (language 0.2)</span><span class="ln"></span><span class="ln" style="--ind:2">  prosa check &lt;path&gt;... [--level N] [--style S --form F --subject T --lang L] [--proz F]... [--json] [--quiet]</span><span class="ln" style="--ind:2">  prosa measure &lt;path&gt;... [--as NAME] [--json]</span><span class="ln" style="--ind:2">  prosa brief &lt;file.proz&gt; [--piece P | --style S [--form F] [--lang L]]</span><span class="ln" style="--ind:2">  prosa drift &lt;drafts&gt;... --against &lt;corpus&gt; [--lang L] [--json]</span><span class="ln" style="--ind:2">  prosa readings &lt;path&gt;... [--json]</span><span class="ln" style="--ind:2">  prosa units &lt;text&gt;                        a record to fill, one unit per section</span><span class="ln" style="--ind:2">  prosa agree &lt;record&gt; &lt;record&gt; [--json]    two readings of one text, unit by unit</span><span class="ln" style="--ind:2">  prosa conformance [dir] [--level N]</span><span class="ln" style="--ind:2">  prosa pack &lt;file.proz&gt; [-o out.json]      prosa pack --check</span><span class="ln" style="--ind:2">  prosa version</span><span class="ln"></span><span class="ln">Exit codes: 0 no error (warnings allowed), 1 an error, 2 a usage or read error.</span></pre>
   </div>
 </section>
 
@@ -94,7 +94,7 @@
   <div class="narrow">
     <h2 id="prosa-measure-takes-a-profile-from-approved-pages">prosa measure takes a profile from approved pages</h2>
     <p>The verb <code>measure</code> reads a corpus as one pool and writes its measures as a <code>PROFILE</code> declaration. The author adjusts the bounds and rules on them, and the profile enters the style with the corpus as its evidence.</p>
-    <pre class="term"><span class="ln"><span class="dim">$ prosa measure conformance/fixtures/on-profile-lawful.md</span></span><span class="ln">// Measured by prosa measure on 1 page(s), 121 prose words, 25 sentences.</span><span class="ln">// median 3 (quartiles 2 and 4) | over 40 words 4 % | under 10 words 96 %</span><span class="ln">// per thousand words: colons 0, dashes 0, exclamations 0, questions 0</span><span class="ln">// paragraphs of one sentence 0 %</span><span class="ln"></span><span class="ln">DEFINE PROFILE measured_voice (</span><span class="ln" style="--ind:2">  SENTENCE_MEDIAN 3 WITHIN 1,</span><span class="ln" style="--ind:2">  SENTENCES_OVER 40 AT_MOST 8 PER_HUNDRED,</span><span class="ln" style="--ind:2">  SENTENCES_UNDER 10 AT_LEAST 48 PER_HUNDRED,</span><span class="ln" style="--ind:2">  DASHES AT_MOST 1 PER_THOUSAND,</span><span class="ln" style="--ind:2">  COLONS AT_LEAST 1 PER_THOUSAND,</span><span class="ln" style="--ind:2">  EXCLAMATIONS AT_MOST 1 PER_THOUSAND,</span><span class="ln" style="--ind:2">  MIN_WORDS 300,</span><span class="ln" style="--ind:2">  EVIDENCE "Measured on conformance/fixtures/on-profile-lawful.md: 121 words"</span><span class="ln">)</span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa measure conformance/fixtures/on-profile-lawful.md</span></span><span class="ln">// Measured by prosa measure on 1 page(s), 121 prose words, 25 sentences.</span><span class="ln">// median 3 (quartiles 2 and 4) | over 40 words 4 % | under 10 words 96 %</span><span class="ln">// per thousand words: colons 0, dashes 0, exclamations 0, questions 0</span><span class="ln">// paragraphs of one sentence 0 %</span><span class="ln">// prose runs 1: median 121 words, nine in ten at 121 words or under</span><span class="ln"></span><span class="ln">DEFINE PROFILE measured_voice (</span><span class="ln" style="--ind:2">  SENTENCE_MEDIAN 3 WITHIN 1,</span><span class="ln" style="--ind:2">  SENTENCES_OVER 40 AT_MOST 8 PER_HUNDRED,</span><span class="ln" style="--ind:2">  SENTENCES_UNDER 10 AT_LEAST 48 PER_HUNDRED,</span><span class="ln" style="--ind:2">  DASHES AT_MOST 1 PER_THOUSAND,</span><span class="ln" style="--ind:2">  COLONS AT_LEAST 1 PER_THOUSAND,</span><span class="ln" style="--ind:2">  EXCLAMATIONS AT_MOST 1 PER_THOUSAND,</span><span class="ln" style="--ind:2">  PROSE_RUNS_OVER 121 AT_MOST 10 PER_HUNDRED,</span><span class="ln" style="--ind:2">  MIN_WORDS 300,</span><span class="ln" style="--ind:2">  EVIDENCE "Measured on conformance/fixtures/on-profile-lawful.md: 121 words"</span><span class="ln">)</span></pre>
   </div>
 </section>
 
@@ -117,7 +117,7 @@
 <section>
   <div class="narrow">
     <h2 id="prosa-readings-lists-the-judgments-of-level-5">prosa readings lists the judgments of level 5</h2>
-    <p>The verb <code>readings</code> lists each declared reading of each piece as recorded or due, with its question and the path of its record. It always exits with 0: a reading is a record, and the verdict belongs to the court.</p>
+    <p>The verb <code>readings</code> lists each declared reading of each piece as recorded or due, with its question and the path of its record. Under a <code>MAP</code> it judges each record, prints its curve and its findings, and exits with 1 when a record is refused. The verb <code>units</code> prints a record to fill, one unit per section of a text. The verb <code>agree</code> compares two records of one text, unit by unit.</p>
   </div>
 </section>
 
@@ -125,7 +125,7 @@
   <div class="narrow">
     <h2 id="prosa-conformance-runs-every-fixture-and-its-lawful-twin">prosa conformance runs every fixture and its lawful twin</h2>
     <p>The verb <code>conformance</code> runs the suite of the standard. Each refused fixture names the code it expects on its first line, and its lawful twin expects silence.</p>
-    <pre class="term"><span class="ln"><span class="dim">$ prosa conformance</span></span><span class="ln"><span class="good">73 of 73 fixtures pass</span></span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa conformance</span></span><span class="ln"><span class="good">84 of 84 fixtures pass</span></span></pre>
   </div>
 </section>
 
@@ -133,7 +133,7 @@
   <div class="narrow">
     <h2 id="prosa-pack-and-prosa-version-state-what-a-court-runs">prosa pack and prosa version state what a court runs</h2>
     <p>The verb <code>pack</code> compiles a <code>.proz</code> file and every file it uses into one JSON pack: the declarations as data, with the SHA-256 sum of each source. The form <code>prosa pack --check</code> compares the versions of the court with the manifest of the protocol. The verb <code>version</code> prints the three versions a verdict depends on.</p>
-    <pre class="term"><span class="ln"><span class="dim">$ prosa version</span></span><span class="ln">prosa 0.1.1 (language 0.1, contract 0.1)</span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa version</span></span><span class="ln">prosa 0.2.0 (language 0.2, contract 0.2)</span></pre>
   </div>
 </section>
 

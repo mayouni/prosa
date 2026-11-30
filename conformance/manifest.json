@@ -1,5 +1,5 @@
 {
- "contract": "0.1",
+ "contract": "0.2",
  "fixtures": [
   {
    "file": "conformance/fixtures/adoption-cycle-lawful.proz",
@@ -150,6 +150,34 @@
    ]
   },
   {
+   "file": "conformance/fixtures/map-lawful.proz",
+   "expect_ids": []
+  },
+  {
+   "file": "conformance/fixtures/map-ledger-bad-value.proz",
+   "expect_ids": [
+    "BAD_VALUE"
+   ]
+  },
+  {
+   "file": "conformance/fixtures/map-scale-inverted.proz",
+   "expect_ids": [
+    "BOUND_INVERTED"
+   ]
+  },
+  {
+   "file": "conformance/fixtures/map-without-evidence.proz",
+   "expect_ids": [
+    "RULE_WITHOUT_EVIDENCE"
+   ]
+  },
+  {
+   "file": "conformance/fixtures/map-without-marks.proz",
+   "expect_ids": [
+    "MISSING_FIELD"
+   ]
+  },
+  {
    "file": "conformance/fixtures/missing-field-lawful.proz",
    "expect_ids": []
   },
@@ -222,8 +250,40 @@
    ]
   },
   {
+   "file": "conformance/fixtures/profile-on-extended-form.proz",
+   "expect_ids": [
+    "LONG_PROSE_RUN"
+   ]
+  },
+  {
+   "file": "conformance/fixtures/profile-on-other-form-lawful.proz",
+   "expect_ids": []
+  },
+  {
    "file": "conformance/fixtures/profile-silent-lawful.proz",
    "expect_ids": []
+  },
+  {
+   "file": "conformance/fixtures/prose-runs-lawful.proz",
+   "expect_ids": []
+  },
+  {
+   "file": "conformance/fixtures/prose-runs-over.proz",
+   "expect_ids": [
+    "LONG_PROSE_RUN"
+   ]
+  },
+  {
+   "file": "conformance/fixtures/reading-map-is-a-form.proz",
+   "expect_ids": [
+    "UNKNOWN_REFERENCE"
+   ]
+  },
+  {
+   "file": "conformance/fixtures/reading-unknown-map.proz",
+   "expect_ids": [
+    "UNKNOWN_REFERENCE"
+   ]
   },
   {
    "file": "conformance/fixtures/rule-without-evidence-lawful.proz",

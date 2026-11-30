@@ -1,7 +1,7 @@
 # The grammar of a .proz file
 
 The grammar of Prosa is the form of a `.proz` file: `USE` lines and `DEFINE` declarations, in the surface Zayn uses. This
-page gives its tokens and its EBNF, for language 0.1.
+page gives its tokens and its EBNF, for language 0.2.
 
 ## Lexical rules
 
@@ -24,7 +24,7 @@ file         = { use | declaration } ;
 use          = "USE" string ;
 declaration  = "DEFINE" kind name "(" [ field { "," field } [ "," ] ] ")" ;
 kind         = "STYLE" | "TERM" | "WORDLIST" | "PATTERN" | "PROFILE"
-             | "FORM" | "ZONE" | "PIECE" | "ALLOW" | "READING" ;
+             | "FORM" | "ZONE" | "PIECE" | "ALLOW" | "READING" | "MAP" ;
 field        = keyword { value } ;
 value        = string | number | name | keyword | list ;
 list         = "[" [ item { "," item } [ "," ] ] "]" ;
@@ -75,7 +75,8 @@ bound  = [ number ] ( number "WITHIN" number
 ```
 
 The leading number is the threshold of `SENTENCES_OVER` and `SENTENCES_UNDER`. `PER_THOUSAND` counts per thousand prose
-words. `PER_HUNDRED` counts per hundred sentences, or per hundred paragraphs for `ONE_SENTENCE_PARAGRAPHS`.
+words. `PER_HUNDRED` counts per hundred sentences, per hundred paragraphs for `ONE_SENTENCE_PARAGRAPHS`, or per hundred prose
+runs for `PROSE_RUNS_OVER`.
 
 ## USE
 

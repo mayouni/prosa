@@ -6,7 +6,7 @@ USE "prosa:reader_rights"
 DEFINE STYLE ayouni (
   LANGUAGES [en, fr],
   ADOPTS [reader_rights],
-  HOLDS [crafter, programmer, forbidden_words, calques, intensifiers, hedges, superlatives, no_emoji, ring_voice, ring_presence,
+  HOLDS [crafter, programmer, forbidden_words, calques, intensifiers, hedges, superlatives, no_emoji, ring_voice, ring_presence, ring_runs,
          artisan, programmeur, mots_interdits, intensifs, attenuations, superlatifs],
   MEASURED_FROM "ayouni/books/ring-book"
 )
@@ -180,6 +180,16 @@ DEFINE PROFILE ring_presence (
   EVIDENCE "FRAMEWORK.md section 5: median 16 words, a quarter under 10, colons 15 per thousand; STYLE-ANALYSIS.md: the 2026 books are more disciplined and colder"
 )
 
+// The bound on prose runs: the words of prose a reader crosses before a run, a table or a figure.
+// The author ruled it on 2026-11-30 (doc/PULL.md, ruling 4).
+DEFINE PROFILE ring_runs (
+  ON [chapter],
+  PROSE_RUNS_OVER 320 AT_MOST 10 PER_HUNDRED,
+  MIN_WORDS 600,
+  CODE PROSE_RUN_LONG, SEVERITY warning,
+  EVIDENCE "FRAMEWORK.md C1: no paragraph of abstract nouns without a run or a figure within reach; Ring profile, chapters 1 to 9: 522 prose runs, nine in ten at 320 words or under"
+)
+
 // ---------------------------------------------------------------- the forms
 
 DEFINE FORM chapter (
@@ -205,6 +215,25 @@ DEFINE READING voice_reader (
   ON chapter,
   ASKS "Which three passages are most him, and which one is least him?",
   RECORDS "research/voice"
+)
+
+// ---------------------------------------------------------------- the pull of a chapter
+
+// The map of a chapter: what a reader marks, unit by unit, and the laws the court computes on the record.
+// The author ruled it on 2026-11-30 (doc/PULL.md, rulings 1 to 3). A book binds it with a READING on its own form.
+DEFINE MAP ayouni_chapter (
+  MARKS [question, run, defect, stake, particular, bridge],
+  SCALE AT_MOST 5,
+  ACTIONS [keep, tighten, show, move, merge, cut],
+  LOW AT_MOST 2,
+  LOW_RUN AT_MOST 1,
+  OPENS AT_LEAST 3,
+  CLOSES AT_LEAST 4,
+  UNCOVERED AT_MOST 60,
+  LEDGER kept,
+  CENTRAL_SILENT AT_MOST 2,
+  LOW_ALLOWED_IN ["Where it stands"],
+  EVIDENCE "FRAMEWORK.md 0.8: each mark is a habit of C1, C2, C4, C6, C9 or C10, and C3 fixes the section Where it stands"
 )
 
 // ---------------------------------------------------------------- the French edition

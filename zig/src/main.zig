@@ -1,6 +1,6 @@
 //! prosa : the Prosa court as one executable, ported from tools/prosa/cli.js. It prints byte for byte what
 //! `node tools/prosa/cli.js` prints for check, conformance, measure and version (tools/prosa/parity.js measures it).
-//! brief, drift, readings and pack are not ported.
+//! brief, drift, readings, units, agree and pack are not ported: level 5 stays with the JavaScript court.
 
 const std = @import("std");
 const core = @import("core.zig");
@@ -14,8 +14,7 @@ var contract: core.Contract = undefined;
 var out: *std.Io.Writer = undefined;
 var err: *std.Io.Writer = undefined;
 
-const usage =
-    \\prosa 0.1.0 (language 0.1)
+const usage = "prosa " ++ core.version_court ++ " (language " ++ core.version_language ++ ")\n" ++
     \\
     \\  prosa check <path>... [--level N] [--style S --form F --subject T --lang L] [--proz F]... [--json] [--quiet]
     \\  prosa measure <path>... [--as NAME] [--json]
@@ -456,6 +455,7 @@ fn runMeasure(a: *Args) u8 {
     if (files.len() == 0) fail("no text files");
     var t: core.M = .{};
     var lens: Vec(core.Len) = .{};
+    var runs: Vec(i64) = .{};
     var pages: Vec(core.J) = .{};
     const N = core.numStr;
     for (files.items()) |f| {
@@ -472,6 +472,7 @@ fn runMeasure(a: *Args) u8 {
         t.colonLeads += m.colonLeads;
         t.oneSentenceParas += m.oneSentenceParas;
         lens.addAll(m.lens);
+        runs.addAll(m.runs);
         var long_n: i64 = 0;
         for (m.lens) |x| {
             if (x.n > 40 and !x.list) long_n += 1;
@@ -514,6 +515,11 @@ fn runMeasure(a: *Args) u8 {
     const dash_k = K.k(t.dashes, words);
     const one_pct = K.pct(t.oneSentenceParas, t.paragraphs);
     const n_pages: i64 = @intCast(files.len());
+    std.mem.sort(i64, runs.items(), {}, std.sort.asc(i64));
+    const rl = runs.items();
+    const n_runs: i64 = @intCast(rl.len);
+    const run_median: i64 = if (rl.len > 0) rl[rl.len / 2] else 0;
+    const run_nine: i64 = if (rl.len > 0) rl[rl.len * 9 / 10] else 0;
     if (a.json) {
         const prof = gpa.dupe(core.J.Pair, &.{
             .{ .k = "pages", .v = .{ .i = n_pages } },       .{ .k = "words", .v = .{ .i = t.words } },
@@ -523,7 +529,8 @@ fn runMeasure(a: *Args) u8 {
             .{ .k = "excl_per_k", .v = .{ .f = excl_k } },   .{ .k = "q_per_k", .v = .{ .f = q_k } },
             .{ .k = "colon_per_k", .v = .{ .f = colon_k } }, .{ .k = "dash_per_k", .v = .{ .f = dash_k } },
             .{ .k = "one_sentence_para_pct", .v = .{ .f = one_pct } }, .{ .k = "ellipses", .v = .{ .i = t.ellipses } },
-            .{ .k = "colon_leads", .v = .{ .i = t.colonLeads } },
+            .{ .k = "colon_leads", .v = .{ .i = t.colonLeads } }, .{ .k = "runs", .v = .{ .i = n_runs } },
+            .{ .k = "run_median", .v = .{ .i = run_median } }, .{ .k = "run_nine_in_ten", .v = .{ .i = run_nine } },
         }) catch oom();
         core.jWrite(out, .{ .obj = gpa.dupe(core.J.Pair, &.{ .{ .k = "profile", .v = .{ .obj = prof } }, .{ .k = "pages", .v = .{ .arr = pages.items() } } }) catch oom() }, 0) catch {};
         out.writeAll("\n") catch {};
@@ -543,6 +550,7 @@ fn runMeasure(a: *Args) u8 {
         \\// median {d} (quartiles {d} and {d}) | over 40 words {s} % | under 10 words {s} %
         \\// per thousand words: colons {s}, dashes {s}, exclamations {s}, questions {s}
         \\// paragraphs of one sentence {s} %
+        \\// prose runs {d}: median {d} words, nine in ten at {d} words or under
         \\
         \\DEFINE PROFILE {s} (
         \\  SENTENCE_MEDIAN {d} WITHIN {s},
@@ -551,6 +559,7 @@ fn runMeasure(a: *Args) u8 {
         \\  DASHES AT_MOST {s} PER_THOUSAND,
         \\  COLONS AT_LEAST {s} PER_THOUSAND,
         \\  EXCLAMATIONS AT_MOST {s} PER_THOUSAND,
+        \\  PROSE_RUNS_OVER {d} AT_MOST 10 PER_HUNDRED,
         \\  MIN_WORDS 300,
         \\  EVIDENCE "Measured on {s}: {d} words"
         \\)
@@ -560,10 +569,11 @@ fn runMeasure(a: *Args) u8 {
         t.median,                              t.q1,                                   t.q3,
         N(long_pct),                           N(under10),                             N(colon_k),
         N(dash_k),                             N(excl_k),                              N(q_k),
-        N(one_pct),                            name,                                   t.median,
+        N(one_pct),                            n_runs,                                 run_median,
+        run_nine,                              name,                                   t.median,
         N(K.room(fi(t.median), 0.25)),         N(K.room(long_pct, 1.8)),               N(@max(1, @floor(under10 * 0.5))),
         N(K.room(dash_k, 2)),                  N(@max(1, @floor(colon_k * 0.5))),      N(K.room(excl_k, 1.7)),
-        where,                                 t.words,
+        run_nine,                              where,                                  t.words,
     }) catch {};
     return 0;
 }
@@ -613,7 +623,7 @@ pub fn main() void {
         out.print("prosa {s} (language {s}, contract {s})\n", .{ core.version_court, core.version_language, contract.version }) catch {};
         finish(0);
     }
-    if (eq(cmd, "brief") or eq(cmd, "drift") or eq(cmd, "readings") or eq(cmd, "pack")) fail(cat(&.{ cmd, " is not ported to this binary: run node tools/prosa/cli.js ", cmd }));
+    if (eq(cmd, "brief") or eq(cmd, "drift") or eq(cmd, "readings") or eq(cmd, "units") or eq(cmd, "agree") or eq(cmd, "pack")) fail(cat(&.{ cmd, " is not ported to this binary: run node tools/prosa/cli.js ", cmd }));
     out.print("{s}\n", .{usage}) catch {};
     finish(2);
 }

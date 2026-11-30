@@ -37,9 +37,9 @@ const PAGES = {
   prior: { label: 'Prior work', subject: 'prior work', h1: 'Prior work compared with Prosa',
     title: 'Prior work: what exists and what Prosa adds',
     description: 'The prior work of Prosa is the set of tools, controlled languages and studies that govern or measure written text. The page states what each one gives and what Prosa adds, with its source.' },
-  kinds: { label: 'The kinds', subject: 'kind', h1: 'The ten kinds of declaration',
-    title: 'The kinds: the ten declarations of a .proz file',
-    description: 'A kind of Prosa is one of the ten forms a declaration takes in a .proz file. The page shows each kind with a declaration cut from a real file of the repository.' },
+  kinds: { label: 'The kinds', subject: 'kind', h1: 'The eleven kinds of declaration',
+    title: 'The kinds: the eleven declarations of a .proz file',
+    description: 'A kind of Prosa is one of the eleven forms a declaration takes in a .proz file. The page shows each kind with a declaration cut from a real file of the repository.' },
   levels: { label: 'Levels', subject: 'level', h1: 'The five levels of judgment',
     title: 'Levels: the five stages of the court',
     description: 'A level of Prosa is one of the five stages at which the court judges: syntax, declaration, text, measure and reading. The page shows a real refusal at each level.' },
@@ -127,9 +127,9 @@ function docket(names, page) { // one row per fixture: the first finding of a re
   return out + '</tbody></table></div>';
 }
 function diagnosticsTables() {
-  const names = { 1: 'Level 1: the syntax of a .proz file', 2: 'Level 2: the declaration', 3: 'Level 3: the text', 4: 'Level 4: the measure' };
+  const names = { 1: 'Level 1: the syntax of a .proz file', 2: 'Level 2: the declaration', 3: 'Level 3: the text', 4: 'Level 4: the measure', 5: 'Level 5: the reading under a map' };
   let out = '';
-  for (const lv of [1, 2, 3, 4]) {
+  for (const lv of [1, 2, 3, 4, 5]) {
     const rows = Object.keys(contract.violations).filter(c => contract.violations[c].level === lv);
     out += '<h3>' + names[lv] + '</h3>\n<div class="table"><table>\n<thead><tr><th scope="col">Code</th><th scope="col">Severity</th><th scope="col">What the court says</th><th scope="col">The invariant</th></tr></thead>\n<tbody>\n';
     for (const c of rows) { const v = contract.violations[c]; out += '<tr><th scope="row"><code>' + c + '</code></th><td>' + v.severity + '</td><td><code class="msg">' + esc(v.summary) + '</code></td><td>' + esc(v.invariant) + '</td></tr>\n'; }

@@ -71,3 +71,8 @@ A remark of the author becomes a rule in four moves, and the agent makes the fir
 The court decides words, patterns, positions and counts. A `READING` names what it leaves to a reader: whether a sentence
 teases, whether a paragraph is in the author's voice. `prosa readings` lists each reading as recorded or due, and the record
 is a file a person or an AI model writes under the declared question.
+
+A reading that names a `MAP` has its own loop. `prosa units <text>` prints the record to fill, one unit per section. The AI
+agent gives each unit its marks, its pull, its reason and its action, and quotes the text for the two anchors.
+`prosa readings <file.proz>` then judges the record: a quotation the text lacks refuses it, and each law of the map that
+the record breaks is a warning on the text.

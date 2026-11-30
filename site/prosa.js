@@ -6,14 +6,15 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const VERSION = { language: '0.1', court: '0.1.1' };
+  const VERSION = { language: '0.2', court: '0.2.0' };
 
-  const KINDS = ['STYLE', 'TERM', 'WORDLIST', 'PATTERN', 'PROFILE', 'FORM', 'ZONE', 'PIECE', 'ALLOW', 'READING'];
+  const KINDS = ['STYLE', 'TERM', 'WORDLIST', 'PATTERN', 'PROFILE', 'FORM', 'ZONE', 'PIECE', 'ALLOW', 'READING', 'MAP'];
   const RULE_KINDS = ['TERM', 'WORDLIST', 'PATTERN', 'PROFILE'];
   const ZONES = ['title', 'heading', 'lede', 'body', 'list', 'quote'];
   const POSITIONS = ['sentence_start', 'sentence_end', 'paragraph_start', 'paragraph_end'];
   const MEASURES = ['SENTENCE_MEDIAN', 'SENTENCES_OVER', 'SENTENCES_UNDER', 'DASHES', 'COLONS', 'EXCLAMATIONS', 'COLD_EXCLAMATIONS',
-    'QUESTIONS', 'ELLIPSES', 'COLON_LEADS', 'ONE_SENTENCE_PARAGRAPHS'];
+    'QUESTIONS', 'ELLIPSES', 'COLON_LEADS', 'ONE_SENTENCE_PARAGRAPHS', 'PROSE_RUNS_OVER'];
+  const MAP_BOUNDS = ['SCALE', 'LOW', 'LOW_RUN', 'OPENS', 'CLOSES', 'UNCOVERED', 'CENTRAL_SILENT'];
   const COMMON = { CODE: 'code', SEVERITY: 'severity', EVIDENCE: 'str', LANGUAGE: 'id', IN: 'ids', ON: 'ids', MENTIONS: 'id', KEEPS: 'words', SAYS: 'str' };
   const FIELDS = {
     STYLE: { LANGUAGES: 'ids', ADOPTS: 'ids', HOLDS: 'ids', DECLINES: 'ids', MEASURED_FROM: 'str' },
@@ -26,12 +27,14 @@
     ZONE: { EXEMPT_FROM: 'codes', REASON: 'str' },
     PIECE: { FILE: 'str', FILES: 'str', FOLLOWS: 'id', FORM: 'id', SUBJECT: 'str', SUBJECT_FROM: 'id', LANGUAGE: 'id', READER: 'any' },
     ALLOW: { FILE: 'str', LINE_HOLDS: 'str', EXCUSES: 'code', REASON: 'str' },
-    READING: { ON: 'id', ASKS: 'str', RECORDS: 'str', EVIDENCE: 'str' },
+    READING: { ON: 'id', ASKS: 'str', RECORDS: 'str', EVIDENCE: 'str', MAP: 'id' },
+    MAP: { MARKS: 'ids', ACTIONS: 'ids', LEDGER: 'id', LOW_ALLOWED_IN: 'words', EVIDENCE: 'str' },
   };
+  MAP_BOUNDS.forEach(m => { FIELDS.MAP[m] = 'bound'; });
   MEASURES.forEach(m => { FIELDS.PROFILE[m] = 'bound'; });
   const REQUIRED = {
     STYLE: [], TERM: ['MEANS', 'REFUSES'], WORDLIST: ['REFUSES', 'CODE'], PATTERN: ['MATCHES', 'CODE'], PROFILE: [], FORM: [],
-    ZONE: ['EXEMPT_FROM', 'REASON'], PIECE: ['FOLLOWS'], ALLOW: ['FILE', 'LINE_HOLDS', 'EXCUSES', 'REASON'], READING: ['ON', 'ASKS', 'RECORDS'],
+    ZONE: ['EXEMPT_FROM', 'REASON'], PIECE: ['FOLLOWS'], ALLOW: ['FILE', 'LINE_HOLDS', 'EXCUSES', 'REASON'], READING: ['ON', 'ASKS', 'RECORDS'], MAP: ['MARKS'],
   };
   const DEFAULTS = { TERM: ['TERM_SYNONYM', 'error'], WORDLIST: [null, 'warning'], PATTERN: [null, 'error'], PROFILE: ['OFF_PROFILE', 'warning'] };
 
@@ -191,6 +194,7 @@
     if (d.fields.MENTIONS && !['skipped', 'judged'].includes(idv(d, 'MENTIONS'))) badv('MENTIONS', 'skipped or judged is expected');
     if (d.fields.AT && !POSITIONS.includes(idv(d, 'AT'))) badv('AT', 'one of ' + POSITIONS.join(', '));
     if (d.fields.IN && flat(d, 'IN').some(z => !ZONES.includes(z))) badv('IN', 'zones are ' + ZONES.join(', '));
+    if (d.kind === 'MAP' && idv(d, 'LEDGER') !== undefined && idv(d, 'LEDGER') !== 'kept') badv('LEDGER', 'kept is expected');
   }
 
   // ---------------------------------------------------------------- words and entries
@@ -385,10 +389,16 @@
       const afterRun = prev.includes('code') || /(prints|printed|gives|returns|answers|complains|says|shows|output|verdict|kept|raised|ran|run it|execute)/.test(b.text.toLowerCase());
       if (!afterRun) { cold += n; coldAt.push(b.line); }
     });
+    const runs = []; let run = -1; // a prose run: the words of prose between two beats
+    for (const b of blocks) {
+      if (b.kind === 'code' || (b.kind === 'skip' && /^(\||!\[|\*Fig|<figure|<svg)/.test(b.text))) { if (run >= 0) runs.push(run); run = -1; continue; }
+      if (b.kind === 'prose') run = Math.max(run, 0) + (b.text.match(/[A-Za-zÀ-ÿ'’]+/g) || []).length;
+    }
+    if (run >= 0) runs.push(run);
     let colonLeads = 0;
     blocks.forEach((b, idx) => { if (b.kind === 'prose' && b.text.trimEnd().endsWith(':') && blocks[idx + 1] && blocks[idx + 1].kind === 'prose') colonLeads++; });
     return {
-      words, sentences: lens.length, paragraphs: prose.length, lens: allLens,
+      words, sentences: lens.length, paragraphs: prose.length, lens: allLens, runs,
       median: lens.length ? lens[Math.floor(lens.length / 2)] : 0, q1: lens.length ? lens[Math.floor(lens.length / 4)] : 0, q3: lens.length ? lens[Math.floor(3 * lens.length / 4)] : 0,
       excl, cold, coldAt, questions: count(joined, '?'), colons: count(joined, ':'),
       dashes: count(joined, '—') + count(joined, ' - ') + count(joined, '–'),
@@ -397,7 +407,7 @@
     };
   }
   function pool(ms) { // the profile of a corpus: every sentence of every page in one pool
-    const t = { words: 0, sentences: 0, paragraphs: 0, lens: [], excl: 0, cold: 0, coldAt: [], questions: 0, colons: 0, dashes: 0, ellipses: 0, colonLeads: 0, oneSentenceParas: 0 };
+    const t = { words: 0, sentences: 0, paragraphs: 0, lens: [], runs: [], excl: 0, cold: 0, coldAt: [], questions: 0, colons: 0, dashes: 0, ellipses: 0, colonLeads: 0, oneSentenceParas: 0 };
     for (const m of ms) { for (const k of Object.keys(t)) { if (Array.isArray(t[k])) t[k] = t[k].concat(m[k]); else t[k] += m[k]; } }
     const l = t.lens.map(x => x.n).sort((a, b) => a - b);
     t.median = l.length ? l[Math.floor(l.length / 2)] : 0; t.q1 = l.length ? l[Math.floor(l.length / 4)] : 0; t.q3 = l.length ? l[Math.floor(3 * l.length / 4)] : 0;
@@ -407,9 +417,9 @@
     const perK = c => (m.words ? c * 1000 / m.words : 0);
     const over = n => m.lens.filter(x => x.n > n && !x.list).length, under = n => m.lens.filter(x => x.n < n).length;
     const raw = { SENTENCE_MEDIAN: m.median, SENTENCES_OVER: over(b.threshold), SENTENCES_UNDER: under(b.threshold), DASHES: m.dashes, COLONS: m.colons, EXCLAMATIONS: m.excl,
-      COLD_EXCLAMATIONS: m.cold, QUESTIONS: m.questions, ELLIPSES: m.ellipses, COLON_LEADS: m.colonLeads, ONE_SENTENCE_PARAGRAPHS: m.oneSentenceParas }[name];
+      COLD_EXCLAMATIONS: m.cold, QUESTIONS: m.questions, ELLIPSES: m.ellipses, COLON_LEADS: m.colonLeads, ONE_SENTENCE_PARAGRAPHS: m.oneSentenceParas, PROSE_RUNS_OVER: m.runs.filter(x => x > b.threshold).length }[name];
     if (b.unit === 'PER_THOUSAND') return r1(perK(raw));
-    if (b.unit === 'PER_HUNDRED') return r1(100 * raw / Math.max(1, name === 'ONE_SENTENCE_PARAGRAPHS' ? m.paragraphs : m.sentences));
+    if (b.unit === 'PER_HUNDRED') return r1(100 * raw / Math.max(1, name === 'ONE_SENTENCE_PARAGRAPHS' ? m.paragraphs : name === 'PROSE_RUNS_OVER' ? m.runs.length : m.sentences));
     return raw;
   }
 
@@ -449,17 +459,18 @@
     const ref = (d, field, kinds) => { for (const x of flat(d, field)) if (x && (!ix[x] || !kinds.includes(ix[x].kind))) D('UNKNOWN_REFERENCE', d, { field, name: x, kinds: kinds.join(' or ') }, d.fields[field].line); };
     for (const d of decls) {
       if (!KINDS.includes(d.kind)) continue;
-      if ((RULE_KINDS.includes(d.kind) || d.kind === 'FORM') && !str(d, 'EVIDENCE')) D('RULE_WITHOUT_EVIDENCE', d, { kind: d.kind });
+      if ((RULE_KINDS.includes(d.kind) || d.kind === 'FORM' || d.kind === 'MAP') && !str(d, 'EVIDENCE')) D('RULE_WITHOUT_EVIDENCE', d, { kind: d.kind });
       if (d.kind === 'STYLE') { ref(d, 'ADOPTS', ['STYLE']); ref(d, 'HOLDS', RULE_KINDS); ref(d, 'DECLINES', RULE_KINDS); if (chain(ix, d.name, 'ADOPTS', 'STYLE') === null) D('ADOPTION_CYCLE', d, { field: 'ADOPTS' }); }
       if (d.kind === 'FORM') { ref(d, 'EXTENDS', ['FORM']); if (chain(ix, d.name, 'EXTENDS', 'FORM') === null) D('ADOPTION_CYCLE', d, { field: 'EXTENDS' }); }
       if (RULE_KINDS.includes(d.kind)) ref(d, 'ON', ['FORM']);
-      if (d.kind === 'READING') ref(d, 'ON', ['FORM']);
+      if (d.kind === 'READING') { ref(d, 'ON', ['FORM']); ref(d, 'MAP', ['MAP']); }
       if (d.kind === 'PIECE') {
         ref(d, 'FOLLOWS', ['STYLE']); ref(d, 'FORM', ['FORM']);
         const fn = idv(d, 'FORM');
         if (fn && ix[fn] && ix[fn].kind === 'FORM') { const f = formOf(ix, fn); if ((f.fields.TITLE_HOLDS || f.fields.FIRST_SENTENCE_HOLDS) && !d.fields.SUBJECT && !d.fields.SUBJECT_FROM) D('PIECE_WITHOUT_SUBJECT', d, { form: fn }); }
       }
       if (d.kind === 'PROFILE') for (const k of d.order) { if (MEASURES.includes(k)) { const b = bound(d.fields[k]); if (b && b.min !== undefined && b.max !== undefined && b.min > b.max) D('BOUND_INVERTED', d, { field: k }, d.fields[k].line); } }
+      if (d.kind === 'MAP') for (const k of d.order) { if (MAP_BOUNDS.includes(k)) { const b = bound(d.fields[k]); if (b && b.min !== undefined && b.max !== undefined && b.min > b.max) D('BOUND_INVERTED', d, { field: k }, d.fields[k].line); } }
       if (d.kind === 'PATTERN' && d.fields.MATCHES) {
         const lang = idv(d, 'LANGUAGE') || 'en';
         const test = (k, want, code) => { const s = str(d, k); if (s === undefined) return; const hit = judgeRule(d, [{ kind: 'prose', text: s, line: 1, headings: [] }], lang, contract, {}, true).length > 0; if (hit !== want) D(code, d, { text: s }, d.fields[k].line); };
@@ -637,7 +648,7 @@
       if (level >= 4) {
         for (const r of rules) {
           if (r.kind !== 'PROFILE' || !langOk(r, lang)) continue;
-          if (r.fields.ON && (!t.form || !flat(r, 'ON').includes(t.form))) continue;
+          if (r.fields.ON && (!t.form || (!flat(r, 'ON').includes(t.form) && !(chain(ix, t.form, 'EXTENDS', 'FORM') || []).some(f => flat(r, 'ON').includes(f.name))))) continue;
           const min = numv(r, 'MIN_WORDS') === undefined ? 300 : numv(r, 'MIN_WORDS'); if (m.words < min) continue;
           const cites = ['rule:' + r.name]; if (str(r, 'EVIDENCE')) cites.push('evidence:' + str(r, 'EVIDENCE'));
           for (const k of r.order) {
@@ -771,6 +782,133 @@
     return { phrases: kept, marks, draftWords: a.words, corpusWords: b.words };
   }
 
-  return { VERSION, KINDS, RULE_KINDS, MEASURES, ZONES, parse, checkDeclarations, judge, judgeRule, read, readMarkdown, readHtml, sentences, measure, pool, measured, bound,
+  // ---------------------------------------------------------------- level 5: a reading held to account
+
+  // An anchor is compared word by word: a word is a run of letters and digits of any script, in lower case, its marks removed.
+  function anchorWords(s) { return s.normalize('NFD').replace(/[\p{Mn}ـ]/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; }
+  function proseWords(doc) { // the words of the prose of a text, each with its line
+    const out = [];
+    for (const b of doc.blocks) {
+      if (b.kind !== 'prose') continue;
+      const re = /[\p{L}\p{N}][\p{L}\p{N}\p{Mn}ـ]*/gu; let m;
+      while ((m = re.exec(b.text))) { const w = anchorWords(m[0])[0]; if (w) out.push({ w, line: b.line + count(b.text.slice(0, m.index), '\n') }); }
+    }
+    return out;
+  }
+  function readRecord(text, file) { // the record of a reading under a map: its tensions, then one block per unit
+    const lines = text.replace(/\r\n?/g, '\n').split('\n'); const rec = { file: file || '', front: {}, tensions: [], units: [] };
+    let i = 0, u = null;
+    if (lines[0] && lines[0].startsWith('---')) { for (i = 1; i < lines.length && !lines[i].startsWith('---'); i++) { const m = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(lines[i]); if (m) rec.front[m[1]] = m[2].trim(); } i++; }
+    const names = v => v.split(',').map(x => x.trim()).filter(Boolean);
+    const quote = v => v.replace(/^[\s"“«'…]+|[\s"”»'…]+$/g, '');
+    for (; i < lines.length; i++) {
+      const s = lines[i].trim(); let m;
+      if ((m = /^##\s+Unit\s+(\S+)/.exec(s))) { u = { name: m[1], line: i + 1, marks: [], opens: [], raises: [], pays: [], leaves: [] }; rec.units.push(u); continue; }
+      if (!u && (m = /^tension\s+([a-z][a-z0-9_]*):\s*(.+)$/.exec(s))) { rec.tensions.push({ name: m[1], says: m[2], line: i + 1 }); continue; }
+      if (!u || !(m = /^([a-z]+):\s*(.*)$/.exec(s))) continue;
+      const k = m[1], v = m[2].trim();
+      if (k === 'from' || k === 'to') u[k] = quote(v);
+      else if (k === 'because' || k === 'action') u[k] = v;
+      else if (k === 'pull') { u.pullText = v; u.pull = /^\d+(\.\d+)?$/.test(v) ? Number(v) : NaN; }
+      else if (['marks', 'opens', 'raises', 'pays', 'leaves'].includes(k)) u[k] = names(v);
+    }
+    return rec;
+  }
+  // judgeReading(decls, reading, text, recordText, opts) -> the findings on one record of a READING that names a MAP; null without a MAP.
+  // The record is judged first: an error there refuses it. The laws of the map are computed on a lawful record only.
+  function judgeReading(decls, reading, text, recordText, opts) {
+    opts = opts || {}; const contract = opts.contract, file = opts.file || '', recFile = opts.record || '';
+    const ix = index(decls); const map = ix[idv(reading, 'MAP')];
+    if (!map || map.kind !== 'MAP') return null;
+    const cites = ['reading:' + reading.name, 'map:' + map.name]; if (str(map, 'EVIDENCE')) cites.push('evidence:' + str(map, 'EVIDENCE'));
+    const doc = read(text, file), rec = readRecord(recordText, recFile), U = rec.units; let out = [];
+    const E = (code, u, vars) => out.push(diag(contract, code, recFile, u ? u.line : 1, u ? 'unit ' + u.name : reading.name, Object.assign({ map: map.name, unit: u ? u.name : '' }, vars), { cites }));
+    const B = (k, min, max) => { const b = map.fields[k] ? bound(map.fields[k]) : null; return { min: b && b.min !== undefined ? b.min : min, max: b && b.max !== undefined ? b.max : max }; };
+    const scale = B('SCALE', 1, 5), marks = flat(map, 'MARKS'), actions = flat(map, 'ACTIONS'), tens = rec.tensions.map(t => t.name);
+    if (!U.length) E('RECORD_WITHOUT_UNITS', null, {});
+    for (const u of U) {
+      for (const k of ['from', 'to', 'marks', 'pull', 'because'].concat(actions.length ? ['action'] : [])) if (k === 'marks' ? !u.marks.length : k === 'pull' ? !u.pullText : !u[k]) E('UNIT_FIELD_MISSING', u, { field: k });
+      if (u.pullText && !(u.pull >= scale.min && u.pull <= scale.max)) E('PULL_OFF_SCALE', u, { pull: u.pullText, min: scale.min, max: scale.max });
+      for (const k of u.marks) if (k !== 'none' && !marks.includes(k)) E('UNKNOWN_MARK', u, { mark: k, marks: marks.join(', ') });
+      if (actions.length && u.action && !actions.includes(u.action)) E('UNKNOWN_ACTION', u, { action: u.action, actions: actions.join(', ') });
+      for (const k of u.opens.concat(u.raises, u.pays, u.leaves)) if (!tens.includes(k)) E('UNKNOWN_TENSION', u, { tension: k });
+    }
+    // the anchors: each unit starts and ends on words the text holds, after the unit before it
+    const W = proseWords(doc); let cursor = 0, covered = 0, anchored = true;
+    const find = (seq, from) => { if (!seq.length) return -1; for (let i = from; i + seq.length <= W.length; i++) { let k = 0; while (k < seq.length && W[i + k].w === seq[k]) k++; if (k === seq.length) return i; } return -1; };
+    for (const u of U) {
+      if (!u.from || !u.to) { anchored = false; continue; }
+      const F = anchorWords(u.from), T = anchorWords(u.to); const s = find(F, cursor);
+      if (s === -1) { anchored = false; if (find(F, 0) === -1) E('ANCHOR_NOT_FOUND', u, { end: 'starts', words: u.from }); else E('UNIT_OUT_OF_ORDER', u, {}); continue; }
+      const e = find(T, s);
+      if (e === -1) { anchored = false; E('ANCHOR_NOT_FOUND', u, { end: 'ends', words: u.to }); continue; }
+      u.start = s; u.end = e + T.length; u.textLine = W[s].line; covered += u.end - u.start; cursor = u.end;
+    }
+    const most = B('UNCOVERED', 0, Infinity).max;
+    if (U.length && anchored && W.length - covered > most) E('TEXT_NOT_COVERED', null, { words: W.length - covered, most });
+    const res = { diagnostics: out, lawful: !out.length, map: map.name, record: rec, units: U.length, words: W.length, covered, curve: U.map(u => u.pull) };
+    if (!res.lawful) return res;
+    // the laws of the map: the reader's findings, computed, each at the line where its unit starts
+    const Wn = (code, u, subject, vars) => out.push(diag(contract, code, file, u.textLine, subject, Object.assign({ map: map.name, unit: u.name }, vars), { cites }));
+    const low = B('LOW', 0, -Infinity).max, lowRun = B('LOW_RUN', 0, Infinity).max, opens = B('OPENS', -Infinity, 0).min, closes = B('CLOSES', -Infinity, 0).min;
+    const keep = actions[0], isNone = u => u.marks.length === 1 && u.marks[0] === 'none';
+    const heads = []; for (const b of doc.blocks) for (const h of b.headings || []) if (h.level === 2) heads.push(h);
+    const allowed = flat(map, 'LOW_ALLOWED_IN').map(x => String(x).toLowerCase());
+    const free = u => { let h = null; for (const x of heads) if (x.line <= u.textLine) h = x; return !!h && allowed.includes(h.text.toLowerCase()); }; // a section where a low unit is lawful
+    const first = U[0], last = U[U.length - 1];
+    if (first.pull < opens) Wn('COLD_OPENING', first, 'unit ' + first.name, { pull: first.pull, bound: opens });
+    if (last.pull < closes) Wn('WEAK_CLOSE', last, 'unit ' + last.name, { pull: last.pull, bound: closes });
+    let run = [];
+    const flush = () => { if (run.length > lowRun) Wn('LOW_RUN', run[0], 'units ' + run[0].name + ' to ' + run[run.length - 1].name, { count: run.length, low, first: run[0].name, last: run[run.length - 1].name, bound: lowRun }); run = []; };
+    for (const u of U) { if (u.pull <= low && !free(u)) run.push(u); else flush(); }
+    flush();
+    for (const u of U) {
+      if (free(u)) continue;
+      if (u.pull <= low && keep && u.action === keep) Wn('LOW_UNIT_KEPT', u, 'unit ' + u.name, { pull: u.pull, action: keep });
+      if (isNone(u)) Wn('UNIT_WITHOUT_MARK', u, 'unit ' + u.name, {});
+    }
+    if (idv(map, 'LEDGER') === 'kept') {
+      const opened = Object.create(null), closed = Object.create(null); const open = new Set();
+      U.forEach((u, k) => {
+        const ends = u.pays.concat(u.leaves);
+        for (const t of ends) { if (opened[t] === undefined && !u.opens.includes(t)) Wn('PAID_BEFORE_OPENED', u, t, { tension: t }); closed[t] = k; }
+        for (const t of u.opens) { if (opened[t] === undefined) opened[t] = k; open.add(t); }
+        for (const t of ends) open.delete(t);
+        if (!isNone(u) && !free(u) && !u.opens.length && !u.raises.length && !ends.length) Wn('UNIT_MOVES_NOTHING', u, 'unit ' + u.name, {});
+        if (k < U.length - 1 && !open.size) Wn('LEDGER_EMPTY', u, 'unit ' + u.name, {});
+      });
+      for (const t of rec.tensions) if (opened[t.name] !== undefined && closed[t.name] === undefined) Wn('NEVER_PAID', U[opened[t.name]], t.name, { tension: t.name, unit: U[opened[t.name]].name });
+      if (opened.central !== 0) Wn('CENTRAL_LATE', first, 'central', { where: opened.central === undefined ? 'opened by no unit' : 'opened in unit ' + U[opened.central].name });
+      const silent = B('CENTRAL_SILENT', 0, Infinity).max; let quiet = [], live = false;
+      const end = () => { if (quiet.length > silent) Wn('CENTRAL_SILENT', quiet[0], 'units ' + quiet[0].name + ' to ' + quiet[quiet.length - 1].name, { count: quiet.length, bound: silent }); quiet = []; };
+      for (const u of U) {
+        const touch = [u.opens, u.raises, u.pays, u.leaves].some(l => l.includes('central'));
+        if (u.opens.includes('central')) live = true;
+        if (touch || !live) end(); else quiet.push(u);
+        if (u.pays.includes('central') || u.leaves.includes('central')) { end(); live = false; }
+      }
+      end();
+    }
+    // a declared ZONE excuses the findings of the laws as it excuses any other finding on the text
+    const zones = Object.create(null); for (const d of decls) if (d.kind === 'ZONE') zones[d.name] = flat(d, 'EXEMPT_FROM');
+    const zoneAt = ln => { let z = null; for (const b of doc.blocks) { if (b.line > ln) break; z = b.zone; } return z; };
+    out = out.filter(d => { const z = zoneAt(d.span.line); return !(z && zones[z] && zones[z].includes(d.code)); });
+    out.sort((a, b) => a.span.line - b.span.line || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
+    res.diagnostics = out;
+    return res;
+  }
+  // unitsOf(doc) -> the sections of a text as units to fill: one per level-2 heading, with the opening before the first
+  function unitsOf(doc) {
+    const secs = []; let cur = { title: '', blocks: [] };
+    for (const b of doc.blocks) {
+      const h = (b.headings || []).find(x => x.level === 2);
+      if (h) { if (cur.blocks.length) secs.push(cur); cur = { title: h.text, blocks: [] }; } else if (b.kind === 'prose' && !/^\[AUTHOR:/.test(b.text)) cur.blocks.push(b);
+    }
+    if (cur.blocks.length) secs.push(cur);
+    const raw = s => s.replace(/[*_`]/g, '').split(/\s+/).filter(Boolean);
+    return secs.map(s => ({ title: s.title, from: raw(s.blocks[0].text).slice(0, 7).join(' '), to: raw(s.blocks[s.blocks.length - 1].text).slice(-7).join(' '), line: s.blocks[0].line }));
+  }
+
+  return { VERSION, KINDS, RULE_KINDS, MEASURES, ZONES, readRecord, judgeReading, unitsOf, anchorWords, parse, checkDeclarations, judge, judgeRule, read, readMarkdown, readHtml, sentences, measure, pool, measured, bound,
     tokens, compileEntries, findEntries, rulesOf, formOf, index, flat, str, idv, kwv, numv, reportText, envelope, brief, drift, diag };
 });

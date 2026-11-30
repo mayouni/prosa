@@ -1,7 +1,7 @@
 <p class="sub">Prosa is a declarative language that governs written text by compilation: a writing style is declared in <code>.proz</code> files, and a court refuses, by name, every sentence the declaration forbids. It ensures that a remark an author makes about a draft becomes a rule the court raises on every later draft.</p>
 <div class="actions">
   <a href="try.html">Open the court in this browser</a>
-  <a href="kinds.html">Read the ten declarations</a>
+  <a href="kinds.html">Read the eleven declarations</a>
 </div>
 <!--main-->
 <section>

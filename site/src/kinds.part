@@ -1,4 +1,4 @@
-<p class="sub">A kind is one of the ten forms a declaration of Prosa takes in a <code>.proz</code> file. The kinds let a house state its whole style as data: its rules, the structure of its texts, its excuses and the judgments that stay with a reader.</p>
+<p class="sub">A kind is one of the eleven forms a declaration of Prosa takes in a <code>.proz</code> file. The kinds let a house state its whole style as data: its rules, the structure of its texts, its excuses and the judgments that stay with a reader.</p>
 <!--main-->
 <section>
   <div class="narrow">
@@ -18,6 +18,7 @@
         <tr><th scope="row"><code>ALLOW</code></th><td>Excuse</td><td>One line of one file excused from one code, with a reason</td></tr>
         <tr><th scope="row"><code>PIECE</code></th><td>Binding</td><td>A text bound to a style, a form and a subject</td></tr>
         <tr><th scope="row"><code>READING</code></th><td>Judgment of a reader</td><td>A question put to a reader, and the folder of its records</td></tr>
+        <tr><th scope="row"><code>MAP</code></th><td>Shape of a reading</td><td>The marks, the scale and the laws of a reading written unit by unit</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -99,17 +100,25 @@
 <section>
   <div class="narrow">
     <h2>READING: a question that stays with a reader</h2>
-    <p>A <code>READING</code> names a judgment the court leaves to a reader, a person or an AI model: it states the question and the folder of records. The command <code>prosa readings</code> lists each reading as recorded or due.</p>
+    <p>A <code>READING</code> names a judgment the court leaves to a reader, a person or an AI model: it states the question and the folder of records. The command <code>prosa readings</code> lists each reading as recorded or due. A reading that names a <code>MAP</code> is judged: the court checks its record against the text.</p>
     <!--proz: styles/ayouni/ayouni.proz voice_reader-->
   </div>
 </section>
 
 <section class="alt">
   <div class="narrow">
-    <h2>The files the ten examples are cut from</h2>
+    <h2>MAP: the shape of a reading the court holds to account</h2>
+    <p>A <code>MAP</code> gives a reading its shape. The reader cuts the text into units and gives each one its marks, its pull on the scale, its reason and its action. Each unit quotes the words it starts on and the words it ends on. The court finds each quotation in the text, then computes the laws of the map on the record: a cold opening, low units in a row, a tension that no unit pays.</p>
+    <!--proz: styles/ayouni/ayouni.proz ayouni_chapter-->
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>The files the eleven examples are cut from</h2>
     <p>Each example above is cut at build time from a file of the repository, so the page and the court read the same text.</p>
     <ul>
-      <li>The examples of <code>STYLE</code>, <code>TERM</code>, <code>WORDLIST</code>, <code>PATTERN</code>, <code>FORM</code> and <code>READING</code> come from <code>styles/ayouni/ayouni.proz</code>, the style of the first house.</li>
+      <li>The examples of <code>STYLE</code>, <code>TERM</code>, <code>WORDLIST</code>, <code>PATTERN</code>, <code>FORM</code>, <code>READING</code> and <code>MAP</code> come from <code>styles/ayouni/ayouni.proz</code>, the style of the first house.</li>
       <li>The form <code>governed_text</code> comes from <code>constitution/reader_rights.proz</code>.</li>
       <li>The examples of <code>PROFILE</code>, <code>ZONE</code> and <code>ALLOW</code> come from the conformance fixtures.</li>
       <li>The example of <code>PIECE</code> comes from <code>site/site.proz</code>, the declaration of this site.</li>

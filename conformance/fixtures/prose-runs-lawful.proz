@@ -1,0 +1,14 @@
+// Expected: none
+DEFINE STYLE house (
+  HOLDS [run_bound]
+)
+DEFINE PROFILE run_bound (
+  PROSE_RUNS_OVER 30 AT_MOST 40 PER_HUNDRED,
+  MIN_WORDS 20,
+  CODE LONG_PROSE_RUN,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE PIECE the_page (
+  FILE "prose-runs-lawful.md",
+  FOLLOWS house
+)

@@ -76,13 +76,31 @@ The measures read the prose blocks only, joined by blank lines.
 | `ELLIPSES` | Prose blocks that end on `...` or `…` |
 | `COLON_LEADS` | Prose blocks that end on `:` and are followed by a prose block |
 | `ONE_SENTENCE_PARAGRAPHS` | Prose blocks of one sentence and more than three words |
+| `PROSE_RUNS_OVER N` | Prose runs longer than N words |
+
+A **beat** is a `code` block, or a `skip` block that starts with `|`, `![`, `*Fig`, `<figure` or `<svg`: a run, a table or a
+figure. A **prose run** is the count of the words of the prose blocks between two beats, or between a beat and an end of the
+text. A heading and a zone comment leave a run open. In an HTML file the beats are the `pre` blocks.
 
 The run words are: prints, printed, gives, returns, answers, complains, says, shows, output, verdict, kept, raised, ran,
 run it, execute.
 
 A rate `PER_THOUSAND` is the count times 1000 over the words, rounded to one decimal. A rate `PER_HUNDRED` is the count times
-100 over the sentences, or over the prose blocks for `ONE_SENTENCE_PARAGRAPHS`, rounded to one decimal. A corpus is measured
+100 over the sentences, over the prose blocks for `ONE_SENTENCE_PARAGRAPHS`, or over the prose runs for `PROSE_RUNS_OVER`,
+rounded to one decimal. A corpus is measured
 as one pool: every sentence of every page enters one median, and every count is summed before the rate is taken.
+
+## The anchors of a reading
+
+At level 5 the court finds in the text the words a record quotes. For an anchor, a word is a run of letters and digits of
+any script. Two words are compared in lower case, with their marks removed: an accent, a vowel mark of Arabic and the
+tatweel are left out, so a quotation typed by hand finds the text it quotes. Rules and measures keep the word of the
+section "Words and matching".
+
+The words of a text are those of its prose blocks, in order. A unit starts at the first place, at or after the end of the
+unit before it, where the text holds the words of `from`. It ends at the first place, at or after its start, where the text
+holds the words of `to`. The line of a unit is the line of its first word, and the words outside every unit are counted
+against `UNCOVERED`.
 
 ## Function words
 

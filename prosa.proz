@@ -47,3 +47,6 @@ DEFINE PIECE parity_findings (
 DEFINE PIECE proposal (
   FILE "doc/PROPOSAL.md", FOLLOWS prosa_docs, FORM page, SUBJECT "Prosa"
 )
+DEFINE PIECE proposal_pull (
+  FILE "doc/PULL.md", FOLLOWS prosa_docs, FORM page, SUBJECT "pull"
+)

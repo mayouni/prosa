@@ -1,0 +1,32 @@
+// Expected: NEVER_PAID
+DEFINE STYLE house (
+  HOLDS []
+)
+DEFINE FORM page (
+  TITLE_WORDS AT_MOST 8,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE MAP pull_map (
+  MARKS [question, run, bridge],
+  SCALE AT_MOST 5,
+  ACTIONS [keep, tighten, cut],
+  LOW AT_MOST 2,
+  LOW_RUN AT_MOST 1,
+  OPENS AT_LEAST 3,
+  CLOSES AT_LEAST 3,
+  UNCOVERED AT_MOST 5,
+  LEDGER kept,
+  CENTRAL_SILENT AT_MOST 2,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE READING pull (
+  ON page,
+  ASKS "Unit by unit: what makes the reader go on?",
+  MAP pull_map,
+  RECORDS "readings"
+)
+DEFINE PIECE the_page (
+  FILE "never-paid.md",
+  FOLLOWS house,
+  FORM page
+)

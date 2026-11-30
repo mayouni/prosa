@@ -1,18 +1,18 @@
 {
  "standard": "prosa",
- "language": "0.1",
- "contract": "0.1",
- "court": "0.1.1",
+ "language": "0.2",
+ "contract": "0.2",
+ "court": "0.2.0",
  "files": {
-  "doc/language/README.md": "9223a6a91df8ecef6e9fc7e5b9f51b20b3f78049606b9ea0c6649ee3b601359e",
-  "doc/language/GRAMMAR.md": "f0a3768fbf905619828aee61e8ed50f0bb396cd615108eb9db945ba3edaa571d",
-  "doc/language/DECLARATIONS.md": "0ac0ff8ea04d974750e75e2c81260fd5c766debf7d5fc925835020c816b0ccfe",
-  "doc/language/VIOLATIONS.md": "8c793624422b83d975b8bb7bc09a03edd1f16e7a23b2e7609b557110625fb2c8",
-  "doc/language/TEXT.md": "25d0f585324c0482f7e404f908cceada8e4eb806dddeb41655ad24b3fe2176e4",
-  "conformance/violations.json": "8f48d8319b21361261bfcef8b1d01d2db290f9ea5cfb34a65a92945019355ccb",
-  "conformance/manifest.json": "79315a25232f1dee9f7aacc411d073aeb7e11cf6929c0fd862b85a31baa990f0",
+  "doc/language/README.md": "58aea841dec2338bb1cc16e3c1a10b703625930271c522229eed2c6213b6796c",
+  "doc/language/GRAMMAR.md": "e3f06a23a8a5fbbc1a38b1b1e6c3d7e2f1b7b23ca81aa481429b29d4b0ec9f19",
+  "doc/language/DECLARATIONS.md": "67c27981f7075ef79f8c8526e53716efccd02e302b145b4216b3ee48a807b2d6",
+  "doc/language/VIOLATIONS.md": "12c80f4f32d8816eee5c9df7dd43158528d216e11e412e4ed95a9f83761b5c04",
+  "doc/language/TEXT.md": "41718e46b08b3adebbf639598180fede9ae8a1561d3f65b3854c0e8a84d2d480",
+  "conformance/violations.json": "ca174db9d34fd553f41a9c09bd365b41eb9ae6ee20e0b707f33122ca26104859",
+  "conformance/manifest.json": "a2b3aba2937771afed9b1a8a7f9dbff46da80ed83874538aebca850093c75f8d",
   "constitution/reader_rights.proz": "1c6d3d17ad402798018b964441181cc542dc538f11db78cb8ba6a55d0944f333",
-  "tools/prosa/prosa.js": "863894b1585aaba8bc641ed1bcddd6d43e8314fbd2a12cc0c7175c8cc1456e57",
-  "haro/prosa.stzu": "b46cdd280e5feca562b1f610b67f7870229ce95718e31f09670ae35de5522979"
+  "tools/prosa/prosa.js": "260e6d219a603451a6b0f5d8ae15ab958840950005af3d8f1c343ac6b3bfa397",
+  "haro/prosa.stzu": "0385430485abcfb8b1f54452389e5e89d6c89178afe5f7e958f56f72a16ffa29"
  }
 }

@@ -8,8 +8,8 @@ pub var gpa: std.mem.Allocator = undefined;
 pub var crashed: bool = false;
 
 pub const U = []const u16;
-pub const version_court = "0.1.1";
-pub const version_language = "0.1";
+pub const version_court = "0.2.0";
+pub const version_language = "0.2";
 
 fn oom() noreturn {
     @panic("out of memory");
@@ -291,11 +291,12 @@ pub fn diag(c: *const Contract, code: []const u8, file: []const u8, line: i64, s
 
 // ---------------------------------------------------------------- level 1: the .proz reader
 
-const KINDS = [_][]const u8{ "STYLE", "TERM", "WORDLIST", "PATTERN", "PROFILE", "FORM", "ZONE", "PIECE", "ALLOW", "READING" };
+const KINDS = [_][]const u8{ "STYLE", "TERM", "WORDLIST", "PATTERN", "PROFILE", "FORM", "ZONE", "PIECE", "ALLOW", "READING", "MAP" };
 const RULE_KINDS = [_][]const u8{ "TERM", "WORDLIST", "PATTERN", "PROFILE" };
 const ZONES = [_][]const u8{ "title", "heading", "lede", "body", "list", "quote" };
 const POSITIONS = [_][]const u8{ "sentence_start", "sentence_end", "paragraph_start", "paragraph_end" };
-const MEASURES = [_][]const u8{ "SENTENCE_MEDIAN", "SENTENCES_OVER", "SENTENCES_UNDER", "DASHES", "COLONS", "EXCLAMATIONS", "COLD_EXCLAMATIONS", "QUESTIONS", "ELLIPSES", "COLON_LEADS", "ONE_SENTENCE_PARAGRAPHS" };
+const MEASURES = [_][]const u8{ "SENTENCE_MEDIAN", "SENTENCES_OVER", "SENTENCES_UNDER", "DASHES", "COLONS", "EXCLAMATIONS", "COLD_EXCLAMATIONS", "QUESTIONS", "ELLIPSES", "COLON_LEADS", "ONE_SENTENCE_PARAGRAPHS", "PROSE_RUNS_OVER" };
+const MAP_BOUNDS = [_][]const u8{ "SCALE", "LOW", "LOW_RUN", "OPENS", "CLOSES", "UNCOVERED", "CENTRAL_SILENT" };
 
 const Spec = struct { kind: []const u8, k: []const u8, w: []const u8 };
 const SPECS = [_]Spec{
@@ -330,6 +331,10 @@ const SPECS = [_]Spec{
     .{ .kind = "ALLOW", .k = "EXCUSES", .w = "code" },      .{ .kind = "ALLOW", .k = "REASON", .w = "str" },
     .{ .kind = "READING", .k = "ON", .w = "id" },           .{ .kind = "READING", .k = "ASKS", .w = "str" },
     .{ .kind = "READING", .k = "RECORDS", .w = "str" },     .{ .kind = "READING", .k = "EVIDENCE", .w = "str" },
+    .{ .kind = "READING", .k = "MAP", .w = "id" },
+    .{ .kind = "MAP", .k = "MARKS", .w = "ids" },           .{ .kind = "MAP", .k = "ACTIONS", .w = "ids" },
+    .{ .kind = "MAP", .k = "LEDGER", .w = "id" },           .{ .kind = "MAP", .k = "LOW_ALLOWED_IN", .w = "words" },
+    .{ .kind = "MAP", .k = "EVIDENCE", .w = "str" },
 };
 fn fieldSpec(kind: []const u8, k: []const u8) ?[]const u8 {
     for (SPECS) |s| {
@@ -341,6 +346,7 @@ fn fieldSpec(kind: []const u8, k: []const u8) ?[]const u8 {
         }
     }
     if (eq(kind, "PROFILE") and has(&MEASURES, k)) return "bound";
+    if (eq(kind, "MAP") and has(&MAP_BOUNDS, k)) return "bound";
     return null;
 }
 fn required(kind: []const u8) []const []const u8 {
@@ -351,6 +357,7 @@ fn required(kind: []const u8) []const []const u8 {
     if (eq(kind, "PIECE")) return &.{"FOLLOWS"};
     if (eq(kind, "ALLOW")) return &.{ "FILE", "LINE_HOLDS", "EXCUSES", "REASON" };
     if (eq(kind, "READING")) return &.{ "ON", "ASKS", "RECORDS" };
+    if (eq(kind, "MAP")) return &.{"MARKS"};
     return &.{};
 }
 
@@ -792,6 +799,11 @@ fn shape(d: *const Decl, c: *const Contract, out: *Vec(Diag)) void {
             if (z == null or !has(&ZONES, z.?)) b = true;
         }
         if (b) S.badv(d, c, out, "IN", "zones are title, heading, lede, body, list, quote");
+    }
+    if (eq(d.kind, "MAP")) {
+        if (idv(d, "LEDGER")) |v| {
+            if (!eq(v, "kept")) S.badv(d, c, out, "LEDGER", "kept is expected");
+        }
     }
 }
 
@@ -1584,6 +1596,8 @@ pub const M = struct {
     sentences: i64 = 0,
     paragraphs: i64 = 0,
     lens: []const Len = &.{},
+    /// The prose runs: the words of prose between two beats, in the order of the text.
+    runs: []const i64 = &.{},
     median: i64 = 0,
     q1: i64 = 0,
     q3: i64 = 0,
@@ -1600,6 +1614,25 @@ fn isLetterish(c: u16) bool {
     return (c >= 'A' and c <= 'Z') or (c >= 'a' and c <= 'z') or (c >= 0xC0 and c <= 0xFF) or c == '\'' or c == 0x2019;
 }
 const RUN_WORDS = [_][]const u8{ "prints", "printed", "gives", "returns", "answers", "complains", "says", "shows", "output", "verdict", "kept", "raised", "ran", "run it", "execute" };
+/// The words a run counts: the matches of [A-Za-zÀ-ÿ'’]+.
+fn letterWords(s: U) i64 {
+    var n: i64 = 0;
+    var in = false;
+    for (s) |c| {
+        if (isLetterish(c)) {
+            if (!in) n += 1;
+            in = true;
+        } else in = false;
+    }
+    return n;
+}
+/// A beat closes a prose run: a block of code, or a table, an image or a figure. ^(\||!\[|\*Fig|<figure|<svg)
+fn isBeat(b: Block) bool {
+    if (b.kind == .code) return true;
+    if (b.kind != .skip) return false;
+    const t = b.text;
+    return startsA(t, "|") or startsA(t, "![") or startsA(t, "*Fig") or startsA(t, "<figure") or startsA(t, "<svg");
+}
 pub fn quartiles(m: *M, sorted: []const i64) void {
     const n = sorted.len;
     m.median = if (n > 0) sorted[n / 2] else 0;
@@ -1629,13 +1662,19 @@ pub fn measure(blocks: []const Block) M {
         if (ss.len == 1 and wc(b.text) > 3) m.oneSentenceParas += 1;
     }
     const j = joined.items();
-    var in = false;
-    for (j) |c| {
-        if (isLetterish(c)) {
-            if (!in) m.words += 1;
-            in = true;
-        } else in = false;
+    m.words = letterWords(j);
+    var runs: Vec(i64) = .{};
+    var run: i64 = -1;
+    for (blocks) |b| {
+        if (isBeat(b)) {
+            if (run >= 0) runs.add(run);
+            run = -1;
+            continue;
+        }
+        if (b.kind == .prose) run = @max(run, 0) + letterWords(b.text);
     }
+    if (run >= 0) runs.add(run);
+    m.runs = runs.items();
     std.mem.sort(i64, lens.items(), {}, std.sort.asc(i64));
     for (blocks, 0..) |b, idx| {
         if (b.kind != .prose) continue;
@@ -1701,10 +1740,19 @@ pub fn measured(m: *const M, name: []const u8, b: Bound) f64 {
         raw = fi(m.colonLeads);
     } else if (eq(name, "ONE_SENTENCE_PARAGRAPHS")) {
         raw = fi(m.oneSentenceParas);
+    } else if (eq(name, "PROSE_RUNS_OVER")) {
+        if (b.threshold) |t| {
+            for (m.runs) |x| {
+                if (fi(x) > t) raw += 1;
+            }
+        }
     }
     if (b.unit) |u| {
         if (eq(u, "PER_THOUSAND")) return r1(if (m.words != 0) raw * 1000 / fi(m.words) else 0);
-        if (eq(u, "PER_HUNDRED")) return r1(100 * raw / @max(1, fi(if (eq(name, "ONE_SENTENCE_PARAGRAPHS")) m.paragraphs else m.sentences)));
+        if (eq(u, "PER_HUNDRED")) {
+            const of: i64 = if (eq(name, "ONE_SENTENCE_PARAGRAPHS")) m.paragraphs else if (eq(name, "PROSE_RUNS_OVER")) @intCast(m.runs.len) else m.sentences;
+            return r1(100 * raw / @max(1, fi(of)));
+        }
     }
     return raw;
 }
@@ -1835,7 +1883,7 @@ pub fn checkDeclarations(decls: []const *Decl, c: *const Contract) []Diag {
     for (decls) |d| {
         if (!has(&KINDS, d.kind)) continue;
         const is_rule = has(&RULE_KINDS, d.kind);
-        if ((is_rule or eq(d.kind, "FORM")) and strT(d, "EVIDENCE") == null) ck.D("RULE_WITHOUT_EVIDENCE", d, &.{.{ .k = "kind", .v = d.kind }}, null);
+        if ((is_rule or eq(d.kind, "FORM") or eq(d.kind, "MAP")) and strT(d, "EVIDENCE") == null) ck.D("RULE_WITHOUT_EVIDENCE", d, &.{.{ .k = "kind", .v = d.kind }}, null);
         if (eq(d.kind, "STYLE")) {
             ck.ref(d, "ADOPTS", &.{"STYLE"});
             ck.ref(d, "HOLDS", &RULE_KINDS);
@@ -1847,7 +1895,10 @@ pub fn checkDeclarations(decls: []const *Decl, c: *const Contract) []Diag {
             if (chain(&ix, d.name, "EXTENDS", "FORM") == null) ck.D("ADOPTION_CYCLE", d, &.{.{ .k = "field", .v = "EXTENDS" }}, null);
         }
         if (is_rule) ck.ref(d, "ON", &.{"FORM"});
-        if (eq(d.kind, "READING")) ck.ref(d, "ON", &.{"FORM"});
+        if (eq(d.kind, "READING")) {
+            ck.ref(d, "ON", &.{"FORM"});
+            ck.ref(d, "MAP", &.{"MAP"});
+        }
         if (eq(d.kind, "PIECE")) {
             ck.ref(d, "FOLLOWS", &.{"STYLE"});
             ck.ref(d, "FORM", &.{"FORM"});
@@ -1864,6 +1915,14 @@ pub fn checkDeclarations(decls: []const *Decl, c: *const Contract) []Diag {
         if (eq(d.kind, "PROFILE")) {
             for (d.fields) |f| {
                 if (!has(&MEASURES, f.name)) continue;
+                if (bound(f.values)) |b| {
+                    if (b.min != null and b.max != null and b.min.? > b.max.?) ck.D("BOUND_INVERTED", d, &.{.{ .k = "field", .v = f.name }}, f.line);
+                }
+            }
+        }
+        if (eq(d.kind, "MAP")) {
+            for (d.fields) |f| {
+                if (!has(&MAP_BOUNDS, f.name)) continue;
                 if (bound(f.values)) |b| {
                     if (b.min != null and b.max != null and b.min.? > b.max.?) ck.D("BOUND_INVERTED", d, &.{.{ .k = "field", .v = f.name }}, f.line);
                 }
@@ -2397,7 +2456,17 @@ pub fn judge(decls: []const *Decl, target: Target, text8: []const u8, c: *const 
         if (level >= 4) {
             for (rules) |r| {
                 if (!eq(r.kind, "PROFILE") or !langOk(r, lang)) continue;
-                if (r.get("ON") != null and (t.form == null or !hasOpt(flat(r, "ON"), t.form.?))) continue;
+                if (r.get("ON") != null) { // ON follows form extension, as it does for the other rules
+                    const form = t.form orelse continue;
+                    const on = flat(r, "ON");
+                    if (!hasOpt(on, form)) {
+                        var any = false;
+                        for (chain(&ix, form, "EXTENDS", "FORM") orelse &.{}) |fd| {
+                            if (hasOpt(on, fd.name)) any = true;
+                        }
+                        if (!any) continue;
+                    }
+                }
                 const min = numv(r, "MIN_WORDS") orelse 300;
                 if (fi(m.words) < min) continue;
                 var cites: Vec([]const u8) = .{};

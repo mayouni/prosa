@@ -1,14 +1,14 @@
 # Prosa, declared as a Haro language
 
-This folder holds the declaration of Prosa in Haro, the language of languages: `prosa.stzu` states the ten kinds of a `.proz`
-file, their fields, their closed vocabularies and the checks a declaration language can carry, and Haro forges a court and a
-decoder grammar from it. The reference court stays `tools/prosa/prosa.js`; this folder measures how far a declared court
-agrees with it.
+This folder holds the declaration of Prosa in Haro, the language of languages: `prosa.stzu` states the eleven kinds of a
+`.proz` file, their fields, their closed vocabularies and the checks a declaration language can carry, and Haro forges a
+court and a decoder grammar from it. The reference court stays `tools/prosa/prosa.js`; this folder measures how far a
+declared court agrees with it.
 
 | File | What it holds |
 |---|---|
 | `gen-prosa-stzu.js` | The generator. It writes `prosa.stzu` from `tools/prosa/prosa.js` and `conformance/violations.json`, and checks its own field table against the reference court before it writes |
-| `prosa.stzu` | The declaration: one language, six menus, five forms, one union, ten kinds, fifteen constraints and two refusals. Its header lists the seams, S1 to S14 |
+| `prosa.stzu` | The declaration: one language, seven menus, seven forms, one union, eleven kinds, seventeen constraints and two refusals. Its header lists the seams, S1 to S14 |
 | `prosa.gbnf` | The decoder grammar the forge writes from the declaration, for an AI model that writes Prosa under a constrained decoder |
 | `judge-prosa-court.js` | The judge. It forges the court, translates each fixture into the form the court reads, and compares the court with `prosa.js` at level 2 |
 | `twin-expected.csv` | The ratchet: one row for each fixture on which the two courts differ, with the seam that explains it |
@@ -54,6 +54,19 @@ differences.
   `EXAMPLE_NOT_LAWFUL` and `TERM_REFUSED_AND_REQUIRED` need the inner grammar of a value, arithmetic, a rule run on its own
   example, or a word matched against the entries of another declaration.
 
+Measured on 2026-11-30, on language 0.2 and the suite of 84 fixtures, with Haro at commit 2f27fcb, whose forge files are
+those of commit 989d6e6: the meta-court accepts `prosa.stzu` with the kind `MAP`, the field `MAP` of `READING` and the
+measure `PROSE_RUNS_OVER`, and the forged court judges the 84 fixtures at level 2.
+
+- **73 of 84 agree with `prosa.js`.** All 62 declarations that are lawful at level 2 are judged clean. Eleven of the 22
+  refused ones are refused under the same code: the six codes of 2026-11-26, and `BAD_VALUE` on a `LEDGER` that is not
+  `kept`.
+- **10 of the 11 fixtures of language 0.2 agree.** A `MAP` without `MARKS` is `MISSING_FIELD`, a `MAP` without
+  `EVIDENCE` is `RULE_WITHOUT_EVIDENCE`, and a `READING` whose `MAP` names no declared `MAP` is `UNKNOWN_REFERENCE`.
+- **5 are refused under a code of the court.** They are the five of 2026-11-26.
+- **6 are judged clean.** They are the five of 2026-11-26 and `map-scale-inverted`: `BOUND_INVERTED` on the `SCALE` of a
+  `MAP` compares the two ends of a bound, and that comparison needs arithmetic, seam S3.
+
 Levels 3, 4 and 5 read a written text, and a declared language judges declarations: those levels stay with `prosa.js`.
 
 ## The boundary
@@ -61,4 +74,4 @@ Levels 3, 4 and 5 read a written text, and a declared language judges declaratio
 A clause of a Haro language holds one value, and a Prosa field holds a run of values. The judge translates a `.proz` file
 one way, for the court alone: `AS` is added, a `RATIONALE "none given"` closes each declaration, a code is written in
 lower case, a bound and each entry become one text, and a phrase list becomes a list of texts. The header of
-`judge-prosa-court.js` gives each rule with an example.
+`judge-prosa-court.js` gives each rule with an example. The fields of a `MAP` cross the boundary under the same rules.

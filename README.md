@@ -22,7 +22,7 @@ src/04-the-court.md:57  error  TERM_SYNONYM  programmer
 
 ## What a style declares
 
-A house writes its voice in ten kinds of declaration.
+A house writes its voice in eleven kinds of declaration.
 
 | Kind | What it declares |
 |---|---|
@@ -35,6 +35,7 @@ A house writes its voice in ten kinds of declaration.
 | `PIECE` | One text, bound to a style, a form and a subject term |
 | `ZONE`, `ALLOW` | A region or a line excused from a code, with a reason |
 | `READING` | A judgment that stays with a reader, recorded and never counted as a pass |
+| `MAP` | The shape of a reading: units, marks, a scale and laws the court computes on the record |
 
 Every rule carries its `EVIDENCE`: the dated ruling or the measure it comes from. A rule without evidence is refused.
 
@@ -71,7 +72,7 @@ Softanza family envelope.
 ## Where to read next
 
 - [doc/PROPOSAL.md](doc/PROPOSAL.md) states the philosophy, the prior work and the plan.
-- [doc/language/README.md](doc/language/README.md) is the specification of language 0.1.
+- [doc/language/README.md](doc/language/README.md) is the specification of language 0.2.
 - [doc/AGENTS.md](doc/AGENTS.md) shows how an AI agent writes under the court.
 - [doc/findings/PARITY.md](doc/findings/PARITY.md) gives the measured agreement with the house's three checkers.
 - [ROADMAP.md](ROADMAP.md) lists the milestones and their state.

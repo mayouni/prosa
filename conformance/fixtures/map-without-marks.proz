@@ -1,0 +1,9 @@
+// Expected: MISSING_FIELD
+DEFINE FORM page (
+  TITLE_WORDS AT_MOST 8,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE MAP pull_map (
+  SCALE AT_MOST 5,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)

@@ -45,7 +45,7 @@
 <section>
   <div class="narrow">
     <h2>prosa readings lists the judgments of level 5</h2>
-    <p>The verb <code>readings</code> lists each declared reading of each piece as recorded or due, with its question and the path of its record. It always exits with 0: a reading is a record, and the verdict belongs to the court.</p>
+    <p>The verb <code>readings</code> lists each declared reading of each piece as recorded or due, with its question and the path of its record. Under a <code>MAP</code> it judges each record, prints its curve and its findings, and exits with 1 when a record is refused. The verb <code>units</code> prints a record to fill, one unit per section of a text. The verb <code>agree</code> compares two records of one text, unit by unit.</p>
   </div>
 </section>
 

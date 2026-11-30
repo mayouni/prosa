@@ -11,16 +11,18 @@
 -- Words are lower_snake here and UPPER in a .proz file (STYLE, HOLDS): the meta-language reserves UPPER_SNAKE for its
 -- own keywords, and Zayn made the same trade. A code a rule names (CODE LACK_LISTED) is a lower_snake name here.
 --
--- SEAMS -- what the meta-language of 2026-11-26 does not carry, counted against violations.json (31 codes):
---   S1  the text: levels 3, 4 and 5 judge a written text against the declaration (14 codes of level 3, 1 of level 4,
---       and every code a style declares). A declared language judges declarations, so the text stays with prosa.js.
+-- SEAMS -- what the meta-language of 2026-11-26 does not carry, counted against violations.json (51 codes):
+--   S1  the text: levels 3, 4 and 5 judge a written text against the declaration, and level 5 judges the record of a
+--       reading against its text and its MAP (14 codes of level 3, 1 of level 4, 20 of level 5, and every code a
+--       style declares). A declared language judges declarations, so the text and the record stay with prosa.js.
 --   S2  one clause, one value: a clause of the Commons holds one value, and a Prosa field holds a run of values. A bound
 --       (DASHES AT_MOST 4 PER_THOUSAND), a budget, FIRST 150 and each entry of REFUSES or MATCHES ("never" WITHIN 3 "run")
 --       reach the court as one text, and a phrase list reaches it as a list of texts. The boundary is the judge's
---       translator. BAD_VALUE is carried for the four closed vocabularies (zones, positions, severities, mention
---       modes); the inner grammar of a bound and of an entry is not declared here, so DASHES SOMETIMES is judged clean.
---   S3  arithmetic: BOUND_INVERTED compares the two ends of a bound, and the condition language compares a seat with a
---       written number. It is not carried.
+--       translator. BAD_VALUE is carried for the five closed vocabularies (zones, positions, severities, mention
+--       modes, ledgers); the inner grammar of a bound and of an entry is not declared here, so DASHES SOMETIMES is
+--       judged clean.
+--   S3  arithmetic: BOUND_INVERTED compares the two ends of a bound, on a measure of PROFILE and on a bound of MAP, and
+--       the condition language compares a seat with a written number. It is not carried.
 --   S4  the rule run on its own example: EXAMPLE_NOT_REFUSED and EXAMPLE_NOT_LAWFUL run a PATTERN on its REFUSED and
 --       WRITTEN sentences. A condition is read and is never run, so the self-test stays with prosa.js.
 --   S5  a match across declarations: TERM_REFUSED_AND_REQUIRED matches the word a TERM writes against the entries of
@@ -61,21 +63,29 @@
 -- haro/twin-expected.csv, which the judge enforces as a ratchet: 5 are refused under a code of the court (S7), and 5
 -- are judged clean: a bound that is not a bound (S2), BOUND_INVERTED (S3), the two examples (S4) and
 -- TERM_REFUSED_AND_REQUIRED (S5).
+--
+-- MEASURED 2026-11-30 by the same judge, on language 0.2 and the 84 fixtures of conformance/manifest.json, with haro at
+-- commit 2f27fcb, whose forge files are those of commit 989d6e6. 73 agree with prosa.js: all 62 declarations that are
+-- lawful at level 2 are judged clean, and 11 of the 22 refused ones are refused under the same code: the six codes of
+-- 2026-11-26, and BAD_VALUE on the LEDGER of a MAP. Of the 11 fixtures of language 0.2, 10 agree: the lawful MAP, the
+-- MAP without MARKS, without EVIDENCE and with a LEDGER that is not kept, the READING whose MAP names no declared MAP,
+-- and the PROFILE that bounds PROSE_RUNS_OVER. 11 differ, each with one row in haro/twin-expected.csv: the 10 of
+-- 2026-11-26, and the inverted SCALE of a MAP, judged clean (S3).
 
 DEFINE LANGUAGE prosa AS (
-  VERSION "0.1", GRAMMAR "0.1",
+  VERSION "0.2", GRAMMAR "0.2",
   COURT "conformance/manifest.json",
   EXTENSION ".proz"
-) RATIONALE "What a written text owes its reader, declared before the text is judged: ten declaration kinds, a style and the rules it holds, a form, a piece bound to both, and every excuse with its reason"
+) RATIONALE "What a written text owes its reader, declared before the text is judged: eleven declaration kinds, a style and the rules it holds, a form, a piece bound to both, and every excuse with its reason"
 
 -- ---- the closed vocabularies -----------------------------------------------------------
 
 DEFINE MENU kinds AS (
-  WORDS [style, term, wordlist, pattern, profile, form, zone, piece, allow, reading],
-  MESSAGE "The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING",
+  WORDS [style, term, wordlist, pattern, profile, form, zone, piece, allow, reading, map],
+  MESSAGE "The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING, MAP",
   CODE "UNKNOWN_KIND",
   CITES ["rule:UNKNOWN_KIND"]
-) RATIONALE "STYLE groups rules; TERM, WORDLIST, PATTERN and PROFILE are the four kinds of rule; FORM declares a structure; ZONE and ALLOW excuse; PIECE binds a text; READING names a judgment that stays with a reader"
+) RATIONALE "STYLE groups rules; TERM, WORDLIST, PATTERN and PROFILE are the four kinds of rule; FORM declares a structure; ZONE and ALLOW excuse; PIECE binds a text; READING names a judgment that stays with a reader; MAP holds the record of a reading to account"
 
 DEFINE MENU zones AS (
   WORDS [title, heading, lede, body, list, quote],
@@ -99,11 +109,11 @@ DEFINE MENU severities AS (
 ) RATIONALE "A finding refuses or warns; TERM and PATTERN default to error, WORDLIST and PROFILE to warning"
 
 DEFINE MENU measures AS (
-  WORDS [sentence_median, sentences_over, sentences_under, dashes, colons, exclamations, cold_exclamations, questions, ellipses, colon_leads, one_sentence_paragraphs],
-  MESSAGE "A measure of a PROFILE is one of: SENTENCE_MEDIAN, SENTENCES_OVER, SENTENCES_UNDER, DASHES, COLONS, EXCLAMATIONS, COLD_EXCLAMATIONS, QUESTIONS, ELLIPSES, COLON_LEADS, ONE_SENTENCE_PARAGRAPHS",
+  WORDS [sentence_median, sentences_over, sentences_under, dashes, colons, exclamations, cold_exclamations, questions, ellipses, colon_leads, one_sentence_paragraphs, prose_runs_over],
+  MESSAGE "A measure of a PROFILE is one of: SENTENCE_MEDIAN, SENTENCES_OVER, SENTENCES_UNDER, DASHES, COLONS, EXCLAMATIONS, COLD_EXCLAMATIONS, QUESTIONS, ELLIPSES, COLON_LEADS, ONE_SENTENCE_PARAGRAPHS, PROSE_RUNS_OVER",
   CODE "UNKNOWN_FIELD",
   CITES ["rule:UNKNOWN_FIELD"]
-) RATIONALE "The eleven measures of a voice; each is a seat of PROFILE and holds a bound"
+) RATIONALE "The twelve measures of a voice; each is a seat of PROFILE and holds a bound"
 
 DEFINE MENU mention_modes AS (
   WORDS [skipped, judged],
@@ -111,6 +121,13 @@ DEFINE MENU mention_modes AS (
   CODE "BAD_VALUE",
   CITES ["rule:BAD_VALUE"]
 ) RATIONALE "A short quotation is a mention: skipped leaves it out, judged reads it as use"
+
+DEFINE MENU ledgers AS (
+  WORDS [kept],
+  MESSAGE "The value of LEDGER is not lawful: kept is expected",
+  CODE "BAD_VALUE",
+  CITES ["rule:BAD_VALUE"]
+) RATIONALE "A map whose ledger is kept asks the record for the tensions of the text, and the three laws hold on them"
 
 -- ---- the forms: what a list holds --------------------------------------------------------
 
@@ -120,7 +137,7 @@ DEFINE FORM entry AS (
 
 DEFINE FORM phrase AS (
   SEATS [value: text]
-) RATIONALE "One word or phrase of KEEPS, HEADINGS or CLOSES_WITHOUT"
+) RATIONALE "One word or phrase of KEEPS, HEADINGS, CLOSES_WITHOUT or LOW_ALLOWED_IN"
 
 DEFINE FORM tongue AS (
   SEATS [value: name]
@@ -134,6 +151,14 @@ DEFINE FORM excused AS (
   SEATS [value: name]
 ) RATIONALE "One code a zone excuses; a code is UPPER_SNAKE in a .proz file and lower_snake here"
 
+DEFINE FORM mark AS (
+  SEATS [value: name]
+) RATIONALE "One mark of a map, what pulls a reader through a unit: question, run, bridge"
+
+DEFINE FORM action AS (
+  SEATS [value: name]
+) RATIONALE "One action of a map, what a reader asks of a unit: keep, tighten, cut"
+
 DEFINE UNION rule AS (
   OF [term, wordlist, pattern, profile],
   MESSAGE "A rule seat names {value}, which is not a declared TERM or WORDLIST or PATTERN or PROFILE",
@@ -141,7 +166,7 @@ DEFINE UNION rule AS (
   CITES ["rule:UNKNOWN_REFERENCE"]
 ) RATIONALE "The four kinds of rule a style holds or declines"
 
--- ---- the ten kinds ---------------------------------------------------------------------
+-- ---- the eleven kinds -------------------------------------------------------------------
 -- A required seat carries no question mark, and its absence is MISSING_FIELD in the kind's own words. A seat typed by
 -- a kind is a reference, and a name that resolves to nothing is UNKNOWN_REFERENCE. A seat that is both (FOLLOWS on
 -- PIECE, ON on READING) is written optional with the reference's code, and a constraint speaks MISSING_FIELD.
@@ -176,7 +201,7 @@ DEFINE DECLARATION pattern AS (
 
 DEFINE DECLARATION profile AS (
   VERB "PROFILE",
-  SEATS [sentence_median: text?, sentences_over: text?, sentences_under: text?, dashes: text?, colons: text?, exclamations: text?, cold_exclamations: text?, questions: text?, ellipses: text?, colon_leads: text?, one_sentence_paragraphs: text?, min_words: number?, evidence: text?, code: name?, severity: severities?, language: name?, on: [form]?],
+  SEATS [sentence_median: text?, sentences_over: text?, sentences_under: text?, dashes: text?, colons: text?, exclamations: text?, cold_exclamations: text?, questions: text?, ellipses: text?, colon_leads: text?, one_sentence_paragraphs: text?, prose_runs_over: text?, min_words: number?, evidence: text?, code: name?, severity: severities?, language: name?, on: [form]?],
   MESSAGES [on: "{name}: ON names {value}, which is not a declared FORM"],
   CODES [on: "UNKNOWN_REFERENCE"]
 ) RATIONALE "The measure of a voice: each measure a bound, silent on a text shorter than MIN_WORDS"
@@ -211,10 +236,15 @@ DEFINE DECLARATION allow AS (
 
 DEFINE DECLARATION reading AS (
   VERB "READING",
-  SEATS [on: form?, asks: text, records: text, evidence: text?],
-  MESSAGES [on: "{name}: ON names {value}, which is not a declared FORM", asks: "{name}: READING needs the field ASKS", records: "{name}: READING needs the field RECORDS"],
-  CODES [on: "UNKNOWN_REFERENCE", asks: "MISSING_FIELD", records: "MISSING_FIELD"]
-) RATIONALE "A judgment that stays with a reader, human or AI model: a question, and where its records stand"
+  SEATS [on: form?, asks: text, map: map?, records: text, evidence: text?],
+  MESSAGES [on: "{name}: ON names {value}, which is not a declared FORM", asks: "{name}: READING needs the field ASKS", map: "{name}: MAP names {value}, which is not a declared MAP", records: "{name}: READING needs the field RECORDS"],
+  CODES [on: "UNKNOWN_REFERENCE", asks: "MISSING_FIELD", map: "UNKNOWN_REFERENCE", records: "MISSING_FIELD"]
+) RATIONALE "A judgment that stays with a reader, human or AI model: a question, where its records stand, and the map its record is held to when one is named"
+
+DEFINE DECLARATION map AS (
+  VERB "MAP",
+  SEATS [marks: [mark]?, scale: text?, actions: [action]?, low: text?, low_run: text?, opens: text?, closes: text?, uncovered: text?, ledger: ledgers?, central_silent: text?, low_allowed_in: [phrase]?, evidence: text?]
+) RATIONALE "What a reading records unit by unit, and the bounds its record is held to: the marks, the actions, the scale of the pull and the ledger of tensions"
 
 -- ---- the court: level 1, what a required seat does not say -------------------------------
 -- Each constraint states the OFFENCE as its WHEN and speaks the diagnostic code as its CODE. The MESSAGE is the
@@ -262,6 +292,13 @@ DEFINE CONSTRAINT missing_on_reading AS (
   CITES ["rule:MISSING_FIELD"]
 ) RATIONALE "A declaration carries its required fields. ON is a reference, so the seat is optional and this constraint asks for it; level 1"
 
+DEFINE CONSTRAINT missing_marks_map AS (
+  ON map, WHEN "marks absent",
+  MESSAGE "{name}: MAP needs the field MARKS",
+  CODE "MISSING_FIELD",
+  CITES ["rule:MISSING_FIELD"]
+) RATIONALE "A declaration carries its required fields. MARKS is a list, so the seat is optional and this constraint asks for it; level 1"
+
 DEFINE CONSTRAINT piece_file_or_files AS (
   ON piece, WHEN "(file absent and files absent) or (file present and files present)",
   MESSAGE "{name}: PIECE needs the field FILE or FILES (one of the two)",
@@ -306,6 +343,13 @@ DEFINE CONSTRAINT rule_without_evidence_form AS (
   CITES ["rule:RULE_WITHOUT_EVIDENCE"]
 ) RATIONALE "Every rule cites the ruling or the measure it comes from.; level 2"
 
+DEFINE CONSTRAINT rule_without_evidence_map AS (
+  ON map, WHEN "evidence absent",
+  MESSAGE "{name}: This MAP carries no EVIDENCE: a rule enters on a dated ruling or a measure",
+  CODE "RULE_WITHOUT_EVIDENCE",
+  CITES ["rule:RULE_WITHOUT_EVIDENCE"]
+) RATIONALE "Every rule cites the ruling or the measure it comes from.; level 2"
+
 DEFINE CONSTRAINT adoption_cycle_style AS (
   ON style, WHEN "adopts cyclic",
   MESSAGE "{name}: ADOPTS leads back to this declaration",
@@ -336,8 +380,8 @@ DEFINE REFUSAL unknown_verb AS (
 ) RATIONALE "A .proz file is a sequence of USE lines and DEFINE declarations."
 
 DEFINE REFUSAL unknown_declaration AS (
-  MESSAGE "The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING.",
+  MESSAGE "The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING, MAP.",
   CODE "UNKNOWN_KIND",
   CITES ["rule:UNKNOWN_KIND"]
-) RATIONALE "A kind outside the ten is refused by name: a declared language refuses what it does not know"
+) RATIONALE "A kind outside the eleven is refused by name: a declared language refuses what it does not know"
 

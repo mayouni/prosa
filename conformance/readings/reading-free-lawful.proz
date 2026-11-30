@@ -1,0 +1,18 @@
+// Expected: none
+DEFINE STYLE house (
+  HOLDS []
+)
+DEFINE FORM page (
+  TITLE_WORDS AT_MOST 8,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE READING pull (
+  ON page,
+  ASKS "Unit by unit: what makes the reader go on?",
+  RECORDS "readings"
+)
+DEFINE PIECE the_page (
+  FILE "reading-free-lawful.md",
+  FOLLOWS house,
+  FORM page
+)

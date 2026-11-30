@@ -1,0 +1,28 @@
+// Expected: LONG_PROSE_RUN
+DEFINE FORM chapter (
+  TITLE_WORDS AT_MOST 8,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE FORM book_chapter (
+  EXTENDS chapter,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE FORM leaflet (
+  TITLE_WORDS AT_MOST 8,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE STYLE house (
+  HOLDS [run_bound]
+)
+DEFINE PROFILE run_bound (
+  ON [chapter],
+  PROSE_RUNS_OVER 30 AT_MOST 40 PER_HUNDRED,
+  MIN_WORDS 20,
+  CODE LONG_PROSE_RUN,
+  EVIDENCE "The author, 2026-11-26: a ruling written for this fixture"
+)
+DEFINE PIECE the_page (
+  FILE "profile-on-extended-form.md",
+  FOLLOWS house,
+  FORM book_chapter
+)

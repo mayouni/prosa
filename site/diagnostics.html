@@ -63,7 +63,7 @@
   <p class="head">On this page</p>
   <ul>
     <li><a href="#the-eight-parts-of-a-finding">The eight parts of a finding</a></li>
-    <li><a href="#the-31-codes-the-court-raises-by-itself-by-level">The 31 codes the court raises by itself, by level</a></li>
+    <li><a href="#the-51-codes-the-court-raises-by-itself-by-level">The 51 codes the court raises by itself, by level</a></li>
     <li><a href="#the-codes-a-style-declares-for-its-own-rules">The codes a style declares for its own rules</a></li>
   </ul>
 </nav>
@@ -79,15 +79,15 @@
 
 <section>
   <div class="narrow">
-    <h2 id="the-31-codes-the-court-raises-by-itself-by-level">The 31 codes the court raises by itself, by level</h2>
-    <p>The tables below are written at build time from <code>conformance/violations.json</code>, contract 0.1: the page and the court read the same file.</p>
+    <h2 id="the-51-codes-the-court-raises-by-itself-by-level">The 51 codes the court raises by itself, by level</h2>
+    <p>The tables below are written at build time from <code>conformance/violations.json</code>, contract 0.2: the page and the court read the same file.</p>
     <h3>Level 1: the syntax of a .proz file</h3>
 <div class="table"><table>
 <thead><tr><th scope="col">Code</th><th scope="col">Severity</th><th scope="col">What the court says</th><th scope="col">The invariant</th></tr></thead>
 <tbody>
 <tr><th scope="row" data-label="Code"><code>UNEXPECTED_TOKEN</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">Unexpected {token}.</code></td><td data-label="The invariant">A .proz file is a sequence of USE lines and DEFINE declarations.</td></tr>
 <tr><th scope="row" data-label="Code"><code>UNTERMINATED_STRING</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">A quoted string is not closed on its line.</code></td><td data-label="The invariant">A string opens and closes on one line.</td></tr>
-<tr><th scope="row" data-label="Code"><code>UNKNOWN_KIND</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">{kind} is not a kind of declaration.</code></td><td data-label="The invariant">The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNKNOWN_KIND</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">{kind} is not a kind of declaration.</code></td><td data-label="The invariant">The kinds are closed: STYLE, TERM, WORDLIST, PATTERN, PROFILE, FORM, ZONE, PIECE, ALLOW, READING, MAP.</td></tr>
 <tr><th scope="row" data-label="Code"><code>UNKNOWN_FIELD</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">{field} is not a field of {kind}.</code></td><td data-label="The invariant">Each kind has a closed list of fields.</td></tr>
 <tr><th scope="row" data-label="Code"><code>DUPLICATE_FIELD</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The field {field} stands twice.</code></td><td data-label="The invariant">A field stands once in a declaration.</td></tr>
 <tr><th scope="row" data-label="Code"><code>DUPLICATE_DECLARATION</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The name {name} is already declared at line {first}.</code></td><td data-label="The invariant">A name is declared once across all kinds.</td></tr>
@@ -131,6 +131,31 @@
 <thead><tr><th scope="col">Code</th><th scope="col">Severity</th><th scope="col">What the court says</th><th scope="col">The invariant</th></tr></thead>
 <tbody>
 <tr><th scope="row" data-label="Code"><code>OFF_PROFILE</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">A measure of the text stands outside the declared profile.</code></td><td data-label="The invariant">A text keeps the measure of its voice.</td></tr>
+</tbody></table></div>
+<h3>Level 5: the reading under a map</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Code</th><th scope="col">Severity</th><th scope="col">What the court says</th><th scope="col">The invariant</th></tr></thead>
+<tbody>
+<tr><th scope="row" data-label="Code"><code>RECORD_WITHOUT_UNITS</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The record holds no unit.</code></td><td data-label="The invariant">A reading under a map is a list of units.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNIT_FIELD_MISSING</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The unit {unit} has no "{field}".</code></td><td data-label="The invariant">A unit gives its two anchors, its marks, its pull and its reason, and its action when the map lists actions.</td></tr>
+<tr><th scope="row" data-label="Code"><code>PULL_OFF_SCALE</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The pull {pull} of unit {unit} is outside the scale {min} to {max}.</code></td><td data-label="The invariant">A pull is a number on the scale of the map.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNKNOWN_MARK</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">"{mark}" is not a mark of the map {map}: {marks}.</code></td><td data-label="The invariant">The marks of a map are a closed list; a unit with no mark writes none.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNKNOWN_ACTION</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">"{action}" is not an action of the map {map}: {actions}.</code></td><td data-label="The invariant">The actions of a map are a closed list.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNKNOWN_TENSION</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The unit {unit} moves "{tension}", which the record does not declare.</code></td><td data-label="The invariant">A unit moves the tensions the record declares.</td></tr>
+<tr><th scope="row" data-label="Code"><code>ANCHOR_NOT_FOUND</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The text does not hold the words the unit {unit} {end} on: "{words}".</code></td><td data-label="The invariant">A reading lives as long as the text it quotes.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNIT_OUT_OF_ORDER</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">The unit {unit} starts before the end of the unit before it.</code></td><td data-label="The invariant">The units of a record follow the text in order.</td></tr>
+<tr><th scope="row" data-label="Code"><code>TEXT_NOT_COVERED</code></th><td data-label="Severity">error</td><td data-label="What the court says"><code class="msg">{words} words of the text stand outside every unit; the map {map} allows {most}.</code></td><td data-label="The invariant">The units of a record cover the text.</td></tr>
+<tr><th scope="row" data-label="Code"><code>COLD_OPENING</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The first unit pulls at {pull}; the map {map} asks {bound} or more of an opening.</code></td><td data-label="The invariant">A text opens on a unit that pulls.</td></tr>
+<tr><th scope="row" data-label="Code"><code>WEAK_CLOSE</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The last unit pulls at {pull}; the map {map} asks {bound} or more of a close.</code></td><td data-label="The invariant">A text closes on a unit that pulls.</td></tr>
+<tr><th scope="row" data-label="Code"><code>LOW_RUN</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">{count} units in a row pull at {low} or under, from unit {first} to unit {last}; the map {map} allows {bound}.</code></td><td data-label="The invariant">Low units in a row stay within the bound of the map.</td></tr>
+<tr><th scope="row" data-label="Code"><code>LOW_UNIT_KEPT</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The unit {unit} pulls at {pull} and its action is "{action}": a low unit asks for a repair.</code></td><td data-label="The invariant">A low unit carries a repair.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNIT_WITHOUT_MARK</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">Nothing pulls the reader through the unit {unit}: its mark is none.</code></td><td data-label="The invariant">Each unit carries a mark.</td></tr>
+<tr><th scope="row" data-label="Code"><code>PAID_BEFORE_OPENED</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The unit {unit} pays "{tension}" before a unit opens it: the answer stands before its question.</code></td><td data-label="The invariant">The debt law: a text opens before it pays.</td></tr>
+<tr><th scope="row" data-label="Code"><code>NEVER_PAID</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The unit {unit} opens "{tension}", and no unit pays it or leaves it to the reader.</code></td><td data-label="The invariant">The debt law: a text pays what it opened.</td></tr>
+<tr><th scope="row" data-label="Code"><code>UNIT_MOVES_NOTHING</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The unit {unit} opens, raises, pays and leaves nothing.</code></td><td data-label="The invariant">The motion law: each unit moves the ledger.</td></tr>
+<tr><th scope="row" data-label="Code"><code>LEDGER_EMPTY</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">At the end of the unit {unit} no tension is open: the reader can stop there.</code></td><td data-label="The invariant">The continuity law: before the last unit, one tension at least is open.</td></tr>
+<tr><th scope="row" data-label="Code"><code>CENTRAL_LATE</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">The central tension is {where}; it opens in the first unit.</code></td><td data-label="The invariant">The continuity law: the central tension opens in the first unit.</td></tr>
+<tr><th scope="row" data-label="Code"><code>CENTRAL_SILENT</code></th><td data-label="Severity">warning</td><td data-label="What the court says"><code class="msg">{count} units in a row leave the central tension untouched while it is open; the map {map} allows {bound}.</code></td><td data-label="The invariant">The continuity law: each stretch of the text touches the central tension.</td></tr>
 </tbody></table></div>
 
   </div>

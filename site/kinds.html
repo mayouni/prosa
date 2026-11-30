@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The kinds: the ten declarations of a .proz file</title>
-<meta name="description" content="A kind of Prosa is one of the ten forms a declaration takes in a .proz file. The page shows each kind with a declaration cut from a real file of the repository.">
+<title>The kinds: the eleven declarations of a .proz file</title>
+<meta name="description" content="A kind of Prosa is one of the eleven forms a declaration takes in a .proz file. The page shows each kind with a declaration cut from a real file of the repository.">
 <meta name="prosa:subject" content="kind">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,8 +53,8 @@
 <header class="page">
   <div class="wrap">
     <div class="kicker">Language</div>
-    <h1>The ten kinds of declaration</h1>
-    <p class="sub">A kind is one of the ten forms a declaration of Prosa takes in a <code>.proz</code> file. The kinds let a house state its whole style as data: its rules, the structure of its texts, its excuses and the judgments that stay with a reader.</p>
+    <h1>The eleven kinds of declaration</h1>
+    <p class="sub">A kind is one of the eleven forms a declaration of Prosa takes in a <code>.proz</code> file. The kinds let a house state its whole style as data: its rules, the structure of its texts, its excuses and the judgments that stay with a reader.</p>
   </div>
 </header>
 
@@ -73,7 +73,8 @@
     <li><a href="#allow-one-line-excused-with-a-reason">ALLOW: one line excused with a reason</a></li>
     <li><a href="#piece-a-text-bound-to-its-style">PIECE: a text bound to its style</a></li>
     <li><a href="#reading-a-question-that-stays-with-a-reader">READING: a question that stays with a reader</a></li>
-    <li><a href="#the-files-the-ten-examples-are-cut-from">The files the ten examples are cut from</a></li>
+    <li><a href="#map-the-shape-of-a-reading-the-court-holds-to-account">MAP: the shape of a reading the court holds to account</a></li>
+    <li><a href="#the-files-the-eleven-examples-are-cut-from">The files the eleven examples are cut from</a></li>
   </ul>
 </nav>
 <main id="main">
@@ -95,6 +96,7 @@
         <tr><th scope="row" data-label="Kind"><code>ALLOW</code></th><td data-label="Role">Excuse</td><td data-label="What it declares">One line of one file excused from one code, with a reason</td></tr>
         <tr><th scope="row" data-label="Kind"><code>PIECE</code></th><td data-label="Role">Binding</td><td data-label="What it declares">A text bound to a style, a form and a subject</td></tr>
         <tr><th scope="row" data-label="Kind"><code>READING</code></th><td data-label="Role">Judgment of a reader</td><td data-label="What it declares">A question put to a reader, and the folder of its records</td></tr>
+        <tr><th scope="row" data-label="Kind"><code>MAP</code></th><td data-label="Role">Shape of a reading</td><td data-label="What it declares">The marks, the scale and the laws of a reading written unit by unit</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -176,17 +178,25 @@
 <section>
   <div class="narrow">
     <h2 id="reading-a-question-that-stays-with-a-reader">READING: a question that stays with a reader</h2>
-    <p>A <code>READING</code> names a judgment the court leaves to a reader, a person or an AI model: it states the question and the folder of records. The command <code>prosa readings</code> lists each reading as recorded or due.</p>
+    <p>A <code>READING</code> names a judgment the court leaves to a reader, a person or an AI model: it states the question and the folder of records. The command <code>prosa readings</code> lists each reading as recorded or due. A reading that names a <code>MAP</code> is judged: the court checks its record against the text.</p>
     <pre class="shot"><span class="ln"><span class="k">DEFINE</span> <span class="k">READING</span> voice_reader (</span><span class="ln" style="--ind:2">  <span class="k">ON</span> chapter,</span><span class="ln" style="--ind:2">  <span class="k">ASKS</span> <span class="s">"Which three passages are most him, and which one is least him?"</span>,</span><span class="ln" style="--ind:2">  <span class="k">RECORDS</span> <span class="s">"research/voice"</span></span><span class="ln">)</span></pre>
   </div>
 </section>
 
 <section class="alt">
   <div class="narrow">
-    <h2 id="the-files-the-ten-examples-are-cut-from">The files the ten examples are cut from</h2>
+    <h2 id="map-the-shape-of-a-reading-the-court-holds-to-account">MAP: the shape of a reading the court holds to account</h2>
+    <p>A <code>MAP</code> gives a reading its shape. The reader cuts the text into units and gives each one its marks, its pull on the scale, its reason and its action. Each unit quotes the words it starts on and the words it ends on. The court finds each quotation in the text, then computes the laws of the map on the record: a cold opening, low units in a row, a tension that no unit pays.</p>
+    <pre class="shot"><span class="ln"><span class="k">DEFINE</span> <span class="k">MAP</span> ayouni_chapter (</span><span class="ln" style="--ind:2">  <span class="k">MARKS</span> [question, run, defect, stake, particular, bridge],</span><span class="ln" style="--ind:2">  <span class="k">SCALE</span> <span class="k">AT_MOST</span> 5,</span><span class="ln" style="--ind:2">  <span class="k">ACTIONS</span> [keep, tighten, show, move, merge, cut],</span><span class="ln" style="--ind:2">  <span class="k">LOW</span> <span class="k">AT_MOST</span> 2,</span><span class="ln" style="--ind:2">  <span class="k">LOW_RUN</span> <span class="k">AT_MOST</span> 1,</span><span class="ln" style="--ind:2">  <span class="k">OPENS</span> <span class="k">AT_LEAST</span> 3,</span><span class="ln" style="--ind:2">  <span class="k">CLOSES</span> <span class="k">AT_LEAST</span> 4,</span><span class="ln" style="--ind:2">  <span class="k">UNCOVERED</span> <span class="k">AT_MOST</span> 60,</span><span class="ln" style="--ind:2">  <span class="k">LEDGER</span> kept,</span><span class="ln" style="--ind:2">  <span class="k">CENTRAL_SILENT</span> <span class="k">AT_MOST</span> 2,</span><span class="ln" style="--ind:2">  <span class="k">LOW_ALLOWED_IN</span> [<span class="s">"Where it stands"</span>],</span><span class="ln" style="--ind:2">  <span class="k">EVIDENCE</span> <span class="s">"FRAMEWORK.md 0.8: each mark is a habit of C1, C2, C4, C6, C9 or C10, and C3 fixes the section Where it stands"</span></span><span class="ln">)</span></pre>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2 id="the-files-the-eleven-examples-are-cut-from">The files the eleven examples are cut from</h2>
     <p>Each example above is cut at build time from a file of the repository, so the page and the court read the same text.</p>
     <ul>
-      <li>The examples of <code>STYLE</code>, <code>TERM</code>, <code>WORDLIST</code>, <code>PATTERN</code>, <code>FORM</code> and <code>READING</code> come from <code>styles/ayouni/ayouni.proz</code>, the style of the first house.</li>
+      <li>The examples of <code>STYLE</code>, <code>TERM</code>, <code>WORDLIST</code>, <code>PATTERN</code>, <code>FORM</code>, <code>READING</code> and <code>MAP</code> come from <code>styles/ayouni/ayouni.proz</code>, the style of the first house.</li>
       <li>The form <code>governed_text</code> comes from <code>constitution/reader_rights.proz</code>.</li>
       <li>The examples of <code>PROFILE</code>, <code>ZONE</code> and <code>ALLOW</code> come from the conformance fixtures.</li>
       <li>The example of <code>PIECE</code> comes from <code>site/site.proz</code>, the declaration of this site.</li>

@@ -15,8 +15,10 @@ const USAGE = `prosa ${P.VERSION.court} (language ${P.VERSION.language})
   prosa measure <path>... [--as NAME] [--json]
   prosa brief <file.proz> [--piece P | --style S [--form F] [--lang L]]
   prosa drift <drafts>... --against <corpus> [--lang L] [--json]
-  prosa readings <path>...
-  prosa conformance [dir]
+  prosa readings <path>... [--json]
+  prosa units <text>                        a record to fill, one unit per section
+  prosa agree <record> <record> [--json]    two readings of one text, unit by unit
+  prosa conformance [dir] [--level N]
   prosa pack <file.proz> [-o out.json]      prosa pack --check
   prosa version
 
@@ -99,7 +101,7 @@ function runCheck(a) {
       const r = P.judge(L.decls, j.target, readText(j.file), { contract, level, file: rel(j.file), allowMatches });
       if (jobsOn[j.file] > 1) for (const d of r.diagnostics) if (d.span.file === rel(j.file)) d.by = { piece: j.target.piece || '', style: r.style || '' };
       diags = diags.concat(r.diagnostics); judged.add(rel(j.file));
-      if (level >= 5) readings = readings.concat(readingsOf(L.decls, j, r));
+      if (level >= 5) { const rs = readingsOf(L.decls, j, r); readings = readings.concat(rs); for (const x of rs) if (x.diagnostics) diags = diags.concat(x.diagnostics); }
     }
   }
   diags = diags.filter(d => d.level <= level);
@@ -116,7 +118,12 @@ function readingsOf(decls, job, r) {
   for (const d of decls) {
     if (d.kind !== 'READING' || P.idv(d, 'ON') !== r.form) continue;
     const rec = path.resolve(path.dirname(d.abs), P.str(d, 'RECORDS'), path.basename(job.file).replace(/\.[^.]+$/, '') + '.' + d.name + '.md');
-    out.push({ reading: d.name, file: rel(job.file), record: rel(rec), status: fs.existsSync(rec) ? 'recorded' : 'due     ', asks: P.str(d, 'ASKS') });
+    const row = { reading: d.name, file: rel(job.file), record: rel(rec), status: fs.existsSync(rec) ? 'recorded' : 'due     ', asks: P.str(d, 'ASKS') };
+    if (row.status === 'recorded' && d.fields.MAP) { // a reading under a map is judged: its record first, then the laws of the map
+      const j = P.judgeReading(decls, d, readText(job.file), readText(rec), { contract, file: rel(job.file), record: rel(rec) });
+      if (j) { Object.assign(row, { map: j.map, units: j.units, covered: j.covered, words: j.words, curve: j.curve, diagnostics: j.diagnostics }); if (!j.lawful) row.status = 'refused '; }
+    }
+    out.push(row);
   }
   return out;
 }
@@ -125,7 +132,39 @@ function runReadings(a) {
   const L = load(proz); let rows = [];
   for (const pc of piecesFor(L.decls)) { if (pc.missing) continue; rows = rows.concat(readingsOf(L.decls, { file: pc.file }, { form: P.idv(pc.piece, 'FORM') })); }
   if (a.json) process.stdout.write(JSON.stringify(rows, null, 1) + '\n');
-  else { for (const r of rows) process.stdout.write(r.status + '  ' + r.reading + '  ' + r.file + '\n    asks: ' + r.asks + '\n    record: ' + r.record + '\n'); process.stdout.write(rows.filter(r => r.status === 'recorded').length + ' recorded, ' + rows.filter(r => r.status !== 'recorded').length + ' due\n'); }
+  else {
+    for (const r of rows) {
+      process.stdout.write(r.status + '  ' + r.reading + '  ' + r.file + '\n    asks: ' + r.asks + '\n    record: ' + r.record + '\n');
+      if (!r.map) continue;
+      process.stdout.write('    map: ' + r.map + ', ' + r.units + ' units, ' + r.covered + ' of ' + r.words + ' words covered, curve ' + r.curve.join(' ') + '\n');
+      for (const d of r.diagnostics) process.stdout.write('    ' + d.span.file + ':' + d.span.line + '  ' + d.severity + '  ' + d.code + '  ' + d.subject + '\n        ' + d.message + '\n');
+    }
+    const n = s => rows.filter(r => r.status.trim() === s).length;
+    process.stdout.write(n('recorded') + ' recorded, ' + n('due') + ' due' + (n('refused') ? ', ' + n('refused') + ' refused' : '') + '\n');
+  }
+  process.exit(rows.some(r => r.status.trim() === 'refused') ? 1 : 0);
+}
+
+function runUnits(a) { // a record to fill: one unit per section of the text, its two anchors written
+  if (!a._.length) fail('units needs a text');
+  const us = P.unitsOf(P.read(readText(a._[0]), a._[0]));
+  let out = '---\nreading: \nreader: \ndate: \n---\n\ntension central: \n';
+  us.forEach((u, k) => { out += '\n## Unit ' + (k + 1) + '\n\n' + (u.title ? '<!-- ' + u.title + ' -->\n' : '') + 'from: ' + u.from + '\nto: ' + u.to + '\nmarks: \npull: \nopens: \nraises: \npays: \nleaves: \nbecause: \naction: \n'; });
+  process.stdout.write(out); process.exit(0);
+}
+function runAgree(a) { // two records of one text, unit by unit
+  if (a._.length < 2) fail('agree needs two records');
+  const A = P.readRecord(readText(a._[0]), rel(a._[0])), B = P.readRecord(readText(a._[1]), rel(a._[1]));
+  if (A.units.length !== B.units.length) { process.stdout.write('The two records cut the text into ' + A.units.length + ' and ' + B.units.length + ' units: two records are compared when they cut the text the same way.\n'); process.exit(1); }
+  let same = 0, equal = 0, near = 0, sum = 0; const far = [];
+  A.units.forEach((x, k) => {
+    const y = B.units[k]; const f = P.anchorWords(x.from || ''), g = P.anchorWords(y.from || ''), n = Math.min(f.length, g.length, 4);
+    if (n && f.slice(0, n).join(' ') === g.slice(0, n).join(' ')) same++;
+    const d = Math.abs(x.pull - y.pull); sum += d; if (d === 0) equal++; if (d <= 1) near++; else far.push({ unit: x.name, a: x.pull, b: y.pull });
+  });
+  const n = A.units.length, mean = n ? Math.round(100 * sum / n) / 100 : 0;
+  if (a.json) process.stdout.write(JSON.stringify({ units: n, same_start: same, equal, within_one: near, mean_difference: mean, contested: far }, null, 1) + '\n');
+  else process.stdout.write(n + ' units in each record; ' + same + ' start on the same words.\nPull: equal in ' + equal + ', one point apart or less in ' + near + ', mean difference ' + mean.toFixed(2) + ' point.\n' + (far.length ? 'Contested units, two points apart or more: ' + far.map(x => x.unit + ' (' + x.a + ', ' + x.b + ')').join(', ') + '.\n' : ''));
   process.exit(0);
 }
 
@@ -136,14 +175,16 @@ function runMeasure(a) {
   const rows = files.map(f => { const m = P.measure(P.read(readText(f), f).blocks); m.file = rel(f); return m; });
   const t = P.pool(rows); const k = v => Math.round(v * 10000 / Math.max(1, t.words)) / 10; const pct = (v, n) => Math.round(1000 * v / Math.max(1, n)) / 10;
   const long = t.lens.filter(x => x.n > 40 && !x.list).length, short = t.lens.filter(x => x.n < 10).length;
+  const rl = t.runs.slice().sort((x, y) => x - y); const runMedian = rl.length ? rl[Math.floor(rl.length / 2)] : 0, runNine = rl.length ? rl[Math.floor(rl.length * 9 / 10)] : 0;
   const prof = { pages: rows.length, words: t.words, sentences: t.sentences, median: t.median, q1: t.q1, q3: t.q3, long_pct: pct(long, t.sentences), under10_pct: pct(short, t.sentences),
-    excl_per_k: k(t.excl), q_per_k: k(t.questions), colon_per_k: k(t.colons), dash_per_k: k(t.dashes), one_sentence_para_pct: pct(t.oneSentenceParas, t.paragraphs), ellipses: t.ellipses, colon_leads: t.colonLeads };
+    excl_per_k: k(t.excl), q_per_k: k(t.questions), colon_per_k: k(t.colons), dash_per_k: k(t.dashes), one_sentence_para_pct: pct(t.oneSentenceParas, t.paragraphs), ellipses: t.ellipses, colon_leads: t.colonLeads, runs: rl.length, run_median: runMedian, run_nine_in_ten: runNine };
   if (a.json) { process.stdout.write(JSON.stringify({ profile: prof, pages: rows.map(r => ({ file: r.file, words: r.words, sentences: r.sentences, median: r.median, excl: r.excl, questions: r.questions, colons: r.colons, dashes: r.dashes, long: r.lens.filter(x => x.n > 40 && !x.list).length })) }, null, 1) + '\n'); process.exit(0); }
   const name = a.as || 'measured_voice'; const room = (v, f) => Math.max(1, Math.ceil(v * f));
   process.stdout.write(`// Measured by prosa measure on ${rows.length} page(s), ${t.words} prose words, ${t.sentences} sentences.
 // median ${prof.median} (quartiles ${prof.q1} and ${prof.q3}) | over 40 words ${prof.long_pct} % | under 10 words ${prof.under10_pct} %
 // per thousand words: colons ${prof.colon_per_k}, dashes ${prof.dash_per_k}, exclamations ${prof.excl_per_k}, questions ${prof.q_per_k}
 // paragraphs of one sentence ${prof.one_sentence_para_pct} %
+// prose runs ${prof.runs}: median ${prof.run_median} words, nine in ten at ${prof.run_nine_in_ten} words or under
 
 DEFINE PROFILE ${name} (
   SENTENCE_MEDIAN ${prof.median} WITHIN ${room(prof.median, 0.25)},
@@ -152,6 +193,7 @@ DEFINE PROFILE ${name} (
   DASHES AT_MOST ${room(prof.dash_per_k, 2)} PER_THOUSAND,
   COLONS AT_LEAST ${Math.max(1, Math.floor(prof.colon_per_k * 0.5))} PER_THOUSAND,
   EXCLAMATIONS AT_MOST ${room(prof.excl_per_k, 1.7)} PER_THOUSAND,
+  PROSE_RUNS_OVER ${prof.run_nine_in_ten} AT_MOST 10 PER_HUNDRED,
   MIN_WORDS 300,
   EVIDENCE "Measured on ${a._.length > 2 ? posix(path.dirname(a._[0])) + ' (' + rows.length + ' pages)' : a._.map(posix).join(', ')}: ${t.words} words"
 )
@@ -186,6 +228,7 @@ function runDrift(a) {
 // A fixture is a .proz file whose first line is `// Expected: CODE, CODE` or `// Expected: none`. It may name a text beside it.
 function runConformance(a) {
   const dir = path.resolve(a._[0] || path.join(ROOT, 'conformance', 'fixtures')); const files = walk(dir, ['.proz']); let pass = 0, failN = 0; const rows = [];
+  const level = a.level ? parseInt(a.level, 10) : 4; // at level 5 the records of the readings are judged too
   const save = process.cwd(); process.chdir(ROOT);
   for (const f of files) {
     const src = readText(f); const m = /^\/\/ Expected:\s*(.*)$/m.exec(src); if (!m) continue;
@@ -195,6 +238,7 @@ function runConformance(a) {
     if (!d.some(x => x.severity === 'error')) for (const pc of piecesFor(L.decls)) {
       if (pc.missing) { d.push(P.diag(contract, 'PIECE_FILE_NOT_FOUND', rel(f), pc.piece.line, pc.piece.name, {})); continue; }
       d = d.concat(P.judge(L.decls, { piece: pc.piece.name }, readText(pc.file), { contract, level: 4, file: rel(pc.file), allowMatches }).diagnostics);
+      if (level >= 5) for (const x of readingsOf(L.decls, { file: pc.file }, { form: P.idv(pc.piece, 'FORM') })) if (x.diagnostics) d = d.concat(x.diagnostics);
     }
     const got = Array.from(new Set(d.map(x => x.code))).sort(); const ok = JSON.stringify(got) === JSON.stringify(want);
     ok ? pass++ : failN++; rows.push({ file: posix(path.relative(ROOT, f)), expect_ids: want, got, ok });
@@ -240,6 +284,8 @@ function main() {
   if (cmd === 'brief') return runBrief(a);
   if (cmd === 'drift') return runDrift(a);
   if (cmd === 'readings') return runReadings(a);
+  if (cmd === 'units') return runUnits(a);
+  if (cmd === 'agree') return runAgree(a);
   if (cmd === 'conformance') return runConformance(a);
   if (cmd === 'pack') return runPack(a);
   if (cmd === 'version' || cmd === '--version') { process.stdout.write('prosa ' + P.VERSION.court + ' (language ' + P.VERSION.language + ', contract ' + contract.contract + ')\n'); process.exit(0); }

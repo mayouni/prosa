@@ -17,6 +17,14 @@ DEFINE PIECE prosa_book (
   SUBJECT_FROM front_matter
 )
 
+// The pull of a chapter is read unit by unit under the map of the house. A record is a file of readings/.
+DEFINE READING pull (
+  ON book_chapter,
+  ASKS "Unit by unit: what makes the reader go on?",
+  MAP ayouni_chapter,
+  RECORDS "readings"
+)
+
 // ---------------------------------------------------------------- the excuses
 // Each ALLOW excuses one line the court refused and a reader accepts: a false positive of the first verdict,
 // recorded in research/trial/first-verdicts.json under false_positives. An excuse that excuses nothing is refused (ALLOW_STALE).

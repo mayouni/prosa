@@ -133,7 +133,16 @@ grid.md:5  warning  COLON_LEAD  colon_lead
 
 One warning, on line 5. On line 7 the same phrase stands in the middle of the paragraph, where the colon does its honest work, and "Result:" opens the paragraph instead of ending it. `AT paragraph_end` kept only the match that ends its paragraph.
 
-There are four positions: `sentence_start`, `sentence_end`, `paragraph_start` and `paragraph_end`. They turn a habit of placement into a rule. "And" may open a sentence in my house; a house that refuses it writes one line, with `AT sentence_start`.
+There are four positions.
+
+| The position | The match it keeps |
+|---|---|
+| `sentence_start` | One that begins a sentence |
+| `sentence_end` | One that ends a sentence |
+| `paragraph_start` | One that begins a paragraph |
+| `paragraph_end` | One that ends a paragraph |
+
+They turn a habit of placement into a rule. "And" may open a sentence in my house; a house that refuses it writes one line, with `AT sentence_start`.
 
 Line 3 earned three refusals for one sentence and a half. The written forms say what to do: state the count, state what the audit does.
 

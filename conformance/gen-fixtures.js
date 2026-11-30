@@ -194,6 +194,8 @@ reading5('unit-moves-nothing', 'UNIT_MOVES_NOTHING', r => { r.units[1].raises = 
 reading5('ledger-empty', 'LEDGER_EMPTY', r => { r.tensions.repair = 'How is the sentence repaired?'; r.units[1].raises = undefined; r.units[1].pays = 'central'; r.units[2].leaves = 'repair'; r.units[2].opens = 'repair'; });
 reading5('central-late', 'CENTRAL_LATE', r => { r.tensions.repair = 'How is the sentence repaired?'; r.units[0].opens = 'repair'; r.units[1].raises = undefined; r.units[1].opens = 'central'; r.units[2].leaves = 'central, repair'; });
 reading5('central-silent', 'CENTRAL_SILENT', r => { r.tensions.repair = 'How is the sentence repaired?'; r.units[1].raises = undefined; r.units[1].opens = 'repair'; r.units[2].leaves = 'central, repair'; }, { map: more => mapDecl(more).replace('CENTRAL_SILENT AT_MOST 2', 'CENTRAL_SILENT AT_MOST 0') });
+// a hole for the author stands outside the reader's text: its words are left out of the count
+reading5('hole-outside-units-lawful', 'none', null, { text: text5.replace('It reads the rule first.\n', 'It reads the rule first.\n\n[AUTHOR: the page, the project and the day when you first saw a court refuse a sentence of yours.]\n') });
 // a house that writes in Arabic: the text carries its vowel marks, the record quotes it without them
 reading5('anchor-arabic-lawful', 'none', r => {
   r.tensions = { central: 'لماذا ترفض المحكمة جملة؟' };

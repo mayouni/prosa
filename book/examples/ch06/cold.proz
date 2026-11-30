@@ -1,0 +1,17 @@
+// cold.proz : a profile that allows no cold exclamation. An example written for chapter 6.
+
+DEFINE STYLE house (
+  HOLDS [earned_only]
+)
+
+DEFINE PROFILE earned_only (
+  COLD_EXCLAMATIONS AT_MOST 0,
+  MIN_WORDS 1,
+  CODE COLD_EXCLAMATION, SEVERITY warning,
+  EVIDENCE "AWF-03: an exclamation is placed, only after a run or a reveal"
+)
+
+DEFINE PIECE the_page (
+  FILE "cold.md",
+  FOLLOWS house
+)

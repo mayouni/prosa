@@ -151,7 +151,13 @@ That is the whole loop: the brief before, the verdict after every write, the rep
 
 This book is a case of the loop, and I kept its record. An AI agent drafted every chapter with my rules in its prompt: the framework, the study of my voice, the rulings of chapter 1. It wrote each chapter without the court, then ran the court once, and that first verdict was saved before any repair.
 
-On the first nine pages, the preface and chapters 1 to 8, the first verdicts hold eleven findings. Nine are false positives of the sort chapter 8 showed: three times a hedge that was the noun `kind`, six times the calque on `hole`. Two are true, and they are the same finding in chapters 4 and 6: `VOICE_ABSENT`, with a median sentence of 10 words where my profile asks for 16 within 5.
+On the first nine pages, the preface and chapters 1 to 8, the first verdicts hold eleven findings. Nine are false positives of the sort chapter 8 showed. Two are true, and they are the same finding in chapters 4 and 6.
+
+| The code | Findings | What a reader says of them |
+|---|---|---|
+| `CALQUE` | 6 | False: `hole` is the framework's term for a marker left to the author |
+| `HEDGE` | 3 | False: `kind` is the noun |
+| `VOICE_ABSENT` | 2 | True: a median sentence of 10 words, where my profile asks for 16 within 5 |
 
 Read what is absent from that list. No dash, no forbidden word, no title over six words, no first sentence without its subject. The rules in the prompt held for everything a rule can name. What drifted was the measure. My reading is this: told to follow a long sentence with a short verdict, the agent wrote the verdicts and shortened the rest.
 

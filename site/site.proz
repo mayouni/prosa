@@ -18,3 +18,12 @@ DEFINE ALLOW hole_invariant (
   EXCUSES CALQUE,
   REASON "hole is the framework's term for an author's marker, and no misspelling of whole"
 )
+
+// The diagnostics page is made of the tables of the contract: the measure of a voice reads its messages and its
+// invariants as sentences, and the finding of a profile stands on line 1. Decided on the author's delegation, 2026-11-30.
+DEFINE ALLOW diagnostics_tables (
+  FILE "diagnostics.html",
+  LINE_HOLDS "<!DOCTYPE html>",
+  EXCUSES VOICE_ABSENT,
+  REASON "The page is made of the tables of the contract, and the measure of a voice reads prose"
+)

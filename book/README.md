@@ -35,6 +35,12 @@ was `node tools/prosa/cli.js`. The blocks of chapters 3, 4, 5, 7, 8, 9 and 10 we
 `D:\GitHub`; the parity run of chapter 2 and the version and conformance runs of chapter 3 from the repository root. In chapter 9
 the JSON block is one entry of four, cut from the run of `check house.proz --json`.
 
+The two `markdown` blocks of chapter 1 are cut from files of the record: `ayouni/books/zayn-book/CLAUDE.md` and
+`zayn/doc/design/WRITING.md`. The `ALLOW` shown in chapter 8 is cut from `book.proz`, and the form shown in chapter 10 from
+`constitution/reader_rights.proz`. These blocks and the tables of the chapters were added on 2026-11-30, in the round that
+`research/trial/README.md` records. The run of `cold.proz` in chapter 6 was made on 2026-12-01, from inside `examples/ch06/`,
+on the reference court of language 0.2.
+
 ## The court governs the book
 
 From the repository root:

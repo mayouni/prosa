@@ -8,11 +8,11 @@
   "doc/language/GRAMMAR.md": "e3f06a23a8a5fbbc1a38b1b1e6c3d7e2f1b7b23ca81aa481429b29d4b0ec9f19",
   "doc/language/DECLARATIONS.md": "67c27981f7075ef79f8c8526e53716efccd02e302b145b4216b3ee48a807b2d6",
   "doc/language/VIOLATIONS.md": "12c80f4f32d8816eee5c9df7dd43158528d216e11e412e4ed95a9f83761b5c04",
-  "doc/language/TEXT.md": "41718e46b08b3adebbf639598180fede9ae8a1561d3f65b3854c0e8a84d2d480",
+  "doc/language/TEXT.md": "2d35041d701efaf4cce4abe69ff59a42a1e8c2777230f8a1394c42ac6fa3e2e1",
   "conformance/violations.json": "ca174db9d34fd553f41a9c09bd365b41eb9ae6ee20e0b707f33122ca26104859",
   "conformance/manifest.json": "a2b3aba2937771afed9b1a8a7f9dbff46da80ed83874538aebca850093c75f8d",
   "constitution/reader_rights.proz": "1c6d3d17ad402798018b964441181cc542dc538f11db78cb8ba6a55d0944f333",
-  "tools/prosa/prosa.js": "260e6d219a603451a6b0f5d8ae15ab958840950005af3d8f1c343ac6b3bfa397",
+  "tools/prosa/prosa.js": "9b8f14aecca5583f753529ea28fa92114bd1859dd10eea8f344d30ef45ce8aa8",
   "haro/prosa.stzu": "0385430485abcfb8b1f54452389e5e89d6c89178afe5f7e958f56f72a16ffa29"
  }
 }

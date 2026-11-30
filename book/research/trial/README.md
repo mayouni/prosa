@@ -37,6 +37,13 @@ Four pages were silent at their first verdict and took no round: chapters 1, 3, 
 
 **What the first verdicts did not hold.** No dash, no forbidden word, no intensifier over its budget, no superlative, no title over six words, no title or first sentence without its subject term, no closing summary, no placeholder.
 
+## The round of 30 November 2026
+
+The table above is the record of 2026-11-26 and stays as it stood. On 2026-11-30 the court of language 0.2 judged the same
+pages under a new bound of the house, `PROSE_RUNS_OVER 320 AT_MOST 10 PER_HUNDRED`, and raised the warning `PROSE_RUN_LONG` on 8
+of the 11 pages: chapters 1, 2, 3, 5, 6, 8, 9 and 10. Each long prose run received a table of what its prose counted, or a
+declaration or a line cut from a file of the record, in one round. The list is in `doc/DECISIONS.md`, decision PRD-06.
+
 ## What the trial measures, and its size
 
 The trial counts what the court decides: words, patterns, positions and measures, at levels 3 and 4. It is one draft, by one AI agent, in one session, and the agent knew that the court would run. The drafter also edited each chapter by its own re-reading between the first verdict and the end (composed particulars, claims larger than their source); those edits are not findings of the court and are not counted here. What a reading decides is in `../voice/self-reading.md`, and the author's own remarks on the draft are the count that completes this table.

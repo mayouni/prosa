@@ -1,22 +1,22 @@
 # The Prosa roadmap
 
-The roadmap of Prosa is the list of its ten milestones, each with its state on 2026-11-30 and the work that remains. Every
+The roadmap of Prosa is the list of its ten milestones, each with its state on 2026-12-01 and the work that remains. Every
 figure on this page comes from a command anyone can run again.
 
 ## The state of each milestone
 
 | Milestone | State | Measured |
 |---|---|---|
-| M1. The language and the reference court | Built | Language 0.2, court 0.2.0: 84 of 84 fixtures pass at levels 1 to 4 and 25 of 25 at level 5; 51 diagnostic codes in contract 0.2 |
+| M1. The language and the reference court | Built | Language 0.2, court 0.2.0: 84 of 84 fixtures pass at levels 1 to 4 and 26 of 26 at level 5; 51 diagnostic codes in contract 0.2 |
 | M2. The AYOUNI house as the first style | Built | Lint parity on 123 pages; voice gate parity on 151 of 153 files |
 | M3. The agent loop: hook, MCP server, brief | Built | The hook and the three MCP tools ran on test input |
 | M4. A book chapter under the court | Open for the author | First verdicts recorded: 14 findings, 3 true |
 | M5. The Haro twin and the Zig binary | Built | Zig: 232 of 232 cases identical. Wasm: 84 of 84 fixtures. Twin: 73 of 84 fixtures, 11 named seams |
 | M6. The drift measure | Built | 36.5 colons per thousand words in the 2026 drafts, 15.1 in the Ring book |
 | M7. A second house | Example only | `styles/plain_manual` passes on 4 files |
-| M8. The website | Built | 12 pages in the Docket theme, set in IBM Plex, 0 errors and 1 warning across 15 files; Zayn's UI audit passed K01 to K37 at six widths, by Day and by Night, on 2026-11-27 |
-| M9. The book | Draft | 11 chapters, about 10,000 words, 0 errors and 8 warnings across 14 files |
-| M10. The pull of a text | Built | The kind `MAP` and the judgment of a record at level 5; 1 of the 11 pull readings of the book is recorded, with 0 findings |
+| M8. The website | Built | 12 pages in the Docket theme, set in IBM Plex, 0 findings across 15 files; Zayn's UI audit passed K01 to K37 at six widths, by Day and by Night, on 2026-11-27 |
+| M9. The book | Draft | 11 chapters, about 10,000 words, 0 findings across 14 files |
+| M10. The pull of a text | Built | The kind `MAP` and the judgment of a record at level 5; the 11 pull readings of the book are recorded: 76 units, 15 findings of their readers |
 
 ## What remains
 
@@ -29,15 +29,16 @@ figure on this page comes from a command anyone can run again.
 - The drift run proposes an upper bound on colons and lower bounds on questions and exclamations.
 - Chapter 6 of the book says the Refinement manuscript was written with an AI agent. The claim is inferred and waits for
   confirmation.
-- The court raises `PROSE_RUN_LONG` on 8 of the 11 files of the book: chapters 1, 2, 3, 5, 6, 8, 9 and 10. Each one waits for
-  a run, a table or a figure within reach of its long stretches of prose.
-- The credit line of `doc/PULL.md` is the author's to write, with the consent of the editor whose work gave the idea of
-  the map.
+- The decisions taken on his delegation on 2026-11-30 are in `doc/DECISIONS.md`, each with its alternatives and its reason.
+  He overrules one by editing it.
+- The book teaches language 0.1, as it stood on 2026-11-26: ten kinds and a reading listed as recorded or due. A chapter on
+  the map of a reading is the author's to plan.
 
-**For a reader.**
+**For the book.**
 
-- The pull readings of ten chapters of the book are due. `prosa readings book/book.proz` lists them, and `prosa units`
-  prints the record to fill for each one.
+- The 11 pull readings are in `book/readings/`, with the map of the whole book in its `README.md`. Fresh readers, AI
+  models, marked 9 units low outside the section "Where it stands", each with the action they propose: `show`, `merge`,
+  `move` or `tighten`. The author rules on each.
 
 **For the court.**
 
@@ -50,6 +51,9 @@ Court 0.2.0 carries language 0.2, which the author ruled on 2026-11-30 from `doc
   chapter.
 - A profile that names a form with `ON` judges the forms that extend it, as the specification says of every rule.
 - On an HTML page the beats of a prose run are the `pre` blocks: a table and a figure of a page are read as prose there.
+- A marker left for the author, a block that opens on `[AUTHOR:`, stands outside the words of a reading. The repair is of
+  2026-12-01, with the one that keeps an underscore in an anchor printed by `prosa units`. Both stand in court 0.2.0, and the
+  court takes the number 0.2.1 with the next build of the Zig binary.
 - The anchors of a reading read words of any script. Rules and measures read Latin words: opening them to other scripts
   asks for one table of letters shared by the two courts.
 
@@ -89,8 +93,6 @@ court does.
   (K22).
 - Zayn's UI audit raises one finding per page on the trail: it takes the root of the Zayn repository as the site's root. The
   trail of each page starts at the Prosa front page.
-- The diagnostics page of the site gives one warning, `VOICE_ABSENT`: with the 20 codes of level 5 its sentence median is 9,
-  and the profile of the house asks 11 or more. The author rules on a page made of tables.
 - The three house checkers stay in service in their own repositories. Their retirement is the author's decision.
 - M7 becomes real when a house outside Softanza writes its own `.proz`.
 

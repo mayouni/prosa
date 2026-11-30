@@ -32,7 +32,16 @@ A rule of Prosa is those four things in one declaration: a code, a refused examp
 
 I use one metaphor in this book, and I map it here, once.
 
-The **law** is what a house declares in its `.proz` files. The **court** is the program that reads a text against the law: its command is `prosa`. A **finding** is one entry of the court's report. A **refusal** is a finding that is an error. The **verdict** is the whole report of one run. And a **ruling** is a decision of the author, with its date: the court applies rulings, and only a person makes one.
+| The word | What it names |
+|---|---|
+| The **law** | What a house declares in its `.proz` files |
+| The **court** | The program that reads a text against the law: its command is `prosa` |
+| A **finding** | One entry of the court's report |
+| A **refusal** | A finding that is an error |
+| The **verdict** | The whole report of one run |
+| A **ruling** | A decision of the author, with its date |
+
+The court applies rulings, and only a person makes one.
 
 In this draft the command `prosa` is typed `node tools/prosa/cli.js`, from the root of the Prosa repository.
 

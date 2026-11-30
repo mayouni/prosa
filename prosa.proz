@@ -50,3 +50,6 @@ DEFINE PIECE proposal (
 DEFINE PIECE proposal_pull (
   FILE "doc/PULL.md", FOLLOWS prosa_docs, FORM page, SUBJECT "pull"
 )
+DEFINE PIECE decisions (
+  FILE "doc/DECISIONS.md", FOLLOWS prosa_docs, FORM page, SUBJECT "decision"
+)

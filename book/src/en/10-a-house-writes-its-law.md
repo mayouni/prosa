@@ -17,7 +17,14 @@ A house is whoever answers for a body of writing: a press, a documentation team,
 
 Chapter 9 left you a question: who signs, when the one who is judged can write to the law? In my house the answer is older than Prosa, and it is in my writing framework: an agent proposes, and I rule.
 
-The loop of a rule has four steps. I read a draft and make a remark. The AI agent writes the remark as a rule: my words as `EVIDENCE`, the faulty sentence as `REFUSED`, the corrected one as `WRITTEN`. I rule on it. From that commit the court enforces it, on every book and every site that a style of mine binds.
+The loop of a rule has four steps.
+
+| The step | Who | What is done |
+|---|---|---|
+| 1 | I | Read a draft and make a remark |
+| 2 | The AI agent | Writes the remark as a rule: my words as `EVIDENCE`, the faulty sentence as `REFUSED`, the corrected one as `WRITTEN` |
+| 3 | I | Rule on it |
+| 4 | The court | Enforces it from that commit, on every book and every site that a style of mine binds |
 
 An excuse goes the same way. The framework asks an agent to log every choice it takes on my delegation, with its reason, and I overrule by editing. An `ALLOW` is such a choice: it stands in the file with its reason, and I read the file.
 
@@ -116,6 +123,20 @@ There are four rights, and each one is on my record: in the rules of the Zayn si
 2. **Once.** A statement is made once per screen.
 3. **The hole.** A particular that only the author knows is marked, and the author closes it before review.
 4. **The source.** A placeholder left where a fact belongs is refused wherever it stands.
+
+The first three are fields of one form of the constitution, and you can read them as they are declared:
+
+```proz
+DEFINE FORM governed_text (
+  TITLE_HOLDS subject,
+  FIRST_SENTENCE_HOLDS subject,
+  SAY_ONCE FIRST 150,
+  HOLES_CLOSED_AT [review, published],
+  EVIDENCE "zayn/doc/design/WRITING.md rules 1 and 2 (the author, 2026-11-05 and 2026-11-14); AYOUNI Writing Framework C4"
+)
+```
+
+The fourth is a pattern of the same file, `typed_hole_filler`.
 
 These are the three layers of Prosa, and you have now met each one: the rights of the reader, the style of a house, and the piece that binds one text.
 

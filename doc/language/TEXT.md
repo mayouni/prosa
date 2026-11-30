@@ -97,7 +97,8 @@ any script. Two words are compared in lower case, with their marks removed: an a
 tatweel are left out, so a quotation typed by hand finds the text it quotes. Rules and measures keep the word of the
 section "Words and matching".
 
-The words of a text are those of its prose blocks, in order. A unit starts at the first place, at or after the end of the
+The words of a text are those of its prose blocks, in order. A block that opens on `[AUTHOR:` is a marker left for the author: it
+stands outside the reader's text, and its words are left out. A unit starts at the first place, at or after the end of the
 unit before it, where the text holds the words of `from`. It ends at the first place, at or after its start, where the text
 holds the words of `to`. The line of a unit is the line of its first word, and the words outside every unit are counted
 against `UNCOVERED`.

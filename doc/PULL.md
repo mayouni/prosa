@@ -157,14 +157,19 @@ paragraph of abstract nouns without a run or a figure within reach".
 
 ## What the court measured
 
-The figures were read on 30 November 2026, on court 0.2.0.
+The figures were read on 30 November and 1 December 2026, on court 0.2.0.
 
 **One chapter read under the map.** An AI model, Claude Fable 5.2, read chapter 8 of the Prosa book under the map of the
 house. The record cuts the chapter into 7 units and covers 1,053 of its 1,074 words. The curve is 3, 2, 5, 4, 4, 2, 5. The
 court found every anchor. Unit 6, the section "Where it stands", pulls at 2 with the mark `none`: the map names that
-section in `LOW_ALLOWED_IN`, and the reading stands with 0 findings. The readings of the ten other chapters are due.
+section in `LOW_ALLOWED_IN`, and the reading stands with 0 findings.
 
-**The suite of level 5.** The folder `conformance/readings` holds 25 fixtures, and 25 pass. A record with a rewritten
+**The whole book read under the map.** Two fresh readers, AI models, read the ten other pages on 30 November. The 11 records
+hold 76 units, and the court found every anchor. 17 units are low, and 8 of those are the section "Where it stands". The
+court computed 15 findings from the readers' marks: `UNIT_WITHOUT_MARK` seven times, `LEDGER_EMPTY` four times, and once
+each `LOW_RUN`, `COLD_OPENING`, `WEAK_CLOSE` and `UNIT_MOVES_NOTHING`. The map of the book is in `book/readings/README.md`.
+
+**The suite of level 5.** The folder `conformance/readings` holds 26 fixtures, and 26 pass. A record with a rewritten
 quotation is refused as `ANCHOR_NOT_FOUND`, and a record with two units exchanged as `UNIT_OUT_OF_ORDER`. A text in
 Arabic that carries its vowel marks is found by a record that quotes it without them.
 
@@ -176,8 +181,10 @@ Arabic that carries its vowel marks is found by a record that quotes it without 
 | The Prosa book, chapters 3 to 10 | 50 | 104 words | 376 words |
 
 The author's own book reaches a run, a table or a figure after 60 words of prose at the median. The Prosa book, drafted
-with an AI agent, reaches one after 104. Under the bound of ruling 4, the court now raises the warning `PROSE_RUN_LONG` on 8
-of the 11 files of the Prosa book: chapters 1, 2, 3, 5, 6, 8, 9 and 10.
+with an AI agent, reached one after 104. The table gives the Prosa book as it stood at commit `9b260ad`: under the bound of
+ruling 4 the court raised the warning `PROSE_RUN_LONG` on 8 of its 11 files, chapters 1, 2, 3, 5, 6, 8, 9 and 10. Each one was
+repaired the same day with a table or a declaration within reach, as `doc/DECISIONS.md` lists. Chapters 3 to 10 now hold 58
+prose runs, with nine in ten at 274 words or under, and the court is silent on the 14 files of the book.
 
 **A private record.** The laws were also computed on an editor's map of one novel, a record kept outside this repository.
 Its figures stay with the author.
@@ -197,7 +204,8 @@ The author accepted the five points on 30 November 2026.
    PER_HUNDRED`. The bound comes from the author's book of 2020, where nine runs in ten stand at 320 words or under by the
    court's count. The experiment that came before the ruling counted 316 with its own rule for a word.
 5. **The credit.** The idea of the map came to the author from the unpublished work of an editor of novels. This page names
-   no person and quotes no line of that work. The credit line is the author's to write, with the editor's consent.
+   no person and quotes no line of that work. The credit line is the author's to write, with the editor's consent. On the same day the author ruled that no page names
+   anyone until he says so.
 
 The reference court carries the whole of it since court 0.2.0. The Zig binary and the WebAssembly build carry the kind,
 the field and the measure, at levels 1 to 4. Level 5 stays with the JavaScript court, beside the command `readings`.

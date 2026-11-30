@@ -88,7 +88,16 @@ One refusal, where the page holds the refused phrases three times. Let us take t
 
 **The last sentence passes, and it should worry me.** "A page is a promise kept in silence" is an aphorism, and my rule of 5 November refuses aphorisms by name. The court holds no rule that catches it, and it says nothing.
 
-Four sentences: two excused with a reason, one refused wrongly, one let through wrongly. Such a page teaches more than a clean verdict does.
+Here are the four fates, side by side.
+
+| The sentence | Its fate | Who decided |
+|---|---|---|
+| The tagline | Excused | The `ZONE` named `hero` |
+| The quotation of the release note | Excused | The `ALLOW` on its line |
+| "Nobody has to remember the rule" | Refused, and the court is wrong | The pattern, on two words in a row |
+| "A page is a promise kept in silence" | Passed, and it should worry me | No rule of the court |
+
+Two are excused with a reason, one is refused wrongly, one is let through wrongly. Such a page teaches more than a clean verdict does.
 
 ## Silence is no pass
 
@@ -118,7 +127,16 @@ My house style declares one reading for every chapter, and its question comes fr
 
 The third sentence is the honest case, and this book met it. The calques of my house style refuse `hole` after an article, because in 2020 I wrote "the hole program" where I meant the whole one. Now I write a book in which a hole is a term. The court refused it in the preface, in chapter 7, and in the paragraph you are reading.
 
-I did not bend the sentence. Each such line has an `ALLOW` in `book.proz`, with its reason, and the first verdict that refused it is kept in the trial's record.
+I did not bend the sentence. Each such line has an `ALLOW` in `book.proz`, with its reason, and the first verdict that refused it is kept in the trial's record. Here is the one that excuses the paragraph above:
+
+```proz
+DEFINE ALLOW reading_the_hole (
+  FILE "src/en/08-the-reading-beside-the-court.md",
+  LINE_HOLDS "where I meant the whole one",
+  EXCUSES CALQUE,
+  REASON "the line quotes the calque of 2020 to explain the rule, and uses hole as the framework's term"
+)
+```
 
 An excuse of this sort has a rule of its own, which my house had already found for its sites: an entry of the allow list fails when it no longer matches a line. Prosa keeps that rule.
 

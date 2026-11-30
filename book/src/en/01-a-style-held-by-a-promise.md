@@ -17,7 +17,15 @@ A writing style is the set of choices that makes a page one person's: the words 
 
 ## Four corrections, each made again
 
-I write with AI agents: programs that draft with an AI model and act on my files. I tell them my style at the start of every session, in a file they read first. And then the page drifts.
+I write with AI agents: programs that draft with an AI model and act on my files. I tell them my style at the start of every session, in a file they read first. Here is one sentence of that file, as the brief of my third book holds it:
+
+```markdown
+First person; "you" is the reader with a declaration open; the tool is "it"; a question is a beat answered on the page; an
+exclamation only after a run or a reveal, one or two per thousand words; a long sentence, then a short verdict; the colon, not the
+dash; plain words a non-native reader parses; one metaphor at a time.
+```
+
+And then the page drifts.
 
 Here are four corrections from the record of my house. Each one is written down with its date, and each one was made before.
 
@@ -37,11 +45,14 @@ So why do they come back?
 
 An AI model writes toward the average of what it read. That is a measure, and I give it with its sources.
 
-Reinhart and co-authors compared the prose of people with the prose of instruction-tuned models, the AI models trained to follow instructions. The models use present participial clauses, the clauses that open on a verb in -ing, two to five times more often than people do. They use nominalizations, verbs turned into nouns, one and a half to two times more often ("Do LLMs write like humans? Variation in grammatical and rhetorical styles", PNAS, 2025).
+| The study | What it found |
+|---|---|
+| Reinhart and co-authors, "Do LLMs write like humans? Variation in grammatical and rhetorical styles", PNAS, 2025 | Instruction-tuned models, the AI models trained to follow instructions, use present participial clauses, the clauses that open on a verb in -ing, two to five times more often than people do. They use nominalizations, verbs turned into nouns, one and a half to two times more often |
+| Kobak and co-authors, "Delving into LLM-assisted writing in biomedical publications through excess vocabulary", Science Advances, 2025 | In 2024 at least 13.5 % of biomedical abstracts carried the vocabulary that AI models use in excess |
+| Padmakumar and He, "Does Writing with Language Models Reduce Content Diversity?", ICLR 2024 | Essays written with an instruction-tuned model are closer to each other than essays written alone |
+| Agarwal, Naaman and Vashistha, "AI Suggestions Homogenize Writing Toward Western Styles", CHI 2025 | AI suggestions move Indian writers toward Western styles |
 
-Kobak and co-authors read biomedical abstracts for the vocabulary that AI models use in excess. In 2024 at least 13.5 % of the abstracts carried it ("Delving into LLM-assisted writing in biomedical publications through excess vocabulary", Science Advances, 2025).
-
-The pull also flattens voices. Padmakumar and He found that essays written with an instruction-tuned model are closer to each other than essays written alone ("Does Writing with Language Models Reduce Content Diversity?", ICLR 2024). Agarwal, Naaman and Vashistha found that AI suggestions move Indian writers toward Western styles ("AI Suggestions Homogenize Writing Toward Western Styles", CHI 2025).
+The first two studies count a grammar and a vocabulary. The last two show that the pull also flattens voices.
 
 Read that last title again. I am a Tunisian programmer who writes in English, and I teach with the colon, the short verdict and the true particular. The average is somewhere else.
 
@@ -57,7 +68,11 @@ One instruction, against everything the model read. A weak signal.
 
 I said it myself to an AI model, in the middle of a correction, on 15 August 2026: "This is the power of dogmatic influence you got from your training data." The sentence is printed in the first chapter of *Interfaces Under Law*, the sister book of this one.
 
-And my own record gives the diagnosis in one line, written about the Zayn site on 5 November 2026: "It drifted back each time because it lived only in a promise."
+And my own record gives the diagnosis, in the page of rules of the Zayn site, written on 5 November 2026:
+
+```markdown
+It drifted back each time because it lived only in a promise, so it is written here and part of it is checked (section 3).
+```
 
 A promise is kept by the one who made it, when he remembers it. A model does not remember: every session starts from the average again. So the correction is mine to repeat, in every session, on every book.
 

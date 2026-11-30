@@ -786,10 +786,10 @@
 
   // An anchor is compared word by word: a word is a run of letters and digits of any script, in lower case, its marks removed.
   function anchorWords(s) { return s.normalize('NFD').replace(/[\p{Mn}ـ]/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; }
-  function proseWords(doc) { // the words of the prose of a text, each with its line
+  function proseWords(doc) { // the words of the prose of a text, each with its line; a hole for the author is no part of the reader's text
     const out = [];
     for (const b of doc.blocks) {
-      if (b.kind !== 'prose') continue;
+      if (b.kind !== 'prose' || b.text.startsWith('[AUTHOR:')) continue;
       const re = /[\p{L}\p{N}][\p{L}\p{N}\p{Mn}ـ]*/gu; let m;
       while ((m = re.exec(b.text))) { const w = anchorWords(m[0])[0]; if (w) out.push({ w, line: b.line + count(b.text.slice(0, m.index), '\n') }); }
     }
@@ -905,7 +905,7 @@
       if (h) { if (cur.blocks.length) secs.push(cur); cur = { title: h.text, blocks: [] }; } else if (b.kind === 'prose' && !/^\[AUTHOR:/.test(b.text)) cur.blocks.push(b);
     }
     if (cur.blocks.length) secs.push(cur);
-    const raw = s => s.replace(/[*_`]/g, '').split(/\s+/).filter(Boolean);
+    const raw = s => s.replace(/[*`]/g, '').split(/\s+/).filter(Boolean); // an underscore stays: it belongs to a name
     return secs.map(s => ({ title: s.title, from: raw(s.blocks[0].text).slice(0, 7).join(' '), to: raw(s.blocks[s.blocks.length - 1].text).slice(-7).join(' '), line: s.blocks[0].line }));
   }
 

@@ -15,6 +15,16 @@ The field of prose governance is everything people built to hold a text to rules
 
 A word on my sources. I cite each work by its title and year, and the list is the one my proposal for Prosa was written from, in `doc/PROPOSAL.md`.
 
+The field has five families, and here is what each one gives.
+
+| The family | What it gives |
+|---|---|
+| The linters | Rules kept as files beside the text, and checked on every change |
+| The controlled languages | One word for one thing, at the scale of an industry |
+| The measures of style | A voice counted, as a distribution of small features |
+| The catalogues of AI habits | The lists of what AI models write too often, with their counts |
+| The moves of a genre | A genre read as a fixed sequence of moves |
+
 ## The linters
 
 A linter is a program that reads a text against rules and reports each breach with its line. Programmers know linters for code. For prose the field has three that I name: Vale, textlint and proselint.
@@ -39,9 +49,17 @@ Their question was: who wrote this? Mine is the next one. If a voice can be meas
 
 ## The catalogues of AI habits
 
-The newest family lists what AI models write too often. Wikipedia's editors keep a guide named "Signs of AI writing", which TechCrunch reported on 20 November 2025. The studies of excess vocabulary, which chapter 1 cited, give such lists with their counts. And Antislop goes to the source: a sampler, the part of the runtime that picks each next word of an AI model, which steps back when a banned phrase appears, and a profiler that finds the patterns a model overuses against a human baseline (Paech and co-authors, "Antislop: A Comprehensive Framework for Identifying and Eliminating Repetitive Patterns in Language Models", ICLR 2026).
+The newest family lists what AI models write too often.
 
-Two more works join a linter to a model. LintMe detects with deterministic checks and repairs with an AI model ("Linting Style and Substance in READMEs", CHI 2026), and PostHog's handbook describes the same division of work.
+| The work | What it gives |
+|---|---|
+| "Signs of AI writing" | A guide that Wikipedia's editors keep, reported by TechCrunch on 20 November 2025 |
+| The studies of excess vocabulary, cited in chapter 1 | Such lists, with their counts |
+| Antislop (Paech and co-authors, "Antislop: A Comprehensive Framework for Identifying and Eliminating Repetitive Patterns in Language Models", ICLR 2026) | A sampler, the part of the runtime that picks each next word of an AI model, which steps back when a banned phrase appears, and a profiler that finds the patterns a model overuses against a human baseline |
+| LintMe ("Linting Style and Substance in READMEs", CHI 2026) | Detection with deterministic checks, and repair with an AI model |
+| The handbook of PostHog | The same division of work |
+
+Antislop goes to the source, and the last two works join a linter to a model.
 
 These catalogues are true of the average. Are they true of me?
 
@@ -55,7 +73,15 @@ A chapter of mine has such moves too: an opening that says what it will do, a cl
 
 ## Three checkers of my own
 
-My house is part of the field. Before Prosa it had written three checkers, each for one kind of text: `style_lint.py` for the books, `check_public.py voice` for the public pages, and `zayn site shell` for the Zayn site. They carried my rules, in three programs, in two programming languages.
+My house is part of the field. Before Prosa it had written three checkers, each for one kind of text.
+
+| The checker | The text it reads |
+|---|---|
+| `style_lint.py` | The books |
+| `check_public.py voice` | The public pages |
+| `zayn site shell` | The Zayn site |
+
+They carried my rules, in three programs, in two programming languages.
 
 So the first thing I asked of the court was modest: give the same numbers as the lint I already trust. Here is the run on the third book.
 

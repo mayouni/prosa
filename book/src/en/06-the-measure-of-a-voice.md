@@ -121,6 +121,27 @@ The rules of those two books are on record, and most of them forbid: no intensif
 
 A court that only forbids produces that result, so this one also asks: for the short verdict after the long sentence, and for the colon. It can even tell an earned exclamation from a cold one, because the measure `COLD_EXCLAMATIONS` counts those that follow no run and name no result.
 
+Here is a page of two exclamations, under a profile of one line, `COLD_EXCLAMATIONS AT_MOST 0`.
+
+```markdown
+# The release of November
+
+The court ran on forty pages and printed one finding!
+
+The court is a fine thing!
+```
+
+```text
+> prosa check cold.proz
+cold.md:1  warning  COLD_EXCLAMATION  COLD_EXCLAMATIONS
+    The measure COLD_EXCLAMATIONS is 1; the profile earned_only asks at most 0.
+    Rule earned_only · AWF-03: an exclamation is placed, only after a run or a reveal
+
+0 error(s), 1 warning(s) across 2 file(s) at level 4
+```
+
+One exclamation is counted, and it is the second. The first names a result: the court printed one finding.
+
 This is my view, and I mark it as one: a voice is what a writer does, far more than what he avoids. A measure can hold both.
 
 [AUTHOR: confirm or rewrite the three sentences above. The stake of this chapter is yours, and the diagnosis of the cold books is one only you can sign.]

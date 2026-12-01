@@ -2,26 +2,27 @@
 reading: pull
 text: book/src/en/00-preface.md
 map: ayouni_chapter
-reader: Claude Fable 5.2, an AI model
-date: 2026-11-30
+reader: Claude, an AI model, as a fresh reader
+date: 2026-12-01
 ---
 
-tension central: Why was this book written, and what does it offer against a correction that comes back?
-tension holes: What are the places where only the author can speak?
-tension trial: What does an AI agent still get wrong when the rules stand in its prompt?
+tension central: How can an author make a correction to an AI agent once, so that it does not come back?
+tension corrections: What were the two corrections the author had to make again?
+tension why_back: Why does a correction come back after the author has made it?
+tension trial: What does an AI agent still get wrong when the author's rules stand in its prompt?
 
 ## Unit 1
 
-from: This preface is the page I write
-to: the places where only I can speak.
-marks: none
-pull: 2
-opens: central, holes
+from: This preface says why the book exists:
+to: so that I make a correction once.
+marks: stake
+pull: 3
+opens: central, corrections
 raises:
 pays:
 leaves:
-because: The first two sentences describe the state of the draft to its author, and a new reader meets no person, no day and no page before the first heading.
-action: show
+because: One sentence states the purpose of the preface, and a reader who has corrected an AI model twice for the same fault recognizes the promise to make a correction once.
+action: keep
 
 ## Unit 2
 
@@ -30,11 +31,11 @@ from: I write books and sites with AI
 to: again. This book is about the remedy.
 marks: particular
 pull: 4
-opens:
+opens: why_back
 raises: central
-pays:
+pays: corrections
 leaves:
-because: Two remarks are quoted with their dates and their typing errors, each one made before, and the last line names a remedy without giving it.
+because: Two dated remarks, the second kept with its typing, make the fatigue of a repeated correction real, and the line that a remark drifted back because it lived only in a promise makes the reader want the remedy.
 action: keep
 
 ## Unit 3
@@ -42,25 +43,25 @@ action: keep
 <!-- What the book is -->
 from: Prosa is a language in which a
 to: under the court, then a second house.
-marks: stake, bridge
+marks: stake
 pull: 3
 opens:
-raises:
-pays: central
+raises: central
+pays:
 leaves:
-because: The first paragraph gives the remedy in three sentences and says what it changes for the author, then the list of the ten chapters reads as a table of contents.
-action: keep
+because: The remedy is named in one paragraph that ends on the court raising the correction in the author's place, and the next paragraph lists the chapters, which the reader passes over.
+action: tighten
 
 ## Unit 4
 
 <!-- How it was written -->
 from: This book was drafted under its own
-to: have met three on this page already.
-marks: particular
-pull: 3
+to: and on the reason they came back.
+marks: particular, bridge
+pull: 4
 opens: trial
 raises:
-pays: holes
-leaves: trial
-because: The book judged by its own court and the table of what an AI agent still gets wrong made me curious, the note on the command name came too early for me, and the page ends with no hand-over to chapter 1.
-action: tighten
+pays:
+leaves: central, why_back, trial
+because: A book drafted under its own court, with the holes of the author left in view, turns the claim on itself, but the table of what an AI agent still gets wrong is pointed at and not quoted, so the reader leaves without the one figure he wanted.
+action: show

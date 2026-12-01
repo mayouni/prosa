@@ -165,9 +165,14 @@ court found every anchor. Unit 6, the section "Where it stands", pulls at 2 with
 section in `LOW_ALLOWED_IN`, and the reading stands with 0 findings.
 
 **The whole book read under the map.** Two fresh readers, AI models, read the ten other pages on 30 November. The 11 records
-hold 76 units, and the court found every anchor. 17 units are low, and 8 of those are the section "Where it stands". The
+held 76 units, and the court found every anchor. 17 units were low, and 8 of those were the section "Where it stands". The
 court computed 15 findings from the readers' marks: `UNIT_WITHOUT_MARK` seven times, `LEDGER_EMPTY` four times, and once
-each `LOW_RUN`, `COLD_OPENING`, `WEAK_CLOSE` and `UNIT_MOVES_NOTHING`. The map of the book is in `book/readings/README.md`.
+each `LOW_RUN`, `COLD_OPENING`, `WEAK_CLOSE` and `UNIT_MOVES_NOTHING`.
+
+**The book read again after its repair.** On 1 December the nine low units were repaired, chapter 9 was written, and the
+revised pages were read again. The 12 records hold 83 units: 11 are low, and 9 of those are the section "Where it stands".
+The court computes 5 findings: `LEDGER_EMPTY` three times and `UNIT_WITHOUT_MARK` twice. The map of the book is in
+`book/readings/README.md`.
 
 **The suite of level 5.** The folder `conformance/readings` holds 26 fixtures, and 26 pass. A record with a rewritten
 quotation is refused as `ANCHOR_NOT_FOUND`, and a record with two units exchanged as `UNIT_OUT_OF_ORDER`. A text in
@@ -207,7 +212,7 @@ The author accepted the five points on 30 November 2026.
    no person and quotes no line of that work. The credit line is the author's to write, with the editor's consent. On the same day the author ruled that no page names
    anyone until he says so.
 
-The reference court carries the whole of it since court 0.2.0. The Zig binary and the WebAssembly build carry the kind,
+The reference court carries the whole of it since court 0.2.0, and court 0.2.1 holds the two repairs of 1 December. The Zig binary and the WebAssembly build carry the kind,
 the field and the measure, at levels 1 to 4. Level 5 stays with the JavaScript court, beside the command `readings`.
 
 ## The commands behind the figures

@@ -1,8 +1,8 @@
-<p class="sub">A command of Prosa is one verb of the <code>prosa</code> program: check, measure, brief, drift, readings, conformance, pack and version. The commands let a user, a person or an AI agent, judge a text, take a profile from approved pages and hand a writing contract to an AI agent.</p>
+<p class="sub">A command of Prosa is one verb of the <code>prosa</code> program: check, measure, brief, drift, readings, units, agree, conformance, pack and version. The commands let a user, a person or an AI agent, judge a text, take a profile from approved pages and hand a writing contract to an AI agent.</p>
 <!--main-->
 <section>
   <div class="narrow">
-    <h2>The syntax of the eight verbs</h2>
+    <h2>The syntax of the ten verbs</h2>
     <p>The program prints its own syntax when it runs with no argument. The reference court runs under Node as <code>node tools/prosa/cli.js</code>, and this page writes it <code>prosa</code>.</p>
     <!--run: --->
   </div>
@@ -46,6 +46,8 @@
   <div class="narrow">
     <h2>prosa readings lists the judgments of level 5</h2>
     <p>The verb <code>readings</code> lists each declared reading of each piece as recorded or due, with its question and the path of its record. Under a <code>MAP</code> it judges each record, prints its curve and its findings, and exits with 1 when a record is refused. The verb <code>units</code> prints a record to fill, one unit per section of a text. The verb <code>agree</code> compares two records of one text, unit by unit.</p>
+    <!--run: readings book/examples/ch09/first.proz-->
+    <!--run: agree book/examples/ch09/readings/lesson.pull.md book/examples/ch09/second/lesson.pull.md-->
   </div>
 </section>
 

@@ -1,0 +1,78 @@
+<p class="sub">The problem Prosa answers is a correction made again and again: an author tells an AI agent how his house writes, and the next draft drifts to the average. The remedy of Prosa is a law the author writes once: a court refuses every defect by name, for a person and for an AI agent alike.</p>
+<div class="actions">
+  <a href="agents.html">See how an AI agent writes under the court</a>
+  <a href="approach.html">Read the five commitments</a>
+</div>
+<!--main-->
+<section>
+  <div class="narrow">
+    <h2>A correction that comes back</h2>
+    <p>The author of Prosa writes books and sites with AI agents, and his house keeps every correction with its date. Four of them came back after they were made.</p>
+    <ul>
+      <li><strong>A page lists what the project lacks.</strong> The remark of 13 October 2026 had to be made again on 8 November: "I raised this before but you seem to persist on it".</li>
+      <li><strong>A page tells a story where a statement was asked.</strong> The remark of 5 November 2026 asks for "a dead simple clear descriptive full sentence".</li>
+      <li><strong>A dash stands where the house writes a colon.</strong> The author's own book of 2020 holds 15 colons and 0.5 dashes in a thousand words, and the drafts of 2026 took the dash as their mark.</li>
+      <li><strong>One thing gets several words.</strong> Fresh readers of a pilot chapter counted "six words for a finding and three for the drawn interface".</li>
+    </ul>
+    <p>The record of the house gives the cause in one sentence, written on 5 November 2026: "It drifted back each time because it lived only in a promise."</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2>Why an instruction in a prompt drifts back</h2>
+    <p>An AI model writes toward the average of what it read, and an instruction in a prompt is one signal against that average. Four studies measure the pull.</p>
+    <ul>
+      <li><strong>The pull is statistical.</strong> Instruction-tuned AI models use present participial clauses two to five times more often than people do (<a href="https://arxiv.org/abs/2410.16107">Reinhart et al., PNAS 2025</a>).</li>
+      <li><strong>The pull reaches published science.</strong> At least 13.5 % of the biomedical abstracts of 2024 carry the excess vocabulary of AI models (<a href="https://arxiv.org/abs/2406.07016">Kobak et al., Science Advances 2025</a>).</li>
+      <li><strong>The pull flattens voices.</strong> AI suggestions move Indian writers toward Western styles (<a href="https://arxiv.org/abs/2409.11360">Agarwal, Naaman and Vashistha, CHI 2025</a>).</li>
+      <li><strong>A prohibition can backfire.</strong> On one open AI model, naming a forbidden word can raise its chance of appearing (<a href="https://arxiv.org/abs/2601.08070">Rana, 2026 preprint</a>).</li>
+    </ul>
+    <p>An AI agent also starts every session from that average. The correction stays with the author: he repeats it on every draft.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>What the drift costs, counted by the court</h2>
+    <p>The court of Prosa counts what the drift leaves on a page, and three of its counts are on record.</p>
+    <ul>
+      <li><strong>A draft with the rules in its prompt.</strong> The Prosa book was drafted by an AI agent with the rules of the house in its prompt, and the first verdicts of the court on its first nine pages held two true findings: a median sentence of 10 words, where the voice of the house asks 16 within 5.</li>
+      <li><strong>The marks of a voice.</strong> The two books drafted with AI agents in 2026 hold, in a thousand words, 36.5 colons, 0.6 exclamations and 0.9 questions, where the author's book of 2020 holds 15.1, 2.3 and 3.3. A rule obeyed too well leaves the voice as surely as a rule forgotten.</li>
+      <li><strong>The stretch of prose.</strong> The author's book of 2020 reaches a run, a table or a figure after 60 words of prose at the median, and the first draft of the Prosa book after 104.</li>
+    </ul>
+    <p>Each count comes from a command anyone can run, and the commands stand in <a href="https://github.com/mayouni/prosa/blob/main/ROADMAP.md">the roadmap of the repository</a>.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2>Why a lawful page still loses its reader</h2>
+    <p>A page can keep every rule of its house and still let its reader stop in the middle. A court of words judges whether a page is lawful, and the pull of a page from one part to the next belongs to a reader.</p>
+    <p>Prosa gives that reading a shape. A reader cuts the page into units and marks what pulls in each one, and the court finds each quotation of the record in the page, then computes the laws of the map on it. The <a href="kinds.html">kind <code>MAP</code></a> declares that shape.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2>The answer: a law written once, and a court</h2>
+    <p>Softanza rethinks a tool from the problem it serves. For written text the answer is a language in which a house declares its style, and a court that holds every page to it.</p>
+    <ul>
+      <li><strong>A correction becomes a rule.</strong> The remark of the author is the evidence of the rule, with its date.</li>
+      <li><strong>The court sits outside the AI model.</strong> It refuses a defect before the page reaches a reader, and it judges a person and an AI agent by the same law.</li>
+      <li><strong>A finding names its ruling.</strong> The code, the line, the written form and the remark it comes from stand in every finding.</li>
+      <li><strong>Undecidable is silence.</strong> The court raises a finding only where the answer is the same on every machine, and it hands the rest to a reader.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2>Where to go from here</h2>
+    <ul>
+      <li><a href="agents.html">AI agents under the court</a> shows the contract, the refusal at the moment of writing and the reading that the court checks.</li>
+      <li><a href="approach.html">The five commitments</a> state the principles that decide what the language declares.</li>
+      <li><a href="try.html">The live court</a> judges a declaration and a text in this browser.</li>
+    </ul>
+  </div>
+</section>

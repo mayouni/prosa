@@ -15,15 +15,7 @@ A reading is a judgment that stays with a reader, a person or an AI model, and t
 
 ## The five levels
 
-The court judges in five levels, in order, and each level needs the one before it.
-
-1. **Syntax.** The `.proz` file parses, and each field has its shape.
-2. **Declaration.** The style and the piece are lawful by themselves: every rule has its evidence, every pattern passes its own examples.
-3. **Text.** Words, terms, patterns and positions.
-4. **Measure.** The profile, over a whole piece.
-5. **Reading.** A declared question, listed as recorded or due.
-
-An error at one level stops the next, so a text is judged only against a lawful declaration. You met levels 1 to 4 in the last five chapters. They share one property, and the specification states it as the condition of every finding: the answer is the same on every machine. No AI model sits in them.
+The court judges in five levels, in order: the syntax of the file, the declaration, the text and the measure, which the last five chapters showed, then the reading. An error at one level stops the next. Levels 1 to 4 share one property, and the specification states it as the condition of every finding: the answer is the same on every machine. No AI model sits in them.
 
 Level 5 is of another nature, and it is the subject here.
 
@@ -160,4 +152,4 @@ Read the code of the new finding, then answer in one sentence: why did I want an
 
 And there is the false positive on line 11, which I left standing. You have two repairs, an `ALLOW` or a narrower pattern. Choose one, and defend it against the other.
 
-A court, its excuses and its readings: the law is whole. The next chapter puts its first subject under it, the AI agent that drafts my pages.
+A court, its excuses and its readings: the law is whole, and one question stays open. A reading is a file of free text, and the court only lists it. The next chapter gives a reading a shape that the court can check.

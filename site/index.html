@@ -22,10 +22,10 @@
     <div class="menu">
       <a class="brand" aria-current="page" href="index.html">Prosa</a>
       <div class="entries">
-      <a href="approach.html">Approach</a>
+      <a href="why.html">Why</a>
+      <a href="agents.html">AI &amp; agents</a>
       <a href="kinds.html">Language</a>
-      <a href="try.html">Live court</a>
-      <a href="commands.html">Use</a>
+      <a href="try.html">Use</a>
       <a href="book.html">Book</a>
       </div>
       <div class="end">
@@ -60,10 +60,11 @@
   <ul>
     <li><a href="#the-three-layers-of-a-governed-text">The three layers of a governed text</a></li>
     <li><a href="#why-a-style-written-in-a-prompt-drifts-back">Why a style written in a prompt drifts back</a></li>
+    <li><a href="#built-for-ai-agents-that-write">Built for AI agents that write</a></li>
     <li><a href="#a-declaration-a-text-and-the-verdict-of-the-court">A declaration, a text and the verdict of the court</a></li>
     <li><a href="#the-docket-five-verdicts-of-the-conformance-suite">The docket: five verdicts of the conformance suite</a></li>
     <li><a href="#the-figures-of-the-reference-court">The figures of the reference court</a></li>
-    <li><a href="#four-entry-points-into-the-site">Four entry points into the site</a></li>
+    <li><a href="#five-entry-points-into-the-site">Five entry points into the site</a></li>
   </ul>
 </nav>
 <main id="main">
@@ -90,7 +91,21 @@
       <li>The pull flattens voices: essays written with an instruction-tuned AI model are closer to each other than essays written alone (<a href="https://arxiv.org/abs/2309.05196">Padmakumar and He, ICLR 2024 ↗</a>), and AI suggestions move Indian writers toward Western styles (<a href="https://arxiv.org/abs/2409.11360">Agarwal, Naaman and Vashistha, CHI 2025 ↗</a>).</li>
       <li>A prohibition in a prompt is unreliable: on one open AI model, naming a forbidden word can raise its chance of appearing (<a href="https://arxiv.org/abs/2601.08070">Rana, 2026 preprint ↗</a>), and negated prompts are a documented weakness of AI models (<a href="https://arxiv.org/abs/2209.12711">Jang et al., 2022 ↗</a>).</li>
     </ul>
-    <p>Prosa moves the law out of the prompt and into a court that sits outside the AI model: a defect is refused before the text reaches a reader.</p>
+    <p>Prosa moves the law out of the prompt and into a court that sits outside the AI model: a defect is refused before the text reaches a reader. <a href="why.html">The problem, its cost and the answer</a> stand on their own page.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2 id="built-for-ai-agents-that-write">Built for AI agents that write</h2>
+    <p>An AI agent drafts fast and forgets the style of a house at the end of every session. The court keeps the style, and the agent writes under it.</p>
+    <ul>
+      <li><strong>A contract before the draft.</strong> <code>prosa brief</code> gives the agent what a piece must be, short enough for a prompt.</li>
+      <li><strong>A refusal at the moment of writing.</strong> A Claude Code hook runs the court on every write and hands each finding back to the agent.</li>
+      <li><strong>A reading checked before it is believed.</strong> A reading by an AI model quotes the page, and the court refuses a quotation the page lacks.</li>
+      <li><strong>A law the agent cannot amend.</strong> The agent proposes a rule or an excuse, and the author rules on it.</li>
+    </ul>
+    <p><a href="agents.html">AI agents under the court</a> shows each step with a real run.</p>
   </div>
 </section>
 
@@ -135,7 +150,7 @@
 <section class="alt">
   <div class="narrow">
     <h2 id="the-figures-of-the-reference-court">The figures of the reference court</h2>
-    <p>The reference court is version 0.2.0 of language 0.2. It is one JavaScript file that runs under Node and in a browser.</p>
+    <p>The reference court is version 0.2.1 of language 0.2. It is one JavaScript file that runs under Node and in a browser.</p>
     <ul>
       <li>The conformance suite holds 84 fixtures, each a refused case or its lawful twin, and the court passes 84 of 84.</li>
       <li>The contract of diagnostics lists 51 codes the court raises by itself, each with its level and its invariant.</li>
@@ -146,12 +161,13 @@
 
 <section>
   <div class="narrow">
-    <h2 id="four-entry-points-into-the-site">Four entry points into the site</h2>
+    <h2 id="five-entry-points-into-the-site">Five entry points into the site</h2>
     <ul>
+      <li><a href="why.html">The problem</a> gives the correction that comes back, its cost and the answer of Prosa.</li>
       <li><a href="approach.html">The five commitments</a> state the principles that decide what the language declares.</li>
       <li><a href="levels.html">The five levels</a> show a real refusal at each stage of the judgment.</li>
-      <li><a href="commands.html">The eight commands</a> give the syntax of the program and the output of a run.</li>
-      <li><a href="loops.html">The two loops</a> describe how an author and an AI agent work with the court.</li>
+      <li><a href="commands.html">The ten commands</a> give the syntax of the program and the output of a run.</li>
+      <li><a href="agents.html">AI agents under the court</a> describes how an AI agent writes under the law of a house.</li>
     </ul>
   </div>
 </section>

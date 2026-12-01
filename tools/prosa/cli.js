@@ -164,7 +164,7 @@ function runAgree(a) { // two records of one text, unit by unit
   });
   const n = A.units.length, mean = n ? Math.round(100 * sum / n) / 100 : 0;
   if (a.json) process.stdout.write(JSON.stringify({ units: n, same_start: same, equal, within_one: near, mean_difference: mean, contested: far }, null, 1) + '\n');
-  else process.stdout.write(n + ' units in each record; ' + same + ' start on the same words.\nPull: equal in ' + equal + ', one point apart or less in ' + near + ', mean difference ' + mean.toFixed(2) + ' point.\n' + (far.length ? 'Contested units, two points apart or more: ' + far.map(x => x.unit + ' (' + x.a + ', ' + x.b + ')').join(', ') + '.\n' : ''));
+  else process.stdout.write(n + ' units in each record; ' + same + ' start on the same words.\nPull: equal in ' + equal + ', one point apart or less in ' + near + ', mean difference ' + mean.toFixed(2) + ' point.\n' + (far.length ? 'Contested units, two points apart or more: ' + far.map(x => 'unit ' + x.unit + ' (pulls ' + x.a + ' and ' + x.b + ')').join(', ') + '.\n' : ''));
   process.exit(0);
 }
 

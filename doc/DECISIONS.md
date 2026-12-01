@@ -32,7 +32,26 @@ framework of the house, section 3, which asks an agent to write down each such c
 
 | Id | The decision | The alternatives | The reason |
 |---|---|---|---|
-| PRD-12 | The two repairs of the court made on this day stand in court 0.2.0, and the court takes the number 0.2.1 with the next build of the Zig binary | Raise the number in the two courts at once | The Zig binary prints the number of the court, and a build asks 8 GB of free memory on the author's machine, which held 1.8 GB. The two repairs are of level 5, which the Zig binary leaves to the JavaScript court: 232 of 232 cases stay identical |
+| PRD-12 | The two repairs of the court made on this day stand in court 0.2.0, and the court takes the number 0.2.1 with the next build of the Zig binary | Raise the number in the two courts at once | The Zig binary prints the number of the court, and a build asks 8 GB of free memory on the author's machine, which held 1.8 GB. The two repairs are of level 5, which the Zig binary leaves to the JavaScript court: 232 of 232 cases stay identical. The build ran later the same day, and both courts print 0.2.1 |
+| PRD-13 | The nine low units the fresh readers marked are repaired as each reader proposed, and each repair holds a run, a table or a line of the record | Leave each one to the author's ruling | The author asked to close every open point. A proposal of a reader is a remark on the page, and the book's loop turns a remark into a repair. The list is below |
+| PRD-14 | The book gains a chapter on the map, placed ninth, after the reading of chapter 8. The chapters on the AI agent and on houses become 10 and 11, with their examples, their records and their excuses | A chapter 11 after the coda; a section added to chapter 8 | The map is a kind of declaration, and chapters 3 to 9 teach the kinds one at a time. A chapter after the coda would close the book twice |
+| PRD-15 | The new chapter holds a marker for the author on where the idea of the map came from, and names no one | Name the source; say nothing of a source | The author ruled on 2026-11-30 that no page names anyone until he says so. The marker keeps the question in front of him and out of the reader's page |
+| PRD-16 | The site takes the menu of the other sites of the family: Why, AI & agents, Language, Use, Book. The live court joins Use, and the page of the loops joins AI & agents | Add the two entries to the five of the menu | The author's rulings of 2026-11-09 and 2026-11-14 put Why first and AI & agents second on the sites of the family, and the menu holds five entries at most |
+| PRD-17 | The page of the problem counts what the drift costs from the record of the court: the two true findings of the first verdicts, the marks of the two books of 2026, the prose runs of two books | A page of studies only | The ruling of 2026-11-09 asks a Why page that states the problem from the corpus, with the counts |
+
+## The repair of the nine low units
+
+| Chapter | The unit | The reader's action | The repair |
+|---|---|---|---|
+| Preface | The opening | `show` | The first sentence says why the book exists, and a line hands over to chapter 1 |
+| 2 | The controlled languages | `show` | The `TERM` of the house shows one thing, one word, in a house's own lexicon |
+| 2 | The moves of a genre; where the field leads; what I kept | `merge` | One section and one table: each family, what Prosa kept, where the family leads. The opening table that the reader found repeated by each section is removed |
+| 3 | The court, term by term | `move` | The table of the six words follows the first run, and the command is named before it |
+| 4 | A budget for small words | `show` | A run of the budget on a note of three sentences; the opening announces the budget; the two counted words are named |
+| 8 | The five levels | `tighten` | One paragraph in the place of the list |
+| 11 | What every house owes a reader | `show` | A run of the fourth right on one draft bound by two houses, and the answer to the reader's question: a house may decline a right, in its own file |
+
+The readers named three slips besides, and each is repaired. In chapter 3 the opening counted one file where the runs use three, and `first-repaired.proz` is now introduced. In chapter 6 the example's profile carried another name than the house's, and it now carries `ring_voice`, with its run made again. In chapter 2 a rule of Vale is shown, in the shape its section describes.
 
 ## The repair of the eight chapters
 

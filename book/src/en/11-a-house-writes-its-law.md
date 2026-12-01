@@ -1,6 +1,6 @@
 ---
 id: a-house-writes-its-law
-number: 10
+number: 11
 title: A house writes its law
 subject: house
 status: draft
@@ -8,14 +8,14 @@ lang: en
 stage:
   built: "STYLE with HOLDS, ADOPTS and DECLINES; the reader's rights as a constitution; AYOUNI Press as the first house"
   designed: "a house outside Softanza that governs a text with its own .proz file; the adoptable set of the habits of AI models"
-evidence: ["prosa/book/examples/ch10, run on 2026-11-26", "prosa/constitution/reader_rights.proz", "prosa/styles/ayouni/ayouni.proz", "prosa/doc/PROPOSAL.md, sections 2, 4.1, 6 and 7", "ayouni/writing-framework/FRAMEWORK.md, section 3"]
+evidence: ["prosa/book/examples/ch11, run on 2026-11-26", "prosa/constitution/reader_rights.proz", "prosa/styles/ayouni/ayouni.proz", "prosa/doc/PROPOSAL.md, sections 2, 4.1, 6 and 7", "ayouni/writing-framework/FRAMEWORK.md, section 3"]
 ---
 
 A house is whoever answers for a body of writing: a press, a documentation team, a brand, an author alone with his books. In this chapter I say how a rule enters the law of my house, and who may excuse a line. Then a second house takes my law, keeps most of it and declines two rules, and the court gives one sentence two opposite verdicts. I end on what every house owes its reader, and on a file for you to write.
 
 ## How a rule enters my house
 
-Chapter 9 left you a question: who signs, when the one who is judged can write to the law? In my house the answer is older than Prosa, and it is in my writing framework: an agent proposes, and I rule.
+Chapter 10 left you a question: who signs, when the one who is judged can write to the law? In my house the answer is older than Prosa, and it is in my writing framework: an agent proposes, and I rule.
 
 The loop of a rule has four steps.
 
@@ -119,26 +119,49 @@ One layer stands under every house. Prosa ships with a small constitution, the r
 
 There are four rights, and each one is on my record: in the rules of the Zayn site, or in my writing framework.
 
-1. **The subject.** The title names the subject, and the first sentence says what it is.
-2. **Once.** A statement is made once per screen.
-3. **The hole.** A particular that only the author knows is marked, and the author closes it before review.
-4. **The source.** A placeholder left where a fact belongs is refused wherever it stands.
+| The right | What it asks of a text |
+|---|---|
+| The subject | The title names the subject, and the first sentence says what it is |
+| Once | A statement is made once per screen |
+| The hole | A particular that only the author knows is marked, and the author closes it before review |
+| The source | A placeholder left where a fact belongs is refused wherever it stands |
 
-The first three are fields of one form of the constitution, and you can read them as they are declared:
+Chapter 7 met the first three as the fields of the form `governed_text`. The fourth is a pattern of the constitution, `typed_hole_filler`, and here it is at work. One draft is bound by two houses: the first adopts the rights whole, and the second declines that one pattern by name.
+
+```markdown
+# The study of the court
+
+The study covered TBD pages of the book, and the court read each one.
+```
 
 ```proz
-DEFINE FORM governed_text (
-  TITLE_HOLDS subject,
-  FIRST_SENTENCE_HOLDS subject,
-  SAY_ONCE FIRST 150,
-  HOLES_CLOSED_AT [review, published],
-  EVIDENCE "zayn/doc/design/WRITING.md rules 1 and 2 (the author, 2026-11-05 and 2026-11-14); AYOUNI Writing Framework C4"
+DEFINE STYLE second_house (
+  ADOPTS [reader_rights],
+  DECLINES [typed_hole_filler]
 )
 ```
 
-The fourth is a pattern of the same file, `typed_hole_filler`.
+```text
+> prosa check rights.proz
+draft.md:3  error  PLACEHOLDER_LEFT  typed_hole_filler
+    A placeholder stands where a fact belongs. Mark it [AUTHOR: what is needed] or state the fact. Written form: The study covered [AUTHOR: number of participants] participants.
+    Rule typed_hole_filler · AYOUNI Writing Framework C4: a hole is marked, it is never filled by an agent with a plausible particular
+    Piece the_draft · style house
 
-These are the three layers of Prosa, and you have now met each one: the rights of the reader, the style of a house, and the piece that binds one text.
+1 error(s), 0 warning(s) across 3 file(s) at level 4
+```
+
+One refusal, and its last line names the piece and the style that raised it. The second house reads the same line and says nothing.
+
+So a house may decline a right of its reader. A right is a rule like any other, and the court brings no taste of its own to it. The choice stands in the file of the house, in one word, where every reader of its law can find it.
+
+These are the three layers of Prosa, and you have now met each one.
+
+| The layer | Who writes it | Where it stands |
+|---|---|---|
+| The rights of the reader | Prosa | `constitution/reader_rights.proz` |
+| The style of a house | The house | Its own `.proz` file: `styles/ayouni/ayouni.proz` for mine |
+| The piece | The writer of one text | A `.proz` file beside the text: `book.proz` for this book |
 
 ## Where it stands
 

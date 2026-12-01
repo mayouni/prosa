@@ -1,6 +1,6 @@
 ---
 reading: pull
-text: book/src/en/09-the-ai-agent-under-the-court.md
+text: book/src/en/10-the-ai-agent-under-the-court.md
 map: ayouni_chapter
 reader: Claude Fable 5.2, an AI model
 date: 2026-11-30

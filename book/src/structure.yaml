@@ -26,8 +26,9 @@ chapters:
   - [6,  06-the-measure-of-a-voice.md,               The measure of a voice,               measure]
   - [7,  07-the-form-of-a-text.md,                   The form of a text,                   form]
   - [8,  08-the-reading-beside-the-court.md,         The reading beside the court,         reading]
-  - [9,  09-the-ai-agent-under-the-court.md,         The AI agent under the court,         agent]
-  - [10, 10-a-house-writes-its-law.md,               A house writes its law,               house]
+  - [9,  09-the-map-of-a-reading.md,                 The map of a reading,                 map]
+  - [10, 10-the-ai-agent-under-the-court.md,         The AI agent under the court,         agent]
+  - [11, 11-a-house-writes-its-law.md,               A house writes its law,               house]
 
 # Titles changed from the outline the drafter was given, to keep the six-word rule or to hold the subject term:
 #   1  "A style that lives in a promise" (seven words)     -> "A style held by a promise"

@@ -1,10 +1,10 @@
 // voice.proz : the measure of a voice, in both directions.
 
 DEFINE STYLE house (
-  HOLDS [ring_noise, ring_presence]
+  HOLDS [ring_voice, ring_presence]
 )
 
-DEFINE PROFILE ring_noise (
+DEFINE PROFILE ring_voice (
   SENTENCES_OVER 40 AT_MOST 6 PER_HUNDRED,
   EXCLAMATIONS AT_MOST 4 PER_THOUSAND,
   DASHES AT_MOST 4 PER_THOUSAND,

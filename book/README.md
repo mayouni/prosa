@@ -3,7 +3,7 @@
 **Subtitle (proposed):** Writing governance for people and AI agents, using the Prosa language.
 **Author:** Mansour Ayouni · **Imprint:** AYOUNI Press · sibling of *Interfaces Under Law* (the Zayn book).
 
-This folder holds the first full draft of a short book about Prosa: a preface and ten chapters. It was drafted for the
+This folder holds the first full draft of a short book about Prosa: a preface and eleven chapters. It was drafted for the
 author, in his voice, under the AYOUNI Writing Framework v0.6, by an AI agent on 2026-11-26.
 
 **Everything here is a proposal for the author's ruling:** the title, the subtitle, the outline, every chapter title, the
@@ -30,9 +30,9 @@ the texts the court judges. `[AUTHOR: …]` marks a particular only the author k
 ## How the terminals were produced
 
 Every `text` block is pasted from a run of the reference court 0.1.0 on 2026-11-26. Where a page shows `prosa`, the command
-was `node tools/prosa/cli.js`. The blocks of chapters 3, 4, 5, 7, 8, 9 and 10 were run from inside `examples/chNN/`
+was `node tools/prosa/cli.js`. The blocks of chapters 3, 4, 5, 7, 8, 9, 10 and 11 were run from inside `examples/chNN/`
 (for example `cd book/examples/ch03 && node ../../../tools/prosa/cli.js check first.proz`); the blocks of chapter 6 from
-`D:\GitHub`; the parity run of chapter 2 and the version and conformance runs of chapter 3 from the repository root. In chapter 9
+`D:\GitHub`; the parity run of chapter 2 and the version and conformance runs of chapter 3 from the repository root. In chapter 10
 the JSON block is one entry of four, cut from the run of `check house.proz --json`.
 
 The two `markdown` blocks of chapter 1 are cut from files of the record: `ayouni/books/zayn-book/CLAUDE.md` and
@@ -40,6 +40,11 @@ The two `markdown` blocks of chapter 1 are cut from files of the record: `ayouni
 `constitution/reader_rights.proz`. These blocks and the tables of the chapters were added on 2026-11-30, in the round that
 `research/trial/README.md` records. The run of `cold.proz` in chapter 6 was made on 2026-12-01, from inside `examples/ch06/`,
 on the reference court of language 0.2.
+
+On 2026-12-01 the chapters on the AI agent and on houses became chapters 10 and 11, with their folders of examples, and
+chapter 9 was written. The blocks of chapter 9, the run of `budget.proz` in chapter 4 and the run of `rights.proz` in
+chapter 11 were made that day on court 0.2.1; the block of chapter 6 was run again after its profile took the name
+`ring_voice`. The trial of `research/trial/` names the files as they stood on 2026-11-26.
 
 ## The court governs the book
 

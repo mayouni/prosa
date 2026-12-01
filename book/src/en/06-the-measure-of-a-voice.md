@@ -70,10 +70,10 @@ A bound is the limit a profile sets on one measure. `AT_MOST` refuses noise: too
 // voice.proz : the measure of a voice, in both directions.
 
 DEFINE STYLE house (
-  HOLDS [ring_noise, ring_presence]
+  HOLDS [ring_voice, ring_presence]
 )
 
-DEFINE PROFILE ring_noise (
+DEFINE PROFILE ring_voice (
   SENTENCES_OVER 40 AT_MOST 6 PER_HUNDRED,
   EXCLAMATIONS AT_MOST 4 PER_THOUSAND,
   DASHES AT_MOST 4 PER_THOUSAND,
@@ -95,12 +95,12 @@ We run it on the five files of the draft.
 ```text
 > prosa check ayouni/books/refinement-book/manuscript/01-what-broke --proz prosa/book/examples/ch06/voice.proz --style house
 ayouni/books/refinement-book/manuscript/01-what-broke/01-q3-letter.md:1  error  OFF_PROFILE  DASHES
-    The measure DASHES is 18.8; the profile ring_noise asks at most 4 per thousand words.
-    Rule ring_noise · AWF-04, the colon is the book's mark and the dash is rare; measured on the Ring book, chapters 1 to 9
+    The measure DASHES is 18.8; the profile ring_voice asks at most 4 per thousand words.
+    Rule ring_voice · AWF-04, the colon is the book's mark and the dash is rare; measured on the Ring book, chapters 1 to 9
 
 ayouni/books/refinement-book/manuscript/01-what-broke/03-symmetry-broke.md:1  error  OFF_PROFILE  DASHES
-    The measure DASHES is 8.9; the profile ring_noise asks at most 4 per thousand words.
-    Rule ring_noise · AWF-04, the colon is the book's mark and the dash is rare; measured on the Ring book, chapters 1 to 9
+    The measure DASHES is 8.9; the profile ring_voice asks at most 4 per thousand words.
+    Rule ring_voice · AWF-04, the colon is the book's mark and the dash is rare; measured on the Ring book, chapters 1 to 9
 
 ayouni/books/refinement-book/manuscript/01-what-broke/03-symmetry-broke.md:1  warning  VOICE_ABSENT  COLONS
     The measure COLONS is 0; the profile ring_presence asks at least 5 per thousand words.
@@ -148,7 +148,7 @@ This is my view, and I mark it as one: a voice is what a writer does, far more t
 
 ## Where it stands
 
-Built: `prosa measure` and `PROFILE`, with eleven measures and bounds in both directions. My house style holds two profiles: `ring_voice` refuses, with errors, and `ring_presence` asks, with warnings, on texts of 600 words and more.
+Built: `prosa measure` and `PROFILE`, with twelve measures and bounds in both directions. My house style holds the two profiles of this chapter: `ring_voice` refuses, with errors, and `ring_presence` asks, with warnings, on texts of 600 words and more, a threshold the house sets with `MIN_WORDS`.
 
 Designed: the room of each bound of `ring_presence`. The numbers are mine; how far a chapter may stand from them is proposed in the file, and I rule on it.
 

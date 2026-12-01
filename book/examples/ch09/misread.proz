@@ -1,0 +1,32 @@
+// misread.proz : the law of the example, with its records in another folder, where one record quotes the page wrongly.
+
+DEFINE FORM lesson (
+  TITLE_WORDS AT_MOST 8,
+  EVIDENCE "An example written for chapter 9"
+)
+
+DEFINE STYLE house (
+  HOLDS []
+)
+
+DEFINE MAP lesson_map (
+  MARKS [question, run, defect, bridge],
+  SCALE AT_MOST 5,
+  ACTIONS [keep, tighten, show, move, cut],
+  LOW AT_MOST 2,
+  LEDGER kept,
+  EVIDENCE "FRAMEWORK.md C1: run it, then read it"
+)
+
+DEFINE READING pull (
+  ON lesson,
+  ASKS "Unit by unit: what makes the reader go on?",
+  MAP lesson_map,
+  RECORDS "misread"
+)
+
+DEFINE PIECE the_lesson (
+  FILE "lesson.md",
+  FOLLOWS house,
+  FORM lesson
+)

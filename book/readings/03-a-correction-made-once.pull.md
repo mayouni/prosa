@@ -2,26 +2,27 @@
 reading: pull
 text: book/src/en/03-a-correction-made-once.md
 map: ayouni_chapter
-reader: Claude Fable 5.2, an AI model
-date: 2026-11-30
+reader: Claude, an AI model, as a fresh reader
+date: 2026-12-01
 ---
 
-tension central: How does one correction become a rule that a program enforces, so that its author makes it once?
-tension refusal: Why does the program refuse the rule that is written the quick way?
-tension verdict: What does the program say of the page that earned the remark?
-tension slip: Can a list of two phrases hold the whole correction?
+tension central: How does a correction, made once, become a rule that a program raises in the author's place?
+tension refused: Why will the court refuse the rule written the quick way?
+tension parts: What does a remark hold that a rule must carry?
+tension repair: Will the page that earned the remark pass once it is repaired?
+tension slips: How would a rule catch a lack written in words it does not list?
 
 ## Unit 1
 
 from: A correction is a remark an author
-to: file, three runs. You can type along.
-marks: defect, run
+to: files, three runs. You can type along.
+marks: run, defect
 pull: 4
-opens: central, refusal, verdict
+opens: central, refused, repair
 raises:
 pays:
 leaves:
-because: The plan promises a rule written badly, a refusal by the program and three runs I can type, and that promise of a wrong version is what pulled me.
+because: The promise to write the rule badly first and let the program refuse it, then three runs the reader can type along, turns a plan into something to watch.
 action: keep
 
 ## Unit 2
@@ -30,54 +31,54 @@ action: keep
 from: On 8 November 2026 I was looking
 to: rest of the book uses that name.
 marks: particular, question
-pull: 4
-opens:
+pull: 3
+opens: parts
 raises: central
-pays:
+pays: parts
 leaves:
-because: The remark comes back as a scene with its date and its screen, and the question of what a remark holds is answered by four parts that I then wanted to see declared.
-action: keep
+because: The scene that earned the remark is quoted and the question of what a remark holds is answered by a clear list of four, but the remark itself is sent back to chapter 1, so the particular is missing at the moment the list needs it.
+action: show
 
 ## Unit 3
-
-<!-- The court, term by term -->
-from: I use one metaphor in this book,
-to: from the root of the Prosa repository.
-marks: none
-pull: 2
-opens:
-raises:
-pays:
-leaves:
-because: A table of six words and a note on the command stand between the remark and the rule I was waiting for, and I had seen none of the six words at work yet.
-action: move
-
-## Unit 4
 
 <!-- A rule refused -->
 from: Let us write the rule the quick
 to: So the court asks before it serves.
 marks: run, defect, stake
-pull: 5
+pull: 4
 opens:
 raises: central
-pays: refusal
+pays: refused
 leaves:
-because: The court refuses the rule itself before it reads any prose, and the reading of its message says why a rule with no evidence does not last six months.
+because: The court refuses the rule before it reads a line of prose, which the reader did not expect, and the reading of its message, that a rule with no evidence is a taste nobody can trace six months later, gives the refusal its reason.
 action: keep
+
+## Unit 4
+
+<!-- The court, term by term -->
+from: The run used three words of a
+to: rulings, and only a person makes one.
+marks: none
+pull: 2
+opens:
+raises: central
+pays:
+leaves:
+because: A glossary of six words stands between the refused rule and the complete one, and only its last line, that a person makes the ruling, touches the question of the chapter.
+action: move
 
 ## Unit 5
 
 <!-- The rule, with its four parts -->
 from: Here is the same rule, complete, in
 to: words: the court only carried the message.
-marks: run, defect, particular
-pull: 5
-opens: slip
-raises: central
-pays: verdict
+marks: run, particular
+pull: 4
+opens: slips
+raises: central, repair
+pays:
 leaves:
-because: The page as it stood is refused twice and each finding prints the author's own remark with its date, while the same two phrases in the complete rule left me asking what else they miss.
+because: The complete rule runs on the scene as it stood, and the third line of each finding prints the author's own remark with its date, so the reader sees the correction carried by the court and already wonders how two phrases will catch every lack.
 action: keep
 
 ## Unit 6
@@ -89,23 +90,23 @@ marks: run, stake
 pull: 3
 opens:
 raises:
-pays: central
+pays: central, repair
 leaves:
-because: The silence and the exit code close the case and pay the title, but the third run names a file the page never asked me to create, after an opening that promised one file.
-action: show
+because: The repaired line passes in silence, the exit code makes that silence usable by a build, and the claim that the court now raises the remark for a person and an AI agent alike pays the chapter, though the repair itself held no surprise.
+action: keep
 
 ## Unit 7
 
 <!-- Where it stands -->
 from: Built: the reference court, written in JavaScript,
-to: written in Zig, for Windows and Linux.
-marks: run
+to: prints the same verdict byte for byte.
+marks: none
 pull: 2
 opens:
 raises:
 pays:
 leaves:
-because: The section states the stage in two lines and two commands, as the form asks, and the refused fixture with its lawful twin is the one idea I kept from it.
+because: The stage is stated with a run and one useful line on the twin fixtures, the version now agrees with the language 0.2 of chapter 2, and the claim that the Zig executable prints the same verdict byte for byte comes without a run, so the reader passes on toward the exercise.
 action: keep
 
 ## Unit 8
@@ -113,11 +114,11 @@ action: keep
 <!-- In your hands -->
 from: My rule has a defect, and I
 to: rule there is: one thing, one word.
-marks: defect, question, bridge
+marks: run, defect, question, bridge
 pull: 4
 opens:
-raises:
+raises: slips
 pays:
-leaves: slip
-because: The author breaks his own rule with one sentence and asks how I would catch it, each phrase I add shows that the list has no end, and chapter 4 stands between me and the instrument.
+leaves: slips
+because: The reader's own doubt about two phrases is confirmed by a run that answers with silence, the list of phrases is shown growing without end, and the instrument is promised for chapter 5, after a chapter on words.
 action: keep

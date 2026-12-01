@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commands: the eight verbs of the prosa program</title>
-<meta name="description" content="A command of Prosa is one verb of the prosa program: check, measure, brief, drift, readings, conformance, pack and version. The page gives the syntax of each and the output of a real run.">
+<title>Commands: the ten verbs of the prosa program</title>
+<meta name="description" content="A command of Prosa is one verb of the prosa program: check, measure, brief, drift, readings, units, agree, conformance, pack and version. The page gives the syntax of each and the output of a real run.">
 <meta name="prosa:subject" content="command">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,10 +22,10 @@
     <div class="menu">
       <a class="brand" href="index.html">Prosa</a>
       <div class="entries">
-      <a href="approach.html">Approach</a>
+      <a href="why.html">Why</a>
+      <a href="agents.html">AI &amp; agents</a>
       <a href="kinds.html">Language</a>
-      <a href="try.html">Live court</a>
-      <a class="here" aria-current="true" href="commands.html">Use</a>
+      <a class="here" aria-current="true" href="try.html">Use</a>
       <a href="book.html">Book</a>
       </div>
       <div class="end">
@@ -41,18 +41,18 @@
 </nav>
 <nav class="band" aria-label="Pages of the section">
   <div class="wrap">
+    <a href="try.html">Live court</a>
     <a aria-current="page" href="commands.html">Commands</a>
-    <a href="loops.html">Loops</a>
   </div>
 </nav>
 </div>
-<nav class="vh" aria-label="Breadcrumb"><a href="index.html">Prosa</a><span class="sep"> › </span><a href="commands.html">Use</a><span class="sep"> › </span><span class="here-crumb" aria-current="page">Commands</span></nav>
+<nav class="vh" aria-label="Breadcrumb"><a href="index.html">Prosa</a><span class="sep"> › </span><a href="try.html">Use</a><span class="sep"> › </span><span class="here-crumb" aria-current="page">Commands</span></nav>
 
 <header class="page">
   <div class="wrap">
     <div class="kicker">Use</div>
     <h1>The commands of Prosa</h1>
-    <p class="sub">A command of Prosa is one verb of the <code>prosa</code> program: check, measure, brief, drift, readings, conformance, pack and version. The commands let a user, a person or an AI agent, judge a text, take a profile from approved pages and hand a writing contract to an AI agent.</p>
+    <p class="sub">A command of Prosa is one verb of the <code>prosa</code> program: check, measure, brief, drift, readings, units, agree, conformance, pack and version. The commands let a user, a person or an AI agent, judge a text, take a profile from approved pages and hand a writing contract to an AI agent.</p>
   </div>
 </header>
 
@@ -60,7 +60,7 @@
 <nav class="outline" aria-label="On this page">
   <p class="head">On this page</p>
   <ul>
-    <li><a href="#the-syntax-of-the-eight-verbs">The syntax of the eight verbs</a></li>
+    <li><a href="#the-syntax-of-the-ten-verbs">The syntax of the ten verbs</a></li>
     <li><a href="#prosa-check-judges-a-declaration-and-its-texts">prosa check judges a declaration and its texts</a></li>
     <li><a href="#prosa-measure-takes-a-profile-from-approved-pages">prosa measure takes a profile from approved pages</a></li>
     <li><a href="#prosa-brief-writes-the-contract-of-an-ai-agent">prosa brief writes the contract of an AI agent</a></li>
@@ -74,9 +74,9 @@
 <main id="main">
 <section>
   <div class="narrow">
-    <h2 id="the-syntax-of-the-eight-verbs">The syntax of the eight verbs</h2>
+    <h2 id="the-syntax-of-the-ten-verbs">The syntax of the ten verbs</h2>
     <p>The program prints its own syntax when it runs with no argument. The reference court runs under Node as <code>node tools/prosa/cli.js</code>, and this page writes it <code>prosa</code>.</p>
-    <pre class="term"><span class="ln"><span class="dim">$ prosa</span></span><span class="ln">prosa 0.2.0 (language 0.2)</span><span class="ln"></span><span class="ln" style="--ind:2">  prosa check &lt;path&gt;... [--level N] [--style S --form F --subject T --lang L] [--proz F]... [--json] [--quiet]</span><span class="ln" style="--ind:2">  prosa measure &lt;path&gt;... [--as NAME] [--json]</span><span class="ln" style="--ind:2">  prosa brief &lt;file.proz&gt; [--piece P | --style S [--form F] [--lang L]]</span><span class="ln" style="--ind:2">  prosa drift &lt;drafts&gt;... --against &lt;corpus&gt; [--lang L] [--json]</span><span class="ln" style="--ind:2">  prosa readings &lt;path&gt;... [--json]</span><span class="ln" style="--ind:2">  prosa units &lt;text&gt;                        a record to fill, one unit per section</span><span class="ln" style="--ind:2">  prosa agree &lt;record&gt; &lt;record&gt; [--json]    two readings of one text, unit by unit</span><span class="ln" style="--ind:2">  prosa conformance [dir] [--level N]</span><span class="ln" style="--ind:2">  prosa pack &lt;file.proz&gt; [-o out.json]      prosa pack --check</span><span class="ln" style="--ind:2">  prosa version</span><span class="ln"></span><span class="ln">Exit codes: 0 no error (warnings allowed), 1 an error, 2 a usage or read error.</span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa</span></span><span class="ln">prosa 0.2.1 (language 0.2)</span><span class="ln"></span><span class="ln" style="--ind:2">  prosa check &lt;path&gt;... [--level N] [--style S --form F --subject T --lang L] [--proz F]... [--json] [--quiet]</span><span class="ln" style="--ind:2">  prosa measure &lt;path&gt;... [--as NAME] [--json]</span><span class="ln" style="--ind:2">  prosa brief &lt;file.proz&gt; [--piece P | --style S [--form F] [--lang L]]</span><span class="ln" style="--ind:2">  prosa drift &lt;drafts&gt;... --against &lt;corpus&gt; [--lang L] [--json]</span><span class="ln" style="--ind:2">  prosa readings &lt;path&gt;... [--json]</span><span class="ln" style="--ind:2">  prosa units &lt;text&gt;                        a record to fill, one unit per section</span><span class="ln" style="--ind:2">  prosa agree &lt;record&gt; &lt;record&gt; [--json]    two readings of one text, unit by unit</span><span class="ln" style="--ind:2">  prosa conformance [dir] [--level N]</span><span class="ln" style="--ind:2">  prosa pack &lt;file.proz&gt; [-o out.json]      prosa pack --check</span><span class="ln" style="--ind:2">  prosa version</span><span class="ln"></span><span class="ln">Exit codes: 0 no error (warnings allowed), 1 an error, 2 a usage or read error.</span></pre>
   </div>
 </section>
 
@@ -118,6 +118,8 @@
   <div class="narrow">
     <h2 id="prosa-readings-lists-the-judgments-of-level-5">prosa readings lists the judgments of level 5</h2>
     <p>The verb <code>readings</code> lists each declared reading of each piece as recorded or due, with its question and the path of its record. Under a <code>MAP</code> it judges each record, prints its curve and its findings, and exits with 1 when a record is refused. The verb <code>units</code> prints a record to fill, one unit per section of a text. The verb <code>agree</code> compares two records of one text, unit by unit.</p>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa readings book/examples/ch09/first.proz</span></span><span class="ln">recorded  pull  book/examples/ch09/lesson.md</span><span class="ln" style="--ind:4"><span class="dim">    asks: Unit by unit: what makes the reader go on?</span></span><span class="ln" style="--ind:4"><span class="dim">    record: book/examples/ch09/readings/lesson.pull.md</span></span><span class="ln" style="--ind:4"><span class="dim">    map: lesson_map, 3 units, 53 of 53 words covered, curve 4 2 2</span></span><span class="ln" style="--ind:4"><span class="dim">    book/examples/ch09/lesson.md:7  warning  LEDGER_EMPTY  unit 2</span></span><span class="ln" style="--ind:8"><span class="dim">        At the end of the unit 2 no tension is open: the reader can stop there.</span></span><span class="ln" style="--ind:4"><span class="dim">    book/examples/ch09/lesson.md:7  warning  UNIT_WITHOUT_MARK  unit 2</span></span><span class="ln" style="--ind:8"><span class="dim">        Nothing pulls the reader through the unit 2: its mark is none.</span></span><span class="ln" style="--ind:4"><span class="dim">    book/examples/ch09/lesson.md:11  warning  UNIT_MOVES_NOTHING  unit 3</span></span><span class="ln" style="--ind:8"><span class="dim">        The unit 3 opens, raises, pays and leaves nothing.</span></span><span class="ln">1 recorded, 0 due</span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa agree book/examples/ch09/readings/lesson.pull.md book/examples/ch09/second/lesson.pull.md</span></span><span class="ln">3 units in each record; 3 start on the same words.</span><span class="ln">Pull: equal in 1, one point apart or less in 2, mean difference 1.00 point.</span><span class="ln">Contested units, two points apart or more: unit 2 (pulls 2 and 4).</span></pre>
   </div>
 </section>
 
@@ -133,7 +135,7 @@
   <div class="narrow">
     <h2 id="prosa-pack-and-prosa-version-state-what-a-court-runs">prosa pack and prosa version state what a court runs</h2>
     <p>The verb <code>pack</code> compiles a <code>.proz</code> file and every file it uses into one JSON pack: the declarations as data, with the SHA-256 sum of each source. The form <code>prosa pack --check</code> compares the versions of the court with the manifest of the protocol. The verb <code>version</code> prints the three versions a verdict depends on.</p>
-    <pre class="term"><span class="ln"><span class="dim">$ prosa version</span></span><span class="ln">prosa 0.2.0 (language 0.2, contract 0.2)</span></pre>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa version</span></span><span class="ln">prosa 0.2.1 (language 0.2, contract 0.2)</span></pre>
   </div>
 </section>
 

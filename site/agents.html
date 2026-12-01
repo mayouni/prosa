@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and agents: writing under the court</title>
+<meta name="description" content="An AI agent writes under Prosa against a law that a court holds outside the AI model: the contract before the draft, the refusal at the moment of writing, the finding as data, and a reading checked before it is believed.">
+<meta name="prosa:subject" content="agent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="prosa.css">
+<script>try{var t=localStorage.getItem('prosa-theme');if(t==='day'||t==='night')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="bars">
+<nav class="site" aria-label="Main menu">
+  <div class="wrap">
+    <div class="menu">
+      <a class="brand" href="index.html">Prosa</a>
+      <div class="entries">
+      <a href="why.html">Why</a>
+      <a class="here" aria-current="true" href="agents.html">AI &amp; agents</a>
+      <a href="kinds.html">Language</a>
+      <a href="try.html">Use</a>
+      <a href="book.html">Book</a>
+      </div>
+      <div class="end">
+        <select id="theme" aria-label="Colour theme">
+          <option value="system">System</option>
+          <option value="day">Day</option>
+          <option value="night">Night</option>
+        </select>
+        <a href="https://github.com/mayouni/prosa">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<nav class="band" aria-label="Pages of the section">
+  <div class="wrap">
+    <a aria-current="page" href="agents.html">AI agents</a>
+    <a href="loops.html">Loops</a>
+  </div>
+</nav>
+</div>
+<nav class="vh" aria-label="Breadcrumb"><a href="index.html">Prosa</a><span class="sep"> › </span><a href="agents.html">AI &amp; agents</a><span class="sep"> › </span><span class="here-crumb" aria-current="page">AI agents</span></nav>
+
+<header class="page">
+  <div class="wrap">
+    <div class="kicker">AI &amp; agents</div>
+    <h1>AI agents under the court</h1>
+    <p class="sub">An AI agent is a program that drafts with an AI model and acts on files, and under Prosa it writes against a law that a court holds outside the AI model. The agent receives the contract before it drafts, meets each refusal at the moment it writes, and repairs by code, while the rulings stay with a person.</p>
+<div class="actions">
+  <a href="loops.html">Follow the two loops step by step</a>
+  <a href="why.html">Read the problem behind Prosa</a>
+</div>
+  </div>
+</header>
+
+<div class="layout with-outline">
+<nav class="outline" aria-label="On this page">
+  <p class="head">On this page</p>
+  <ul>
+    <li><a href="#an-ai-agent-writes-under-a-law-it-cannot-amend">An AI agent writes under a law it cannot amend</a></li>
+    <li><a href="#a-finding-an-ai-agent-reads-as-data">A finding an AI agent reads as data</a></li>
+    <li><a href="#the-refusal-at-the-moment-of-writing">The refusal at the moment of writing</a></li>
+    <li><a href="#three-tools-over-mcp">Three tools over MCP</a></li>
+    <li><a href="#a-reading-by-an-ai-model-checked-before-it-is-believed">A reading by an AI model, checked before it is believed</a></li>
+    <li><a href="#what-stays-with-a-person">What stays with a person</a></li>
+  </ul>
+</nav>
+<main id="main">
+<section>
+  <div class="narrow">
+    <h2 id="an-ai-agent-writes-under-a-law-it-cannot-amend">An AI agent writes under a law it cannot amend</h2>
+    <p>An AI agent forgets the style of a house at the end of every session, and a court keeps it. Four things hold the agent to the law of the house.</p>
+    <ul>
+      <li><strong>The contract comes before the draft.</strong> <code>prosa brief</code> prints what a piece must be, short enough to stand in a prompt.</li>
+      <li><strong>The refusal comes at the moment of writing.</strong> A hook runs the court on every write and hands the findings back to the agent.</li>
+      <li><strong>A finding is data.</strong> Each finding names its code, its line, its rule and the written form, and the agent repairs by code.</li>
+      <li><strong>The law belongs to a person.</strong> An agent proposes a rule or an excuse, and the author rules on it.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2 id="a-finding-an-ai-agent-reads-as-data">A finding an AI agent reads as data</h2>
+    <p>With <code>--json</code> the court prints its findings in the diagnostic envelope of the Softanza family. An AI agent reads the code, the line and the cited rule, and repairs the line.</p>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa check conformance/fixtures/term-synonym.proz --json</span></span><span class="ln">{</span><span class="ln" style="--ind:1"> "diagnostics": [</span><span class="ln" style="--ind:2">  {</span><span class="ln" style="--ind:3">   "code": "TERM_SYNONYM",</span><span class="ln" style="--ind:3">   "severity": "error",</span><span class="ln" style="--ind:3">   "message": "\"developer\" stands for the person who writes programs: the house word is \"programmer\".",</span><span class="ln" style="--ind:3">   "span": {</span><span class="ln" style="--ind:4">    "file": "conformance/fixtures/term-synonym.md",</span><span class="ln" style="--ind:4">    "line": 3</span><span class="ln" style="--ind:3">   },</span><span class="ln" style="--ind:3">   "cites": [</span><span class="ln" style="--ind:4">    "rule:programmer",</span><span class="ln" style="--ind:4">    "evidence:The author, 2026-11-26: a ruling written for this fixture"</span><span class="ln" style="--ind:3">   ],</span><span class="ln" style="--ind:3">   "language": "prosa",</span><span class="ln" style="--ind:3">   "level": 3,</span><span class="ln" style="--ind:3">   "subject": "programmer"</span><span class="ln" style="--ind:2">  }</span><span class="ln" style="--ind:1"> ]</span><span class="ln">}</span></pre>
+    <p>The same text gives the same findings on every machine: no AI model sits inside the court of words, positions and measures.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2 id="the-refusal-at-the-moment-of-writing">The refusal at the moment of writing</h2>
+    <p>The Claude Code hook of Prosa, <code>tools/prosa/hook.js</code>, runs the court each time an AI agent writes a file that a piece names. On an error it exits with 2, and Claude Code hands the findings back to the agent as the answer to its own write. The hook is registered once, in <code>.claude/settings.json</code>:</p>
+    <pre class="shot"><span class="ln">{</span><span class="ln" style="--ind:2">  "hooks": {</span><span class="ln" style="--ind:4">    "PostToolUse": [</span><span class="ln" style="--ind:6">      { "matcher": "Write|Edit",</span><span class="ln" style="--ind:8">        "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/prosa/hook.js\"" } ] }</span><span class="ln" style="--ind:4">    ]</span><span class="ln" style="--ind:2">  }</span><span class="ln">}</span></pre>
+    <p>A file that no piece names is left alone. A file that a piece names is judged on every write, by the law of its house.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2 id="three-tools-over-mcp">Three tools over MCP</h2>
+    <p>The MCP surface of Prosa, <code>tools/prosa/mcp.js</code>, serves the court to an AI tool over stdio.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it returns</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-label="Tool"><code>prosa_check</code></th><td data-label="What it returns">The findings on a declaration, a text or a folder</td></tr>
+        <tr><th scope="row" data-label="Tool"><code>prosa_brief</code></th><td data-label="What it returns">The writing contract of a piece or a style</td></tr>
+        <tr><th scope="row" data-label="Tool"><code>prosa_measure</code></th><td data-label="What it returns">The profile of a text or a corpus, as a <code>PROFILE</code> declaration</td></tr>
+      </tbody>
+    </table></div>
+    <p>An AI model that writes Prosa itself can work under a decoder grammar: <a href="https://github.com/mayouni/prosa/blob/main/haro/prosa.gbnf"><code>haro/prosa.gbnf</code> ↗</a>, written by the Haro forge from the declaration of the language.</p>
+  </div>
+</section>
+
+<section>
+  <div class="narrow">
+    <h2 id="a-reading-by-an-ai-model-checked-before-it-is-believed">A reading by an AI model, checked before it is believed</h2>
+    <p>A <code>MAP</code> gives a reading its shape: the reader cuts a page into units and quotes the first and the last words of each one. An AI model writes such a record in seconds, and the court finds each quotation in the page before it computes a law. Here one word of a quotation differs from the page.</p>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa readings book/examples/ch09/misread.proz</span></span><span class="ln">refused   pull  book/examples/ch09/lesson.md</span><span class="ln" style="--ind:4"><span class="dim">    asks: Unit by unit: what makes the reader go on?</span></span><span class="ln" style="--ind:4"><span class="dim">    record: book/examples/ch09/misread/lesson.pull.md</span></span><span class="ln" style="--ind:4"><span class="dim">    map: lesson_map, 3 units, 31 of 53 words covered, curve 4 2 2</span></span><span class="ln" style="--ind:4"><span class="dim">    book/examples/ch09/misread/lesson.pull.md:19  error  ANCHOR_NOT_FOUND  unit 2</span></span><span class="ln" style="--ind:8"><span class="dim">        The text does not hold the words the unit 2 starts on: "Line 5 names what the project lacks,".</span></span><span class="ln">0 recorded, 0 due, 1 refused</span></pre>
+    <p>Two readers of one page are compared unit by unit, and the units they contest are listed for a person to settle.</p>
+    <pre class="term"><span class="ln"><span class="dim">$ prosa agree book/examples/ch09/readings/lesson.pull.md book/examples/ch09/second/lesson.pull.md</span></span><span class="ln">3 units in each record; 3 start on the same words.</span><span class="ln">Pull: equal in 1, one point apart or less in 2, mean difference 1.00 point.</span><span class="ln">Contested units, two points apart or more: unit 2 (pulls 2 and 4).</span></pre>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="narrow">
+    <h2 id="what-stays-with-a-person">What stays with a person</h2>
+    <ul>
+      <li><strong>The ruling.</strong> A rule enters the law on a dated ruling of the author, and an agent never edits a rule to silence the court.</li>
+      <li><strong>The excuse.</strong> An <code>ALLOW</code> or a <code>ZONE</code> carries its reason, and the author signs it.</li>
+      <li><strong>The true particular.</strong> A name, a date or a memory that only the author knows stays marked as <code>[AUTHOR: …]</code> until he gives it.</li>
+      <li><strong>The stage of a page.</strong> Only the author moves a page to review or to published.</li>
+    </ul>
+    <p>The <a href="loops.html">two loops</a> show the order of these steps, and the <a href="commands.html">commands</a> give each verb with a real run.</p>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="fine">Prosa, a <a href="https://mayouni.github.io/stzsite/index.html">Softanza ↗</a> language. © 2026 Mansour Ayouni, MIT licence. This site is judged by its own declaration, <a href="site.proz">site.proz</a>.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

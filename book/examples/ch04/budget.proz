@@ -1,0 +1,20 @@
+// budget.proz : a list of small words with a budget, judged over the whole text.
+
+DEFINE STYLE house (
+  HOLDS [intensifiers]
+)
+
+DEFINE WORDLIST intensifiers (
+  REFUSES [very, really, simply, obviously, obvious, "dead simple", "as simple as that", "so easy", "pretty much",
+           basically, literally, extremely, incredibly],
+  AT_MOST 4 PER_THOUSAND,
+  LANGUAGE en,
+  CODE INTENSIFIER, SEVERITY warning,
+  SAYS "The sentence stands without it.",
+  EVIDENCE "FRAMEWORK.md section 4, intensifiers and reassurance; the Ring profile with room"
+)
+
+DEFINE PIECE note (
+  FILE "budget.md",
+  FOLLOWS house
+)

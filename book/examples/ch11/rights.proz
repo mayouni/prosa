@@ -1,0 +1,22 @@
+// rights.proz : a house adopts the reader's rights, and a second house declines one.
+
+USE "prosa:reader_rights"
+
+DEFINE STYLE house (
+  ADOPTS [reader_rights]
+)
+
+DEFINE STYLE second_house (
+  ADOPTS [reader_rights],
+  DECLINES [typed_hole_filler]
+)
+
+DEFINE PIECE the_draft (
+  FILE "draft.md",
+  FOLLOWS house
+)
+
+DEFINE PIECE the_second_draft (
+  FILE "draft.md",
+  FOLLOWS second_house
+)

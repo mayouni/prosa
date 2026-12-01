@@ -18,19 +18,26 @@ const die = m => { console.error('build: ' + m); process.exit(1); };
 // ---------------------------------------------------------------- the menu, declared once
 
 const SECTIONS = [
-  { id: 'approach', label: 'Approach', pages: ['approach', 'prior', 'softanza'] },
+  { id: 'why', label: 'Why', pages: ['why', 'approach', 'prior', 'softanza'] },
+  { id: 'agents', label: 'AI &amp; agents', pages: ['agents', 'loops'] },
   { id: 'language', label: 'Language', pages: ['kinds', 'levels', 'diagnostics', 'text'] },
-  { id: 'try', label: 'Live court', pages: ['try'] },
-  { id: 'use', label: 'Use', pages: ['commands', 'loops'] },
+  { id: 'use', label: 'Use', pages: ['try', 'commands'] },
   { id: 'book', label: 'Book', pages: ['book'] },
 ];
-// five entries a bar at most (the Zayn design system, component "bar"); the family page stands under Approach
+// five entries a bar at most (the Zayn design system, component "bar"). Why stands first and AI & agents second, as on the
+// other sites of the family (the author's rulings of 2026-11-09 and 2026-11-14); the family page stands under Why.
 const REPO = 'https://github.com/mayouni/prosa';
 // subject: the stem of the menu's word, which the court asks for in the h1 and in the first sentence.
 const PAGES = {
   index: { subject: 'prosa', kicker: 'A Softanza language for written text', h1: 'Prosa: a correction is made once.',
     title: 'Prosa: a declarative language that governs written text',
     description: 'Prosa is a declarative language that governs written text by compilation: a writing style is declared in .proz files, and a court refuses, by name, every sentence the declaration forbids.' },
+  why: { label: 'The problem', subject: 'problem', h1: 'The problem behind Prosa',
+    title: 'Why: the problem behind Prosa',
+    description: 'The problem Prosa answers is a correction made again and again: an author tells an AI agent how his house writes, and the next draft drifts to the average. The page gives the record, the studies, the counts and the answer.' },
+  agents: { label: 'AI agents', subject: 'agent', h1: 'AI agents under the court',
+    title: 'AI and agents: writing under the court',
+    description: 'An AI agent writes under Prosa against a law that a court holds outside the AI model: the contract before the draft, the refusal at the moment of writing, the finding as data, and a reading checked before it is believed.' },
   approach: { label: 'Commitments', subject: 'commitment', h1: 'The five commitments of Prosa',
     title: 'Commitments: the five principles of Prosa',
     description: 'The five commitments of Prosa decide what the language declares and what its court refuses: a correction is made once, a voice is a measure, a style is held to itself, a rule enters on evidence, and undecidable is silence.' },
@@ -49,13 +56,13 @@ const PAGES = {
   text: { label: 'Text model', subject: 'text model', h1: 'The text model of Prosa',
     title: 'Text model: how the court reads a text',
     description: 'The text model of Prosa is the set of definitions that turn a Markdown or HTML file into blocks, zones, sentences, words and measures, so that two implementations give the same findings.' },
-  try: { subject: 'court', h1: 'The live court of Prosa',
+  try: { label: 'Live court', subject: 'court', h1: 'The live court of Prosa',
     title: 'Live court: the reference court in the browser',
     description: 'The live court of Prosa is the reference court running in the page: it judges a .proz declaration and a Markdown text and prints its verdict on every change.',
     scripts: ['prosa.js', 'samples.js', 'try.js'] },
   commands: { label: 'Commands', subject: 'command', h1: 'The commands of Prosa',
-    title: 'Commands: the eight verbs of the prosa program',
-    description: 'A command of Prosa is one verb of the prosa program: check, measure, brief, drift, readings, conformance, pack and version. The page gives the syntax of each and the output of a real run.' },
+    title: 'Commands: the ten verbs of the prosa program',
+    description: 'A command of Prosa is one verb of the prosa program: check, measure, brief, drift, readings, units, agree, conformance, pack and version. The page gives the syntax of each and the output of a real run.' },
   loops: { label: 'Loops', subject: 'loop', h1: 'The two loops of Prosa',
     title: 'Loops: the author, the AI agent and the court',
     description: 'A loop of Prosa is the cycle in which a remark or a draft meets the court: the author turns a remark into a rule, and the AI agent turns a finding into a repair.' },

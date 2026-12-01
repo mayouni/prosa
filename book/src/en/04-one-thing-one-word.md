@@ -11,7 +11,7 @@ stage:
 evidence: ["prosa/book/examples/ch04, run on 2026-11-26", "prosa/styles/ayouni/ayouni.proz", "ayouni/books/zayn-book/CLAUDE.md, The vocabulary"]
 ---
 
-A house word is the one word a house writes for one thing, in every chapter and on every page. In this chapter I declare two of mine and a short list of words I refuse. We run them on a note of three lines, and I read what the court refused and what it let pass. Then I show a style that contradicts itself, and I leave you a word that fools my rule.
+A house word is the one word a house writes for one thing, in every chapter and on every page. In this chapter I declare two of mine, a short list of words I refuse, and a budget for small words. We run them on a note of three lines, and I read what the court refused and what it let pass. Then I show a style that contradicts itself, and I leave you a word that fools my rule.
 
 ## Why one word
 
@@ -130,7 +130,26 @@ DEFINE WORDLIST intensifiers (
 
 With `AT_MOST`, the court counts the words of the list over the whole text and raises one finding when their rate passes the budget, here four in a thousand words. `LANGUAGE en` keeps the rule to English texts: the French edition of a book has its own lists in the same file, with `programmeur` and `artisan du logiciel` as its house words.
 
-The budget comes from a record too. The copyedit of my book of 2020 cut such words, and the study of that book counts them: 58 times the first word of the list, 31 times the third.
+Here it is at work, on a note of three sentences that holds three of the words.
+
+```markdown
+# A note on the court
+
+The court is very strict, and it is really fair. Run it on the page: it simply prints each finding with its rule. A writer reads the finding and repairs the sentence.
+```
+
+```text
+> prosa check budget.proz
+budget.md:3  warning  INTENSIFIER  intensifiers
+    The list intensifiers stands 3 times, 93.8 per thousand words; the style allows 4. First: "very".
+    Rule intensifiers · FRAMEWORK.md section 4, intensifiers and reassurance; the Ring profile with room
+
+0 error(s), 1 warning(s) across 2 file(s) at level 4
+```
+
+One finding for three words, on the line of the first. A chapter of three thousand words could hold twelve of them and pass.
+
+The budget comes from a record too. The copyedit of my book of 2020 cut such words, and the study of that book counts them: 58 times "very", 31 times "simply".
 
 [AUTHOR: the copyedit of 2020, if you want it here as a memory: what you thought when the first corrected chapter came back.]
 

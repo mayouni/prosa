@@ -15,23 +15,25 @@ The field of prose governance is everything people built to hold a text to rules
 
 A word on my sources. I cite each work by its title and year, and the list is the one my proposal for Prosa was written from, in `doc/PROPOSAL.md`.
 
-The field has five families, and here is what each one gives.
-
-| The family | What it gives |
-|---|---|
-| The linters | Rules kept as files beside the text, and checked on every change |
-| The controlled languages | One word for one thing, at the scale of an industry |
-| The measures of style | A voice counted, as a distribution of small features |
-| The catalogues of AI habits | The lists of what AI models write too often, with their counts |
-| The moves of a genre | A genre read as a fixed sequence of moves |
-
 ## The linters
 
 A linter is a program that reads a text against rules and reports each breach with its line. Programmers know linters for code. For prose the field has three that I name: Vale, textlint and proselint.
 
 What they give is large. The rules are files, kept in the repository beside the text. The linter knows the markup, so it reads the sentence and skips the code sample. And it runs in CI, the checks that a repository runs on every change. The Thoughtworks Technology Radar lists Vale among its tools, and the handbook of PostHog has a page named "Vale and prose linting".
 
-A rule of Vale is a small YAML file with a regular expression in it: a formula of characters that matches text. A programmer reads it. A writer asks a programmer.
+A rule of Vale is a small YAML file with a regular expression in it: a formula of characters that matches text. Here is a rule of that shape, written for this page, which flags two intensifiers:
+
+```yaml
+extends: existence
+message: "Consider removing '%s'."
+level: warning
+ignorecase: true
+tokens:
+  - very
+  - really
+```
+
+A programmer reads it. A writer asks a programmer.
 
 ## The controlled languages
 
@@ -40,6 +42,19 @@ A controlled language is a natural language cut down on purpose: a fixed lexicon
 They prove one thing at the scale of an industry: one thing, one word works.
 
 The price is the language itself. The standard chooses the lexicon, for everyone.
+
+A house can keep the proof and choose its own words. Here is one entry of the lexicon of my house, declared in the language this book teaches:
+
+```proz
+DEFINE TERM programmer (
+  MEANS "the person who writes programs",
+  REFUSES [developer, developers],
+  MENTIONS skipped,
+  EVIDENCE "FRAMEWORK.md section 4: developer for programmer is a forbidden word"
+)
+```
+
+One thing, one word, and the word is mine. Chapter 4 runs it.
 
 ## The measures of style
 
@@ -64,12 +79,6 @@ Antislop goes to the source, and the last two works join a linter to a model.
 These catalogues are true of the average. Are they true of me?
 
 In the first chapter of my first AYOUNI book I wrote: "The bottleneck of our age is not writing. It is admission." A general list of AI habits would refuse that sentence, for its "not this, but that". It is mine, and I keep it. The same pattern is noise in one house and voice in another.
-
-## The moves of a genre
-
-One more family reads a text by its structure. Swales's move analysis holds that a genre is a fixed sequence of rhetorical moves. RAAMove is a corpus annotated after him.
-
-A chapter of mine has such moves too: an opening that says what it will do, a close that is a bridge. Chapter 7 declares them.
 
 ## Three checkers of my own
 
@@ -112,17 +121,22 @@ Every line agrees! The first twelve are the measures: words, sentences, the medi
 
 Two programs, written apart, one answer. That is what a definition buys when it is written down to the word.
 
-## Where the field leads
+## What I kept, and where the field leads
 
-The field leads on adoption. Vale stands on the Thoughtworks Technology Radar and in PostHog's handbook, and Simplified Technical English is an industry's standard. Prosa is at version 0.1, with one house.
+One more family reads a text by its structure: Swales's move analysis holds that a genre is a fixed sequence of rhetorical moves, and RAAMove is a corpus annotated after him. A chapter of mine has such moves too, an opening that says what it will do and a close that is a bridge.
 
-The field leads at the sampler. Antislop acts while the AI model writes, word by word. The court of Prosa reads the page after it is written.
+Here is each family once more, with the one thing Prosa took from it and the place where the family stands ahead.
 
-And the field leads on the science of style: the work of Mosteller and Wallace, of Burrows and of Biber stands behind a measure that I apply.
+| The family | What Prosa kept | Where the family leads |
+|---|---|---|
+| The linters | The rule as a file in the repository | Adoption: Vale stands on the Thoughtworks Technology Radar and in the handbook of PostHog |
+| The controlled languages | One thing, one word, with the lexicon chosen by the house | An industry's standard: Simplified Technical English |
+| The measures of style | The voice as a measure, turned into a contract | The science: the work of Mosteller and Wallace, of Burrows and of Biber |
+| The catalogues of AI habits | A set of habits that a house may adopt or decline | The sampler: Antislop acts while the AI model writes, word by word, and the court reads the page after it is written |
+| The moves of a genre | The form, which chapter 7 declares | The corpus: RAAMove |
+| My three checkers | Every rule they carried | They stay in service in their own repositories |
 
-## What I kept
-
-From the linters, the rule as a file in the repository. From the controlled languages, one thing, one word, with the lexicon chosen by the house. From stylometry, the voice as a measure, turned into a contract. From the catalogues, a set of AI habits that a house may adopt or decline. From the genre analysts, the form. From my three checkers, every rule they carried.
+Prosa stands at language 0.2, with one house.
 
 [AUTHOR: a tool of this field that you used yourself before Prosa, if there is one, and what you remember of it.]
 

@@ -8,7 +8,7 @@ pub var gpa: std.mem.Allocator = undefined;
 pub var crashed: bool = false;
 
 pub const U = []const u16;
-pub const version_court = "0.2.0";
+pub const version_court = "0.2.1";
 pub const version_language = "0.2";
 
 fn oom() noreturn {

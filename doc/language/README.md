@@ -64,7 +64,7 @@ Exit codes: 0 when no error stands (warnings are allowed), 1 on an error, 2 on a
 
 ## Versions
 
-The language is 0.2, the contract of diagnostics is 0.2, and the reference court is 0.2.0. The three are printed by
+The language is 0.2, the contract of diagnostics is 0.2, and the reference court is 0.2.1. The three are printed by
 `prosa version` and cross-checked by `prosa pack --check` against `protocol/MANIFEST.json`. A change that makes a lawful
 declaration unlawful, or a silent text refused, raises the language's minor version.
 

@@ -71,15 +71,8 @@ DEFINE ALLOW reading_the_hole (
   REASON "the line quotes the calque of 2020 to explain the rule, and uses hole as the framework's term"
 )
 
-DEFINE ALLOW house_the_hole (
-  FILE "src/en/10-a-house-writes-its-law.md",
-  LINE_HOLDS "A particular that only the author knows is marked, and the author closes it before review",
-  EXCUSES CALQUE,
-  REASON "hole is the name of the third right of the reader, and no misspelling of whole"
-)
-
 DEFINE ALLOW house_kind_of (
-  FILE "src/en/10-a-house-writes-its-law.md",
+  FILE "src/en/11-a-house-writes-its-law.md",
   LINE_HOLDS "what kind of pages that makes",
   EXCUSES HEDGE,
   REASON "kind is the noun here: the sentence asks which pages, and hedges nothing"

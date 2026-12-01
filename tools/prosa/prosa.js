@@ -6,7 +6,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const VERSION = { language: '0.2', court: '0.2.0' };
+  const VERSION = { language: '0.2', court: '0.2.1' };
 
   const KINDS = ['STYLE', 'TERM', 'WORDLIST', 'PATTERN', 'PROFILE', 'FORM', 'ZONE', 'PIECE', 'ALLOW', 'READING', 'MAP'];
   const RULE_KINDS = ['TERM', 'WORDLIST', 'PATTERN', 'PROFILE'];

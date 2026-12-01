@@ -2,25 +2,28 @@
 reading: pull
 text: book/src/en/06-the-measure-of-a-voice.md
 map: ayouni_chapter
-reader: Claude Fable 5.2, an AI model
-date: 2026-11-30
+reader: Claude, an AI model, as a fresh reader
+date: 2026-12-01
 ---
 
-tension central: What must a court ask of a page, beyond what it refuses, for the page to sound like its author?
-tension draft: How far does a draft written with an AI agent stand from the numbers of the book the author wrote alone?
-tension enough: Is a page that passes the measure a page in the author's voice?
+tension central: Can a count taken on a page hold a writer's voice, and show where a draft written with an AI agent leaves it?
+tension own_numbers: What are the numbers of the one book the author wrote alone?
+tension the_draft: How far from those numbers does the draft written with an AI agent stand?
+tension asking: What does the half of a profile that asks, instead of refusing, find on the draft?
+tension why_ask: Why does a court for prose need to ask for anything at all?
+tension enough: Is a profile enough to hold a voice?
 
 ## Unit 1
 
 from: A measure is a count taken on
 to: why a court for prose needs it.
-marks: particular
-pull: 3
-opens: central, draft
+marks: particular, stake
+pull: 4
+opens: central, own_numbers, the_draft, asking, why_ask
 raises:
 pays:
 leaves:
-because: The definition is dry, and the promise to measure the one book the author wrote alone against a draft written with an AI agent gives the reader a reason to go on.
+because: The promise to set the one book the author wrote alone against a draft written with an AI agent is a comparison a reader who drafts with models wants to see, and the profile that asks instead of refusing is a phrase that stays.
 action: keep
 
 ## Unit 2
@@ -28,13 +31,13 @@ action: keep
 <!-- The book I wrote alone -->
 from: Beginning Ring Programming came out in 2020,
 to: tool, and the author rules on it.
-marks: run, particular
+marks: particular, run
 pull: 4
-opens: enough
-raises: central, draft
-pays:
+opens:
+raises: central, the_draft
+pays: own_numbers
 leaves:
-because: The run turns a book into four lines of numbers the author never chose, and the reader wants the same run on a draft while doubting that four lines hold a voice.
+because: The run turns a whole book into four comment lines, and the sentence that he chose none of these numbers makes the reader want the same lines for the draft, though the last paragraph on the room of each bound cools the end.
 action: keep
 
 ## Unit 3
@@ -45,10 +48,10 @@ to: where my own rate would put three.
 marks: run, defect, particular
 pull: 5
 opens:
-raises: central
-pays: draft
+raises: central, asking
+pays: the_draft
 leaves:
-because: Two lines of numbers set side by side show the colon and the dash changing places, and the zero of exclamations shows a thing that is missing before the chapter has a word for it.
+because: The colons and the dashes change places between the two runs, which is the habit every reader of AI drafts already suspects, now given a size and a date, and the zero of exclamations shows a lack the reader had not thought to count.
 action: keep
 
 ## Unit 4
@@ -59,10 +62,10 @@ to: nothing, and its silence is no pass.
 marks: run, defect
 pull: 4
 opens:
-raises: central
-pays:
+raises: central, why_ask
+pays: asking
 leaves:
-because: The verdict holds a finding of a new kind, a warning for a mark that is absent, and the reader meets it without having been asked to predict anything.
+because: The warning VOICE_ABSENT names a page for what it lacks rather than for what it does wrong, which is the new idea of the chapter, though the bounds of the profile differ from the measured ones and the page never says why.
 action: keep
 
 ## Unit 5
@@ -70,19 +73,19 @@ action: keep
 <!-- Why the court asks -->
 from: The study of my writing, made in
 to: he avoids. A measure can hold both.
-marks: stake, particular
+marks: stake, particular, run
 pull: 4
 opens:
-raises: enough
-pays: central
+raises: central
+pays: why_ask
 leaves:
-because: The sentence on books that are correct and cold gives the chapter its stake, then the measure of cold exclamations is claimed with no run and the table says again what the declaration of unit 4 showed.
-action: show
+because: The study's sentence that the disciplined books are colder is the most human line of the chapter, and the small run on two exclamations shows the court telling an earned one from a cold one.
+action: keep
 
 ## Unit 6
 
 <!-- Where it stands -->
-from: Built: prosa measure and PROFILE, with eleven
+from: Built: prosa measure and PROFILE, with twelve
 to: the file, and I rule on it.
 marks: none
 pull: 2
@@ -90,7 +93,7 @@ opens:
 raises:
 pays:
 leaves:
-because: The section states the stage in two paragraphs, and the reader who remembers the 300 words of unit 4 stops on the 600 words given here.
+because: The section states what is built and what waits for a ruling, and the reader passes over it toward the exercise.
 action: keep
 
 ## Unit 7
@@ -98,11 +101,11 @@ action: keep
 <!-- In your hands -->
 from: Here is a defect of every profile,
 to: is about, and where its parts stand.
-marks: defect, bridge
+marks: defect, question, bridge
 pull: 4
-opens:
+opens: enough
 raises:
 pays:
-leaves: enough
-because: The exercise asks for a page that passes both profiles and says nothing, which names the doubt the reader has carried since unit 2, and the bridge then sends that doubt past the next chapter to chapter 8.
-action: keep
+leaves: central, enough
+because: The author hands the reader a way to defeat his own profiles, which is an honest and tempting exercise, but the close turns from the question of whether a profile is enough to a second hand-over to chapter 7 that cools it.
+action: tighten

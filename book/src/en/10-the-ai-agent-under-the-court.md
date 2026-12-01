@@ -1,6 +1,6 @@
 ---
 id: the-ai-agent-under-the-court
-number: 9
+number: 10
 title: The AI agent under the court
 subject: agent
 status: draft
@@ -8,7 +8,7 @@ lang: en
 stage:
   built: "prosa brief; prosa check --json in the C2 envelope; the hook that runs the court on every write to a governed file; the trial of this book's own draft"
   designed: "the count of the author's remarks on a governed chapter against an ungoverned one"
-evidence: ["prosa/book/examples/ch09, run on 2026-11-26", "prosa/tools/prosa/hook.js", "prosa/book/research/trial/first-verdicts.json", "prosa/doc/PROPOSAL.md, section 6 and Sources"]
+evidence: ["prosa/book/examples/ch10, run on 2026-11-26", "prosa/tools/prosa/hook.js", "prosa/book/research/trial/first-verdicts.json", "prosa/doc/PROPOSAL.md, section 6 and Sources"]
 ---
 
 An AI agent is a program that drafts with an AI model and acts on files: it reads them, writes them and runs commands. In this chapter I put one under the court. I show the contract it receives before it writes, the verdict it gets in a form it can parse, and the hook that makes it meet a refusal at the moment of writing. Then I open the record of this book's own draft, which an AI agent wrote under my rules.
@@ -145,7 +145,7 @@ Repair each finding by its code. A finding names the rule, the written form and 
 
 The hook exits with the code 2, and Claude Code, the agent tool I work with, hands that text back to the AI agent as the answer to its own write. The agent writes a dash, and in the same turn it is told, with my ruling under the finding. I am not in the room.
 
-That is the whole loop: the brief before, the verdict after every write, the repair by code, until the court is silent. The reading of chapter 8 comes last, on a text already clean of what a machine can decide.
+That is the whole loop: the brief before, the verdict after every write, the repair by code, until the court is silent. The reading of chapters 8 and 9 comes last, on a text already clean of what a machine can decide.
 
 ## The record of this book
 

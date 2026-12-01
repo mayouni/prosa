@@ -1,0 +1,9 @@
+// first.proz : the lesson, bound to the law of the example.
+
+USE "law.proz"
+
+DEFINE PIECE the_lesson (
+  FILE "lesson.md",
+  FOLLOWS house,
+  FORM lesson
+)

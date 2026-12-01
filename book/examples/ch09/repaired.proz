@@ -1,0 +1,9 @@
+// repaired.proz : the lesson with its run before its answer, bound to the same law.
+
+USE "law.proz"
+
+DEFINE PIECE the_repaired_lesson (
+  FILE "lesson-repaired.md",
+  FOLLOWS house,
+  FORM lesson
+)

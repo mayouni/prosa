@@ -6,14 +6,14 @@ subject: correction
 status: draft
 lang: en
 stage:
-  built: "the reference court at version 0.1.0, for language 0.1; 66 of 66 conformance fixtures pass"
+  built: "the reference court at version 0.2.1, for language 0.2; 84 of 84 conformance fixtures pass; the same court as one executable written in Zig"
   designed: "the court as one executable, written in Zig"
 evidence: ["prosa/book/examples/ch03, run on 2026-11-26", "zayn/doc/design/WRITING.md, section 4", "prosa/doc/language/DECLARATIONS.md"]
 ---
 
 A correction is a remark an author makes on a page so that the page changes: this word, never that one; say what it is, never what it lacks. In this chapter I turn one correction of mine into a rule that a program enforces. I write the rule badly first, and let the program refuse it. Then I write it well, run it on the page that earned the remark, and repair the page.
 
-One file, three runs. You can type along.
+Three small files, three runs. You can type along.
 
 ## From a remark to a rule
 
@@ -28,23 +28,6 @@ What does a remark like this hold? Four things, when I look at it closely.
 
 A rule of Prosa is those four things in one declaration: a code, a refused example, a written example and the evidence. I call them the four parts of a rule, and the rest of the book uses that name.
 
-## The court, term by term
-
-I use one metaphor in this book, and I map it here, once.
-
-| The word | What it names |
-|---|---|
-| The **law** | What a house declares in its `.proz` files |
-| The **court** | The program that reads a text against the law: its command is `prosa` |
-| A **finding** | One entry of the court's report |
-| A **refusal** | A finding that is an error |
-| The **verdict** | The whole report of one run |
-| A **ruling** | A decision of the author, with its date |
-
-The court applies rulings, and only a person makes one.
-
-In this draft the command `prosa` is typed `node tools/prosa/cli.js`, from the root of the Prosa repository.
-
 ## A rule refused
 
 Let us write the rule the quick way. A `PATTERN` is a rule that refuses a construction; `MATCHES` lists the constructions, and `CODE` gives the name.
@@ -56,7 +39,7 @@ DEFINE PATTERN lack_listed (
 )
 ```
 
-We save it as `remark.proz` and ask the court.
+We save it as `remark.proz` and ask the court. The command `prosa` runs the court; in the repository of Prosa it is typed `node tools/prosa/cli.js`, from its root.
 
 ```text
 > prosa check remark.proz
@@ -71,6 +54,21 @@ Refused! And the court read no line of prose: it refused the rule itself.
 Read the message again: "a rule enters on a dated ruling or a measure." It is the right demand. A rule with no evidence is a taste. Six months later nobody knows who wanted it, or why, and the first writer who dislikes it deletes it.
 
 So the court asks before it serves.
+
+## The court, term by term
+
+The run used three words of a metaphor, and I map it here, once: I use one metaphor in this book.
+
+| The word | What it names |
+|---|---|
+| The **law** | What a house declares in its `.proz` files |
+| The **court** | The program that reads a text against the law: its command is `prosa` |
+| A **finding** | One entry of the court's report |
+| A **refusal** | A finding that is an error |
+| The **verdict** | The whole report of one run |
+| A **ruling** | A decision of the author, with its date |
+
+The court applies rulings, and only a person makes one.
 
 ## The rule, with its four parts
 
@@ -128,7 +126,7 @@ That third line carries the argument of this book. The page was refused by me, o
 
 ## The page, repaired
 
-The written form tells the writer what to do: say what the thing is and does. We rewrite line 5.
+The written form tells the writer what to do: say what the thing is and does. We rewrite line 5 in a copy of the page, `tour-repaired.md`, and bind the copy with `first-repaired.proz`, the same rule with the new file name.
 
 ```markdown
 The verifier checks the declaration, and the audit measures the painted page.
@@ -147,18 +145,18 @@ The correction is now made once. I do not type that remark again. The court does
 
 ## Where it stands
 
-Built: the reference court, written in JavaScript, at version 0.1.0, for version 0.1 of the language.
+Built: the reference court, written in JavaScript, at version 0.2.1, for version 0.2 of the language.
 
 ```text
 > prosa version
-prosa 0.1.0 (language 0.1, contract 0.1)
+prosa 0.2.1 (language 0.2, contract 0.2)
 > prosa conformance
-66 of 66 fixtures pass
+84 of 84 fixtures pass
 ```
 
 A fixture is a small declaration kept with the answer it must get. Each refused one has a lawful twin, so the suite proves both that the court refuses and that it lets pass.
 
-Designed: the same court as one executable, written in Zig, for Windows and Linux.
+Built too: the same court as one executable, written in Zig, which prints the same verdict byte for byte.
 
 ## In your hands
 

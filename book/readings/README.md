@@ -1,7 +1,7 @@
 # The pull readings of this book
 
 A pull reading of this book is the record of one reader who went through one chapter unit by unit and said what made them go
-on. The 11 records of this folder were written under the map `ayouni_chapter` of the house, and the court checked each
+on. The 12 records of this folder were written under the map `ayouni_chapter` of the house, and the court checked each
 quotation against the chapter. This page gives the curve of each chapter, the findings the court computed, and what each
 reader would tell the author.
 
@@ -9,76 +9,76 @@ reader would tell the author.
 
 | Pages | The reader | The date |
 |---|---|---|
-| Chapter 8 | Claude Fable 5.2, an AI model, in the session that built the map | 2026-11-30 |
-| The preface and chapters 1 to 4 | Claude Fable 5.2, an AI model, as a fresh reader | 2026-11-30 |
-| Chapters 5, 6, 7, 9 and 10 | Claude Fable 5.2, an AI model, as a second fresh reader | 2026-11-30 |
+| Chapters 1, 5, 7 and 10 | Claude, an AI model, as a fresh reader | 2026-11-30 |
+| The preface and chapters 2, 3, 4, 6, 8, 9 and 11 | Claude, an AI model, as a fresh reader, after the revision of these pages | 2026-12-01 |
 
-Each fresh reader read as a person who writes with AI models and is new to this project. Each one received
-the same meaning for the scale: 5, I could not stop here; 4, I wanted the next unit; 3, I went on willingly; 2, I could have
-stopped here; 1, the unit pushed me away.
+The pages of the second row were read again because their text changed, and the court refuses a record that quotes words a
+page no longer holds. Each fresh reader read as a person who writes with AI models and is new to this project. Each one
+received the same meaning for the scale: 5, I could not stop here; 4, I wanted the next unit; 3, I went on willingly; 2, I
+could have stopped here; 1, the unit pushed me away.
 
 ## The curves and the findings
 
 | Page | The curve | The findings of the reader, computed by the court |
 |---|---|---|
-| Preface | 2 4 3 3 | `COLD_OPENING`, `UNIT_WITHOUT_MARK`, `WEAK_CLOSE` |
+| Preface | 3 4 3 4 | none |
 | 1 | 3 4 3 5 4 | none |
-| 2 | 3 3 2 3 4 2 3 2 2 4 | `UNIT_WITHOUT_MARK` five times, `LOW_RUN`, `LEDGER_EMPTY` |
-| 3 | 4 4 2 5 5 3 2 4 | `UNIT_WITHOUT_MARK` |
-| 4 | 4 3 5 3 2 4 2 5 | `UNIT_MOVES_NOTHING` |
+| 2 | 3 3 3 4 4 3 2 4 | `UNIT_WITHOUT_MARK` |
+| 3 | 4 3 4 2 4 3 2 4 | `UNIT_WITHOUT_MARK` |
+| 4 | 3 4 5 3 3 4 2 4 | none |
 | 5 | 3 4 5 4 3 2 5 | none |
-| 6 | 3 4 5 4 4 2 4 | none |
+| 6 | 4 4 5 4 4 2 4 | none |
 | 7 | 4 5 3 4 2 5 | `LEDGER_EMPTY` twice |
-| 8 | 3 2 5 4 4 2 5 | none |
-| 9 | 4 4 4 4 5 2 5 | `LEDGER_EMPTY` |
-| 10 | 3 3 4 5 2 2 4 | none |
+| 8 | 4 3 5 4 4 2 5 | none |
+| 9 | 4 4 3 3 4 3 5 2 4 | none |
+| 10 | 4 4 4 4 5 2 5 | `LEDGER_EMPTY` |
+| 11 | 4 3 4 5 3 2 5 | none |
 
-The 11 records hold 76 units. 17 of them are low, at 2 or under. 8 of those are the section "Where it stands", which
-the map allows, and each of the 9 others carries the action its reader proposes. The court computed 15 findings.
+The 12 records hold 83 units. 11 of them are low, at 2 or under: 9 are the section "Where it stands", which the map allows,
+and 2 carry the action their reader proposes. The court computed 5 findings.
 
-## What each reader would tell the author
+## What the readers would tell the author
 
 These are the readers' own remarks, shortened. Each record gives the reason and the proposed action unit by unit.
 
-**The preface.** The two dated remarks, kept as typed, and the sentence "from that day the court raises it: I do not" made
-the reader want the book. The first two sentences speak about the draft and gave the reader nothing to hold. The page ends
-with no hand-over to chapter 1.
+**The preface.** The two dated remarks and the line on a correction that lived only in a promise carry the page. The page
+points at the table of the trial without one figure from it, and that figure is what the reader wanted.
 
-**Chapter 1.** "What a prompt can hold" is the unit the reader could not leave. The four corrections carry names that are new to a
-newcomer: Zayn, Softanza, the Refine agent, AWF-14. The close promises a file in chapter 3 and then sends
-the reader through chapter 2, which was felt as a delay.
+**Chapter 1.** "What a prompt can hold" is the unit the reader could not leave. The four corrections carry names that are new
+to a newcomer: Zayn, Softanza, the Refine agent, AWF-14.
 
-**Chapter 2.** The opening table says what each family gives, so the two closing sections had no news, and the reader could
-have stopped before the exercise. The sections name a linter rule, a controlled sentence and a counted feature and show
-none. What pulled was the author's own sentence that a general list would refuse.
+**Chapter 2.** The closing table repeats the sections before it, and only its column on where each family leads is new: the
+reader proposes to show more there. The rule of Vale lists two plain words, so "A writer asks a programmer" lands less than a
+rule with a real regular expression would.
 
-**Chapter 3.** "A rule refused" and "The rule, with its four parts" are the strongest stretch of the first five pages. The
-table of the court's six words stands between the remark and the rule, and the reader would have met it better after the
-first run. The opening says "One file, three runs", and the runs name three files.
+**Chapter 3.** The refused rule and the finding that prints the author's own dated remark are the strongest moments of the
+first five pages. The table of the court's six words still breaks the line of runs between them: its reader proposes to move
+it again.
 
-**Chapter 4.** Counting six suspect words before the run made the reader commit, and the run paid it. "A budget for small
-words" is the one unit with no run and no place in the opening plan. After the large run the chapter slides for two units.
+**Chapter 4.** Counting before the run is the best unit of the first five pages, at a pull of 5. The budget section does not
+show how four in a thousand follows from the counts of 2020.
 
-**Chapter 5.** The chapter holds because the opening announces the rule that refuses too much. The best unit shows that the
-two examples of a rule are a test the writer wrote. The table of positions and the late return to line 3 loosen the end.
+**Chapter 5.** The opening announces the rule that refuses too much, and the best unit shows that the two examples of a rule
+are a test the writer wrote.
 
-**Chapter 6.** The colon and the dash changing places is the moment the reader could not stop. The profile is named
-`ring_noise` in the example and `ring_voice` in the closing sections, and the threshold is 300 words in one place and 600 in
-another. The reader marked the unit on the cold exclamation `show`: the chapter now shows that run.
+**Chapter 6.** The colons and the dashes changing places, and the word "colder", are the strongest moments. The bounds of the
+two profiles differ from the measured figures, and the chapter does not say why. The close hands over twice.
 
-**Chapter 7.** The dated remark, the question and the run that refuses the piece before the page make the strongest unit of
-the last five chapters. The next unit tells the reader that the page breaks every field before the run, so the seven
-refusals only confirm. After unit 4 the roadmap is paid, and nothing is open before "In your hands".
+**Chapter 7.** The dated remark, the question and the run that refuses the piece before the page make its strongest unit.
+After unit 4 nothing is open before "In your hands".
 
-**Chapter 8.** The page with four fates is the peak: the reader marks it before the court does. The list of the five levels
-says again what five chapters taught. The three paragraphs after the run on readings explain what the run showed.
+**Chapter 8.** The four fates and the closing puzzle pull hardest. The aphorism the court lets through is paid by a name, and
+the reader proposes a short record that catches it.
 
-**Chapter 9.** The record of the book's own draft, and the AI agent that wrote its own excuses, are the two units the reader
-could not stop on: both report against the book's interest. The loop does not close on the page: the turn in which the AI
-agent repairs is told, and no run shows it.
+**Chapter 9.** "A quotation the page lacks" is the best section: the anchor proves the record reads this page, `agree` sends
+the editor to the contested unit, and the line that a quotation proves nothing of the reading is the limit a reader wants
+to hear. The two sections before the first run of the court are the weakest.
 
-**Chapter 10.** The unit on the two opposite verdicts carries the stake of the book. The loop of a rule is told in a table
-where the reader hoped to see one rule enter. The unit on what every house owes repeats the fields of chapter 7.
+**Chapter 10.** The record of the book's own draft and the AI agent that wrote its own excuses are the two units the reader
+could not stop on. The turn in which the AI agent repairs is told, and no run shows it.
+
+**Chapter 11.** The two verdicts that contradict each other word for word carry the stake of the book. A house that declines
+a right of its reader is a turn the page states plainly and passes.
 
 ## The commands
 
